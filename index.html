@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1740">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LinguaCity">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>LinguaCity — İlerleme Şehri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1c1740; --bg2:#2a2160; --card:#261f54; --card2:#31286b;
+  --text:#f7f5ff; --muted:#b8b0de; --line:rgba(255,255,255,.14);
+  --grad:linear-gradient(135deg,#8b5cf6,#ec4899);
+  --xp-grad:linear-gradient(90deg,#ffd84d,#ff8c2b);
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bot:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  color:var(--text);font-family:'Inter',system-ui,sans-serif;overscroll-behavior:none;
+}
+h1,h2,h3,.title-font{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit;}
+input,select,textarea{font-family:inherit;}
+
+/* APP SHELL */
+.app{min-height:100%;display:flex;flex-direction:column;padding-top:var(--safe-top);padding-bottom:calc(74px + var(--safe-bot));}
+.topbar{
+  position:sticky;top:0;z-index:40;padding:10px 12px;
+  background:rgba(28,23,64,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.3px;}
+.hud-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(19,14,48,.78);border:1.5px solid rgba(255,255,255,.88);
+  font-size:12px;font-weight:800;color:#fff;white-space:nowrap;
+}
+.lvl-badge{
+  width:20px;height:20px;border-radius:50%;background:#8b5cf6;display:grid;place-items:center;
+  font-size:11px;font-weight:800;border:1.5px solid #fff;
+}
+.xp-track{width:54px;height:7px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;}
+.xp-fill{height:100%;background:var(--xp-grad);border-radius:999px;transition:width .35s ease;}
+.icon-pill{
+  padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.12);
+  border:1.5px solid rgba(255,255,255,.35);font-size:12px;font-weight:700;
+}
+.install-pill{background:var(--grad);border-color:#fff;display:none;}
+
+/* MAIN VIEWS */
+.view{display:none;padding:12px;max-width:960px;width:100%;margin:0 auto;}
+.view.active{display:block;}
+
+/* PREVIEW CITY CARD */
+.city-card{
+  position:relative;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#1e1848,#2d2368);
+  border:1.5px solid rgba(255,255,255,.16);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.city-stage{width:100%;height:310px;overflow:hidden;position:relative;cursor:pointer;}
+.city-stage svg{width:100%;height:100%;display:block;}
+.enter-btn{
+  position:absolute;right:12px;bottom:12px;z-index:5;
+  padding:10px 16px;border-radius:999px;background:var(--grad);
+  font-weight:800;font-size:13px;color:#fff;box-shadow:0 6px 20px rgba(236,72,153,.4);
+  border:1.5px solid rgba(255,255,255,.5);
+}
+
+/* FILTER & LEGEND */
+.filters{display:flex;gap:6px;overflow-x:auto;padding:12px 0 8px;scrollbar-width:none;}
+.filters::-webkit-scrollbar{display:none;}
+.chip{
+  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;
+  background:rgba(255,255,255,.08);color:var(--muted);border:1px solid transparent;
+}
+.chip.active{background:#fff;color:#1c1740;}
+.legend-list{display:flex;flex-direction:column;gap:8px;}
+.legend-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:15px;background:var(--card);border:1px solid var(--line);
+  transition:transform .12s ease;cursor:pointer;
+}
+.legend-item:active{transform:scale(.99);}
+.legend-item.late{background:rgba(239,68,68,.16);border-color:rgba(248,113,113,.45);}
+.dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.leg-main{flex:1;min-width:0;}
+.leg-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.leg-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.leg-pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;}
+.ai-tag{
+  font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;
+  background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;
+  padding:8px 10px calc(8px + var(--safe-bot));
+  background:rgba(24,19,56,.95);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;
+  border-radius:12px;background:transparent;color:var(--muted);font-size:11px;font-weight:700;
+}
+.nav-btn.active{background:rgba(139,92,246,.24);color:#fff;}
+.nav-btn span.ic{font-size:18px;line-height:1;}
+
+/* FULLSCREEN OVERLAY */
+.fs-overlay{
+  position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#1c1740,#2a2160);
+  display:none;overflow:hidden;touch-action:none;
+}
+.fs-overlay.open{display:block;}
+.fs-rotator{position:absolute;inset:0;transform-origin:center center;}
+.fs-rotator.rotated{
+  width:100vh;height:100vw;left:50%;top:50%;
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.fs-canvas{width:100%;height:100%;position:relative;overflow:hidden;cursor:grab;}
+.fs-canvas:active{cursor:grabbing;}
+.fs-inner{position:absolute;left:0;top:0;transform-origin:0 0;}
+.fs-hud{
+  position:absolute;top:calc(12px + var(--safe-top));left:12px;right:64px;z-index:10;
+  display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;
+}
+.fs-hud > *{pointer-events:auto;}
+.fs-tools{
+  position:absolute;right:14px;bottom:18px;z-index:10;display:flex;flex-direction:column;gap:8px;
+}
+.sq-btn{
+  width:44px;height:44px;border-radius:13px;background:#fff;color:#1c1740;
+  border:2px solid #1c1740;box-shadow:0 4px 0 #1c1740;font-weight:800;font-size:18px;
+  display:grid;place-items:center;
+}
+.sq-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1c1740;}
+.fs-close{position:absolute;top:calc(12px + var(--safe-top));right:14px;z-index:12;}
+.fs-hint{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:8;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.72);background:rgba(19,14,48,.55);
+  padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap;
+}
+.sel-card{
+  position:absolute;left:14px;bottom:18px;z-index:12;width:min(310px, calc(100% - 82px));
+  background:#fff;color:#1c1740;border-radius:20px;padding:14px;
+  box-shadow:0 14px 36px rgba(0,0,0,.42);border:2px solid #1c1740;display:none;
+}
+.sel-card.show{display:block;}
+.sel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.sel-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;gap:7px;}
+.sel-pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:#6d28d9;}
+.sel-meta{font-size:12px;color:#52497a;margin:6px 0 8px;line-height:1.4;font-weight:600;}
+.primary-btn{
+  width:100%;padding:11px 14px;border-radius:999px;background:var(--grad);color:#fff;
+  font-weight:800;font-size:13px;box-shadow:0 6px 16px rgba(139,92,246,.35);
+}
+
+/* MODALS */
+.modal-bg{
+  position:fixed;inset:0;z-index:100;background:rgba(12,8,34,.78);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.modal-bg.open{display:flex;}
+.sheet{
+  width:100%;max-width:680px;max-height:90vh;overflow-y:auto;
+  background:#1f1947;border-radius:24px 24px 0 0;border-top:1.5px solid rgba(255,255,255,.2);
+  padding:16px 16px calc(22px + var(--safe-bot));
+}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.close-x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);font-weight:800;font-size:16px;}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;}
+.tab-btn{
+  flex:1;min-width:96px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.07);
+  color:var(--muted);font-weight:700;font-size:12px;text-align:center;
+}
+.tab-btn.active{background:var(--grad);color:#fff;}
+
+/* CARDS & QUIZ */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;}
+.formula-box{
+  background:rgba(139,92,246,.18);border:1px solid rgba(167,139,250,.45);
+  border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;color:#ede9fe;margin:8px 0;
+}
+.trap-box{
+  background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.4);
+  border-radius:12px;padding:10px 12px;font-size:12.5px;color:#fef3c7;margin:8px 0;
+}
+.ex-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);margin-top:6px;font-size:13px;
+}
+.speak-btn{padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.12);font-size:14px;flex-shrink:0;}
+.q-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 12px;}
+.q-fill{height:100%;background:var(--xp-grad);transition:width .25s;}
+.q-stem{font-size:15px;font-weight:700;line-height:1.45;margin-bottom:12px;}
+.opt-btn{
+  width:100%;text-align:left;padding:11px 13px;border-radius:12px;margin-bottom:8px;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);font-size:13.5px;font-weight:600;
+}
+.opt-btn.ok{background:rgba(34,197,94,.24);border-color:#4ade80;color:#dcfce7;}
+.opt-btn.bad{background:rgba(239,68,68,.24);border-color:#f87171;color:#fee2e2;}
+.feedback{padding:10px 12px;border-radius:12px;font-size:12.5px;margin:8px 0;line-height:1.4;}
+.feedback.ok{background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);}
+.feedback.bad{background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.4);}
+
+/* FORM ELEMENTS */
+.field{width:100%;padding:10px 12px;border-radius:12px;background:#161136;border:1px solid var(--line);color:#fff;font-size:13.5px;margin-top:5px;}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:10px;}
+.ok-banner{
+  background:rgba(34,197,94,.18);border:1.5px solid #4ade80;border-radius:14px;
+  padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:8px;
+}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.sec-btn{padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:700;font-size:12.5px;}
+.danger-btn{padding:10px 13px;border-radius:12px;background:rgba(239,68,68,.22);border:1px solid rgba(248,113,113,.5);color:#fecaca;font-weight:700;font-size:12.5px;}
+
+/* STATS */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;}
+.kpi-val{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;margin-top:4px;}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;padding-top:14px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;}
+.bar-rect{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:var(--grad);min-height:4px;}
+
+/* SVG ANIMATIONS */
+.bldg-pop{animation:popIn .6s cubic-bezier(.22,1.4,.36,1) both;}
+@keyframes popIn{from{opacity:0;transform:translateY(-22px) scale(.72);}to{opacity:1;transform:translateY(0) scale(1);}}
+.bob{animation:bobAnim 2.2s ease-in-out infinite;}
+@keyframes bobAnim{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+.flag-wave{transform-box:fill-box;transform-origin:left center;animation:waveAnim 1.2s ease-in-out infinite alternate;}
+@keyframes waveAnim{from{transform:skewY(-7deg);}to{transform:skewY(7deg);}}
+.smoke-rise{animation:smokeAnim 2.6s ease-out infinite;}
+@keyframes smokeAnim{0%{opacity:.7;transform:translateY(0) scale(.6);}100%{opacity:0;transform:translateY(-26px) scale(1.5);}}
+.crane-trolley{animation:trolleyAnim 7s ease-in-out infinite alternate;}
+@keyframes trolleyAnim{0%{transform:translateX(0);}100%{transform:translateX(22px);}}
+.crane-hook{transform-box:fill-box;transform-origin:top center;animation:hookAnim 2.6s ease-in-out infinite alternate;}
+@keyframes hookAnim{0%{transform:rotate(-7deg);}100%{transform:rotate(7deg);}}
+.water-pulse{animation:waterAnim 3s ease-in-out infinite alternate;}
+@keyframes waterAnim{from{fill:#a9d5ee;}to{fill:#95cae8;}}
+@media (prefers-reduced-motion:reduce){
+  .bldg-pop,.bob,.flag-wave,.smoke-rise,.crane-trolley,.crane-hook,.water-pulse{animation:none!important;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HUD -->
+  <header class="topbar">
+    <div class="brand">🏙️ <span>LinguaCity</span></div>
+    <div class="hud-row">
+      <div class="pill" title="Seviye ve XP">
+        <span class="lvl-badge" id="hud-lvl">1</span>
+        <div class="xp-track"><div class="xp-fill" id="hud-xpbar" style="width:0%"></div></div>
+        <span id="hud-xp">0 XP</span>
+      </div>
+      <div class="pill" title="Tamamlanan Kat (Tuğla)">🧱 <span id="hud-bricks">0</span></div>
+      <div class="pill" title="Aktif Şantiye">🏗️ <span id="hud-active">0</span></div>
+      <button class="icon-pill install-pill" id="btn-install">📲 Yükle</button>
+      <button class="icon-pill" id="btn-reset-top" title="Tüm ilerlemeyi sıfırla">🔄</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: CITY -->
+  <main class="view active" id="view-city">
+    <div class="city-card">
+      <div class="city-stage" id="preview-stage" aria-label="İzometrik şehir önizlemesi"></div>
+      <button class="enter-btn" id="btn-enter-fs">Şehre gir →</button>
+    </div>
+    <div class="filters" id="cat-filters">
+      <button class="chip active" data-cat="all">Tümü (27)</button>
+      <button class="chip" data-cat="tense">13 Tense</button>
+      <button class="chip" data-cat="grammar">11 Dilbilgisi</button>
+      <button class="chip" data-cat="vault">3 Kelime Deposu</button>
+      <button class="chip" data-cat="active">Şantiyeler</button>
+    </div>
+    <div class="legend-list" id="legend-list"></div>
+  </main>
+
+  <!-- VIEW 2: SRS REVIEW -->
+  <main class="view" id="view-srs">
+    <div class="panel">
+      <h2 class="title-font">🔁 Aralıklı Tekrar (1 → 3 → 7 → 21 Gün)</h2>
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 0;">Çalıştığın konular unutma eğrisine göre burada tekrar sırasına girer. Geciken binaların çatısından haritada duman yükselir.</p>
+    </div>
+    <div id="srs-list"></div>
+  </main>
+
+  <!-- VIEW 3: AI STUDIO -->
+  <main class="view" id="view-ai">
+    <div class="panel">
+      <h2 class="title-font">🔑 Gemini API Bağlantısı (PWA)</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin:5px 0 8px;">Normal çalışma ve 50 soruluk kat testleri %100 çevrimdışıdır. Sadece yeni soru/kelime türetmek için <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#ffd84d;">aistudio.google.com</a> üzerinden alacağın ücretsiz anahtarı gir.</p>
+      <div style="display:flex;gap:8px;">
+        <input type="password" id="ai-key-input" class="field" style="margin:0;flex:1;" placeholder="AIzaSy...">
+        <button class="sec-btn" id="btn-save-key">Kaydet</button>
+      </div>
+      <div id="ai-key-status" style="font-size:11.5px;color:var(--muted);margin-top:6px;"></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="title-font">✨ AI İçerik Stüdyosu</h2>
+      <label class="lbl">Hedef Bina / Depo</label>
+      <select id="ai-target" class="field"></select>
+      <label class="lbl">Ne Türetilsin?</label>
+      <select id="ai-mode" class="field">
+        <option value="quiz">5 Adet Çoktan Seçmeli Soru (Binaya Ekle)</option>
+        <option value="vocab">5 Adet Kelime & Örnek Cümle (Depoya Ekle)</option>
+        <option value="dialog">Günlük / İş Diyaloğu & Kalıplar</option>
+      </select>
+      <label class="lbl">Ek İstek (İsteğe bağlı)</label>
+      <input type="text" id="ai-prompt" class="field" placeholder="Örn: Mühendislik toplantısı bağlamında B1-B2 seviye olsun">
+      <button class="primary-btn" id="btn-ai-gen" style="margin-top:12px;">✨ Gemini ile Türet</button>
+      <div id="ai-output" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="panel">
+      <h3 class="title-font" style="margin-bottom:8px;">📚 Binalara Eklenen AI İçerikleri</h3>
+      <div id="ai-added-summary" style="font-size:13px;color:var(--muted);"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 4: ANALYTICS -->
+  <main class="view" id="view-stats">
+    <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">ŞEHİR BAŞKANI RÜTBESİ</div>
+        <h2 class="title-font" id="stat-rank" style="margin-top:2px;">🌱 Yeni Yerleşimci</h2>
+      </div>
+      <div style="font-size:28px;">🏛️</div>
+    </div>
+    <div class="kpi-grid" id="stat-kpis"></div>
+    <div class="panel">
+      <h3 class="title-font">📈 Son 7 Gün Çözülen Soru</h3>
+      <div class="bars" id="stat-bars"></div>
+    </div>
+    <div class="panel">
+      <h3 class="title-font" style="margin-bottom:8px;">💾 Yedekleme & Sıfırlama</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Tüm ilerlemen telefonunda çevrimdışı saklanır. İstediğin an JSON yedeğini alabilir veya sıfırdan başlayabilirsin.</p>
+      <div class="btn-row">
+        <button class="sec-btn" id="btn-export">📤 JSON Yedek İndir</button>
+        <button class="sec-btn" id="btn-import">📥 JSON Yedek Yükle</button>
+        <input type="file" id="import-file" accept=".json" style="display:none;">
+        <button class="danger-btn" id="btn-reset-stats">🗑️ Tüm İlerlemeyi Sıfırla</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="city"><span class="ic">🏙️</span>Şehir</button>
+    <button class="nav-btn" data-view="srs"><span class="ic">🔁</span>Tekrar</button>
+    <button class="nav-btn" data-view="ai"><span class="ic">✨</span>AI Stüdyo</button>
+    <button class="nav-btn" data-view="stats"><span class="ic">📊</span>Analiz</button>
+  </nav>
+</div>
+
+<!-- FULLSCREEN CITY OVERLAY -->
+<div class="fs-overlay" id="fs-overlay">
+  <div class="fs-rotator" id="fs-rotator">
+    <div class="fs-hud">
+      <div class="pill"><span class="lvl-badge" id="fs-lvl">1</span><div class="xp-track"><div class="xp-fill" id="fs-xpbar"></div></div><span id="fs-xp">0 XP</span></div>
+      <div class="pill">🧱 <span id="fs-bricks">0</span></div>
+      <div class="pill">🏗️ <span id="fs-active">0</span></div>
+    </div>
+    <button class="sq-btn fs-close" id="btn-fs-close" aria-label="Kapat">✕</button>
+    <div class="fs-canvas" id="fs-canvas">
+      <div class="fs-inner" id="fs-inner"></div>
+    </div>
+    <div class="sel-card" id="sel-card">
+      <div class="sel-head">
+        <div class="sel-name" id="sel-name"></div>
+        <div class="sel-pct" id="sel-pct"></div>
+      </div>
+      <div class="sel-meta" id="sel-meta"></div>
+      <button class="primary-btn" id="sel-open-btn">Binayı Aç</button>
+    </div>
+    <div class="fs-tools">
+      <button class="sq-btn" id="fs-rot" title="90° Yatay Döndür">↻</button>
+      <button class="sq-btn" id="fs-zin" title="Yakınlaştır">+</button>
+      <button class="sq-btn" id="fs-zout" title="Uzaklaştır">−</button>
+      <button class="sq-btn" id="fs-fit" title="Sığdır">⛶</button>
+    </div>
+    <div class="fs-hint">Sürükle, iki parmakla yakınlaştır, binaya dokun</div>
+  </div>
+</div>
+
+<!-- BUILDING / VAULT MODAL -->
+<div class="modal-bg" id="bldg-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 class="title-font" id="m-title">Bina</h2>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:3px;" id="m-sub"></div>
+      </div>
+      <button class="close-x" id="m-close">✕</button>
+    </div>
+    <div class="tabs" id="m-tabs"></div>
+    <div id="m-body"></div>
+  </div>
+</div>
+
+<!-- CONFIRM RESET MODAL -->
+<div class="modal-bg" id="confirm-modal" style="align-items:center;padding:16px;">
+  <div class="sheet" style="border-radius:20px;max-width:380px;">
+    <h3 class="title-font">🔄 İlerlemeyi Sıfırla</h3>
+    <p style="font-size:13.5px;color:var(--muted);margin:10px 0 16px;">Tüm katlar, çözülen sorular, XP, tekrar kayıtları ve eklenen AI soruları sıfırlanıp şehir %0 boş arsalara dönecek. Emin misin?</p>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="sec-btn" id="c-cancel">Vazgeç</button>
+      <button class="danger-btn" id="c-ok">Evet, Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 1. CONFIG ================= */
+const CONFIG = {
+  STORAGE_KEY: "linguacity_pwa_v1",
+  API_KEY_STORE: "linguacity_gemini_key",
+  QUESTIONS_PER_FLOOR: 50,
+  FLOORS_PER_BUILDING: 4,
+  XP: { floor: 20, complete: 100, srs: 10 },
+  SRS_DAYS: [1, 3, 7, 21],
+  GRID: { W: 26, H: 19 },
+  COLORS: {
+    palette: ["#7b6bff", "#ff6fb5", "#ffa63d", "#2fd3b0", "#4fb4ff"],
+    ground: "#f2ede3", cliffL: "#dfd5c5", cliffR: "#c8bca8",
+    water: "#a9d5ee", beach: "#f7ecd9",
+    plaza: "#dfe3ec", dirt: "#ead4b4", sand: "#f1e2cb", park: "#c6e3b1",
+    roadEdge: "#b8aec9", roadFill: "#dfd9ea", dash: "#ffd75e",
+    stroke: "rgba(74,58,110,.36)", gold: "#ffcf4a", main: "#ffb020"
+  },
+  // 28 fixed non-overlapping coordinates: [x, y]
+  PARK: [2.0, 2.0],
+  MAIN: [8.8, 8.8],
+  PARCELS: [
+    // 13 Tenses
+    [5.4,2.0],[8.8,2.0],[12.2,2.0],[15.6,2.0],[19.0,2.0],
+    [2.0,5.4],[5.4,5.4],[8.8,5.4],[12.2,5.4],[15.6,5.4],[19.0,5.4],
+    [2.0,8.8],[5.4,8.8],
+    // 11 Grammar
+    [15.6,8.8],[19.0,8.8],
+    [2.0,12.2],[5.4,12.2],[8.8,12.2],[12.2,12.2],[15.6,12.2],[19.0,12.2],
+    [2.0,15.6],[5.4,15.6],[8.8,15.6],
+    // 3 Word Vaults
+    [12.2,15.6],[15.6,15.6],[19.0,15.6]
+  ]
+};
+
+/* ================= 2. CURRICULUM DATABASE (27 BUILDINGS) ================= */
+const TOPICS = [
+  // 13 TENSES
+  { id:"t-pres-sim", cat:"tense", theme:"ofis", name:"Present Simple", tr:"Geniş Zaman", formula:"Özne + V1 (he/she/it: +s/es) | Do/Does", trap:"He/she/it öznelerinde olumlu cümlede -s unutulur; soru/olumsuzda fiil yalın kalır.", ex:[["She works as an engineer.","Mühendis olarak çalışır."],["We rarely miss a deadline.","Nadiren teslim tarihini kaçırırız."],["Does this sensor measure pressure?","Bu sensör basıncı ölçer mi?"]] },
+  { id:"t-pres-cont", cat:"tense", theme:"medya", name:"Present Continuous", tr:"Şimdiki Zaman", formula:"am / is / are + V-ing", trap:"Know, want, believe gibi durum fiilleri (stative) genelde -ing almaz.", ex:[["I am testing the new app right now.","Şu an yeni uygulamayı test ediyorum."],["They are upgrading the server this week.","Bu hafta sunucuyu yükseltiyorlar."],["Why is the motor making that noise?","Motor neden o sesi çıkarıyor?"]] },
+  { id:"t-pres-perf", cat:"tense", theme:"laboratuvar", name:"Present Perfect", tr:"Etkisi Süren Geçmiş", formula:"have / has + V3", trap:"Yesterday, last year gibi kesin geçmiş zaman varsa Present Perfect değil Past Simple kullanılır.", ex:[["I have finished three modules today.","Bugün üç modülü bitirdim."],["She has lived in Istanbul since 2021.","2021'den beri İstanbul'da yaşıyor."],["Have you ever deployed a PWA?","Hiç PWA yayınladın mı?"]] },
+  { id:"t-pres-perf-c", cat:"tense", theme:"spor", name:"Present Perfect Cont.", tr:"Süregelen Geçmiş", formula:"have / has + been + V-ing", trap:"Süreç vurgusu vardır (for / since). Kaç kez yapıldığı değil ne kadar sürdüğü öne çıkar.", ex:[["I have been studying English for two hours.","İki saattir İngilizce çalışıyorum."],["It has been raining since morning.","Sabahtan beri yağmur yağıyor."],["How long have you been waiting?","Ne zamandır bekliyorsun?"]] },
+  { id:"t-past-sim", cat:"tense", theme:"kafe", name:"Past Simple", tr:"Geçmiş Zaman", formula:"Özne + V2 | Did + Özne + V1", trap:"Did kullandığında fiil mutlaka yalın (V1) haline döner: 'Did you went' yanlıştır.", ex:[["We launched the project yesterday.","Projeyi dün başlattık."],["He didn't attend the meeting.","Toplantıya katılmadı."],["When did you arrive in Baku?","Bakü'ye ne zaman vardın?"]] },
+  { id:"t-past-cont", cat:"tense", theme:"ev", name:"Past Continuous", tr:"Geçmişte Süren", formula:"was / were + V-ing", trap:"While genelde Past Continuous ile, ani kesen olay When + Past Simple ile gelir.", ex:[["I was driving when you called.","Sen aradığında araba sürüyordum."],["They were reviewing logs all night.","Bütün gece kayıtları inceliyorlardı."],["Was it snowing at 8 PM?","Akşam 8'de kar yağıyor muydu?"]] },
+  { id:"t-past-perf", cat:"tense", theme:"merkez", name:"Past Perfect", tr:"Geçmişin Geçmişi", formula:"had + V3", trap:"Geçmişteki iki olaydan DAHA ÖNCE olanı 'had + V3' olur.", ex:[["The train had left before we reached the station.","Biz istasyona varmadan tren kalkmıştı."],["She realized she had forgotten her badge.","Kartını unuttuğunu fark etti."],["Had you backed up the database?","Veritabanını yedeklemiş miydin?"]] },
+  { id:"t-past-perf-c", cat:"tense", theme:"atölye", name:"Past Perfect Cont.", tr:"Geçmişte Süreç", formula:"had + been + V-ing", trap:"Geçmişteki bir ana kadar ne kadar süredir devam ettiğini anlatır.", ex:[["He was tired because he had been coding all day.","Yorgundu çünkü bütün gün kod yazıyordu."],["We had been driving for hours before we stopped.","Durmadan önce saatlerdir sürüyorduk."],["Had they been negotiating long?","Uzun süredir mi görüşüyorlardı?"]] },
+  { id:"t-fut-will", cat:"tense", theme:"laboratuvar", name:"Future Simple (Will)", tr:"Anlık Karar / Tahmin", formula:"will + V1 | won't + V1", trap:"Önceden kesinleşmiş planlarda değil; anlık karar, söz ve tahminlerde kullanılır.", ex:[["I will send you the report in a minute.","Raporu bir dakika içinde göndereceğim."],["It will probably rain tomorrow.","Yarın muhtemelen yağmur yağacak."],["Will you help me carry this?","Bunu taşımama yardım eder misin?"]] },
+  { id:"t-fut-going", cat:"tense", theme:"kafe", name:"Be Going To", tr:"Planlı Gelecek", formula:"am / is / are + going to + V1", trap:"Önceden karar verilmiş niyetlerde ve gözle görülür kanıtlı tahminlerde kullanılır.", ex:[["We are going to visit Kyrenia next summer.","Gelecek yaz Girne'yi ziyaret edeceğiz."],["Look at those clouds; it's going to storm.","Şu bulutlara bak; fırtına çıkacak."],["Are you going to upgrade the drive?","Sürücüyü yükseltecek misin?"]] },
+  { id:"t-fut-cont", cat:"tense", theme:"medya", name:"Future Continuous", tr:"Gelecekte Süren", formula:"will be + V-ing", trap:"Gelecekte belirli bir anda (this time tomorrow) devam etmekte olacak eylemler.", ex:[["This time tomorrow, I will be flying home.","Yarın bu saatte eve uçuyor olacağım."],["We will be testing the line at 10 AM.","Saat 10'da hattı test ediyor olacağız."],["Will you be using the laptop later?","Laptopu daha sonra kullanıyor olacak mısın?"]] },
+  { id:"t-fut-perf", cat:"tense", theme:"merkez", name:"Future Perfect", tr:"Gelecekte Bitmiş", formula:"will have + V3", trap:"Genellikle 'by + gelecek zaman' (by Friday, by 2027) kalıbıyla kullanılır.", ex:[["I will have finished all levels by June.","Hazirana kadar tüm seviyeleri bitirmiş olacağım."],["They will have installed the panel by noon.","Öğlene kadar panoyu kurmuş olacaklar."],["Will she have arrived by 6 PM?","Saat 6'ya kadar varmış olacak mı?"]] },
+  { id:"t-fut-perf-c", cat:"tense", theme:"spor", name:"Future Perfect Cont.", tr:"Gelecekte Süre", formula:"will have been + V-ing", trap:"Gelecekteki bir noktada eylemin toplam kaç saat/yıldır sürdüğünü vurgular.", ex:[["By October, I will have been working here for 4 years.","Ekime kadar burada 4 yıldır çalışıyor olacağım."],["She will have been practicing for an hour.","Bir saattir pratik yapıyor olacak."],["How long will you have been waiting?","Ne kadar süredir bekliyor olacaksın?"]] },
+
+  // 11 GRAMMAR TOPICS
+  { id:"g-modals", cat:"grammar", theme:"merkez", name:"Modals", tr:"Kip Fiilleri", formula:"can / could / must / should / might + V1", trap:"Modal sonrası 'to' gelmez (ought to / have to hariç) ve fiil -s almaz.", ex:[["You must calibrate the sensor first.","Önce sensörü kalibre etmelisin."],["We should review these phrases daily.","Bu kalıpları günlük tekrar etmeliyiz."],["It might take longer than expected.","Beklenenden uzun sürebilir."]] },
+  { id:"g-passive", cat:"grammar", theme:"atölye", name:"Passive Voice", tr:"Edilgen Yapı", formula:"be (zamana göre) + V3 (+ by ...)", trap:"Edilgen cümlede 'be' fiili zamana göre çekilir, ana fiil daima V3 kalır.", ex:[["The data is logged every 10 milliseconds.","Veri her 10 milisaniyede kaydedilir."],["This bridge was built in 1973.","Bu köprü 1973'te inşa edildi."],["The update will be released tonight.","Güncelleme bu gece yayınlanacak."]] },
+  { id:"g-if", cat:"grammar", theme:"laboratuvar", name:"Conditionals (If)", tr:"Koşul Cümleleri", formula:"T1: If+V1, will | T2: If+V2, would | T3: If+had V3, would have V3", trap:"If kısmına (koşul yan cümlesine) standart olarak 'will' veya 'would' yazılmaz.", ex:[["If you practice daily, you will speak fluently.","Günlük pratik yaparsan akıcı konuşursun."],["If I had more time, I would learn German too.","Daha çok vaktim olsa Almanca da öğrenirdim."],["If we had tested earlier, we would have caught the bug.","Daha erken test etseydik hatayı yakalardık."]] },
+  { id:"g-rel", cat:"grammar", theme:"ofis", name:"Relative Clauses", tr:"Sıfat Cümlecikleri", formula:"who (kişi) | which (nesne) | where (yer) | whose (aitlik)", trap:"Virgülden sonra (non-defining) 'that' kullanılmaz, 'who' veya 'which' seçilir.", ex:[["The engineer who designed this left.","Bunu tasarlayan mühendis ayrıldı."],["Here is the cable which connects the PLC.","İşte PLC'yi bağlayan kablo."],["That's the café where we met.","Buluştuğumuz kafe orası."]] },
+  { id:"g-gerund", cat:"grammar", theme:"kafe", name:"Gerund & Infinitive", tr:"İsim-Fiil / Mastar", formula:"V-ing (enjoy, avoid, finish) | to V1 (decide, want, hope)", trap:"Stop/remember/forget fiillerinde V-ing ile to V1 anlamı tamamen değiştirir.", ex:[["I enjoy building mobile apps.","Mobil uygulama geliştirmekten keyif alırım."],["She decided to take the exam.","Sınava girmeye karar verdi."],["Don't forget to lock the door.","Kapıyı kilitlemeyi unutma."]] },
+  { id:"g-rep", cat:"grammar", theme:"medya", name:"Reported Speech", tr:"Dolaylı Anlatım", formula:"said / told + (bir zaman geri kaydır)", trap:"'Tell' mutlaka kişi nesnesi ister (told me); 'say' kişisiz kullanılır (said that).", ex:[["He said he was busy.","Meşgul olduğunu söyledi."],["She told me she had sent the file.","Dosyayı gönderdiğini bana söyledi."],["They asked if I could join.","Katılıp katılamayacağımı sordular."]] },
+  { id:"g-conj", cat:"grammar", theme:"ev", name:"Conjunctions", tr:"Bağlaçlar", formula:"Although + cümle | Despite + isim/V-ing | Because / So", trap:"'Although' tam cümle alır; 'Despite / In spite of' sadece isim grubu alır.", ex:[["Although it was late, we kept working.","Geç olmasına rağmen çalışmaya devam ettik."],["Despite the traffic, I arrived on time.","Trafiğe rağmen zamanında vardım."],["He practiced hard; therefore, he succeeded.","Çok çalıştı; bu yüzden başardı."]] },
+  { id:"g-prep", cat:"grammar", theme:"spor", name:"Prepositions", tr:"Edatlar (in/on/at)", formula:"at (saat/nokta) | on (gün/yüzey) | in (ay/yıl/kapalı alan)", trap:"'On Monday', 'in May', 'at 7 AM' ve 'interested in / good at' kalıplarına dikkat.", ex:[["The meeting starts at 9:30 on Tuesday.","Toplantı Salı günü 9:30'da başlıyor."],["I'm in charge of technical support.","Teknik destekten sorumluyum."],["She is very good at troubleshooting.","Arıza gidermede çok iyidir."]] },
+  { id:"g-phrasal", cat:"grammar", theme:"atölye", name:"Phrasal Verbs", tr:"Deyimsel Fiiller", formula:"Fiil + Edat (figure out, look into, put off, run out of)", trap:"Kelime anlamları toplamından farklı yeni anlam taşırlar; kalıp olarak ezberlenir.", ex:[["We need to figure out the root cause.","Kök nedeni çözmemiz gerekiyor."],["Don't put off your daily practice.","Günlük pratiğini erteleme."],["Let's look into this issue together.","Bu sorunu birlikte inceleyelim."]] },
+  { id:"g-comp", cat:"grammar", theme:"medya", name:"Comparatives", tr:"Karşılaştırma", formula:"-er / more ... than | the -est / the most ...", trap:"Good → better → best, bad → worse → worst, far → farther/further düzensizdir.", ex:[["This method is faster than the old one.","Bu yöntem eskisinden daha hızlı."],["It's the most reliable drive we have.","Sahip olduğumuz en güvenilir sürücü."],["The more you speak, the easier it gets.","Ne kadar çok konuşursan o kadar kolaylaşır."]] },
+  { id:"g-wish", cat:"grammar", theme:"ev", name:"Wish Clauses", tr:"Keşke Kalıpları", formula:"Şimdi: wish + V2 | Geçmiş: wish + had V3 | Şikayet: wish + would", trap:"Şimdiki zaman pişmanlığı için Past Simple (V2) kullanılır ('I wish I knew').", ex:[["I wish I knew more idioms.","Keşke daha çok deyim bilseydim."],["I wish I had started earlier.","Keşke daha erken başlasaydım."],["I wish it would stop raining.","Keşke yağmur dursa."]] },
+
+  // 3 WORD VAULTS
+  { id:"v-daily", cat:"vault", theme:"kafe", name:"Günlük Depo", tr:"Günlük Konuşma Kelimeleri", formula:"Kalıp + Örnek Cümle + Sesli Tekrar", trap:"Tekil kelime yerine günlük konuşma içinde kalıp olarak sesli tekrar et.", words:[
+    {en:"relatable",tr:"kendinden bir şey bulabildiğin",ex:"That story is super relatable."},
+    {en:"figure out",tr:"çözmek, anlamak",ex:"I'll figure out how it works."},
+    {en:"catch up",tr:"arayı kapatmak, sohbet etmek",ex:"Let's catch up over coffee this weekend."},
+    {en:"worth it",tr:"buna değer",ex:"The early wake-up was totally worth it."},
+    {en:"make sense",tr:"mantıklı gelmek",ex:"Your explanation makes total sense."},
+    {en:"by the way",tr:"bu arada",ex:"By the way, did you see the new update?"},
+    {en:"straightforward",tr:"basit, net, dolambaçsız",ex:"The setup is very straightforward."},
+    {en:"eventually",tr:"sonunda, eninde sonunda",ex:"You will speak fluently eventually."},
+    {en:"consistent",tr:"tutarlı, istikrarlı",ex:"Small consistent habits build big results."},
+    {en:"overwhelmed",tr:"bunalmış",ex:"Don't feel overwhelmed by grammar rules."},
+    {en:"smoothly",tr:"sorunsuzca, akıcı şekilde",ex:"Everything went smoothly today."},
+    {en:"grab a bite",tr:"bir şeyler atıştırmak",ex:"Let's grab a bite after work."},
+    {en:"keep track of",tr:"takibini yapmak",ex:"This city helps me keep track of my progress."},
+    {en:"on the same page",tr:"aynı fikirde / aynı noktada",ex:"Let's make sure we're on the same page."},
+    {en:"no rush",tr:"acelesi yok",ex:"Take your time, there is no rush."}
+  ]},
+  { id:"v-work", cat:"vault", theme:"ofis", name:"İş & Teknik Depo", tr:"İş ve Mühendislik İngilizcesi", formula:"Toplantı, E-posta & Teknik İletişim", trap:"Resmi toplantılarda kısa ve doğrudan fiil kalıpları netlik sağlar.", words:[
+    {en:"in charge of",tr:"sorumlu olmak",ex:"I am in charge of motion control support."},
+    {en:"bottleneck",tr:"darboğaz, tıkanıklık",ex:"We found the bottleneck in the scan cycle."},
+    {en:"troubleshoot",tr:"arıza gidermek",ex:"He can troubleshoot PLC issues remotely."},
+    {en:"feasible",tr:"uygulanabilir, mümkün",ex:"Is this architecture feasible within budget?"},
+    {en:"scalable",tr:"ölçeklenebilir",ex:"We need a scalable database design."},
+    {en:"deadline",tr:"son teslim tarihi",ex:"We delivered the panel ahead of the deadline."},
+    {en:"commissioning",tr:"devreye alma",ex:"On-site commissioning took three days."},
+    {en:"redundant",tr:"yedekli (sistem)",ex:"The mine uses a redundant SCADA setup."},
+    {en:"latency",tr:"gecikme süresi",ex:"We reduced network latency significantly."},
+    {en:"stakeholder",tr:"paydaş, ilgili taraf",ex:"All stakeholders approved the proposal."},
+    {en:"workaround",tr:"geçici çözüm",ex:"We applied a quick workaround until the patch."},
+    {en:"root cause",tr:"kök neden",ex:"Let's identify the root cause first."},
+    {en:"benchmark",tr:"kıyaslamak, performans ölçmek",ex:"Always benchmark before optimizing."},
+    {en:"milestone",tr:"kilometre taşı",ex:"Finishing this floor is a major milestone."},
+    {en:"align with",tr:"uyumlu hale getirmek",ex:"Our roadmap aligns with client goals."}
+  ]},
+  { id:"v-idiom", cat:"vault", theme:"laboratuvar", name:"Kalıp & Deyim", tr:"Doğal İfadeler ve Deyimler", formula:"Akıcılık Katan Kalıplar", trap:"Deyimleri birebir Türkçeye çevirme; kullanıldığı duruma göre öğren.", words:[
+    {en:"once in a blue moon",tr:"kırk yılda bir",ex:"He visits the office once in a blue moon."},
+    {en:"get the hang of",tr:"işin püf noktasını kapmak",ex:"You'll get the hang of tenses quickly."},
+    {en:"piece of cake",tr:"çocuk oyuncağı",ex:"After practice, this quiz is a piece of cake."},
+    {en:"break the ice",tr:"buzları eritmek",ex:"A short joke helped break the ice."},
+    {en:"hit the nail on the head",tr:"tam isabet etmek",ex:"You hit the nail on the head with that point."},
+    {en:"under the weather",tr:"keyifsiz, hafif hasta",ex:"I'm feeling a bit under the weather today."},
+    {en:"call it a day",tr:"bugünlük paydos etmek",ex:"We fixed the bug; let's call it a day."},
+    {en:"better late than never",tr:"geç olsun güç olmasın",ex:"Starting today is better late than never."},
+    {en:"cut corners",tr:"işten kaçmak, kestirme yapmak",ex:"Never cut corners on safety wiring."},
+    {en:"in a nutshell",tr:"özetle, kısacası",ex:"In a nutshell, we need faster logging."},
+    {en:"go the extra mile",tr:"fazlasını yapmak",ex:"She always goes the extra mile for clients."},
+    {en:"back to square one",tr:"en başa dönmek",ex:"If the test fails, we're back to square one."},
+    {en:"on the tip of my tongue",tr:"dilimin ucunda",ex:"The word is right on the tip of my tongue."},
+    {en:"so far so good",tr:"şimdiye kadar her şey yolunda",ex:"How's the new build? So far so good!"},
+    {en:"speak of the devil",tr:"iyi insan lafın üstüne gelir",ex:"Speak of the devil, here comes Ali!"}
+  ]}
+];
+
+/* ================= 3. STATE MANAGEMENT (0% CLEAN START) ================= */
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function defaultState(){
+  const prog = {};
+  TOPICS.forEach(t => {
+    prog[t.id] = { solved: 0, srsStep: 0, nextReview: null, aiQs: [], customWords: [] };
+  });
+  return { xpBonus: 0, daily: {}, prog };
+}
+let STATE = loadState();
+function loadState(){
+  try{
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    base.xpBonus = parsed.xpBonus || 0;
+    base.daily = parsed.daily || {};
+    TOPICS.forEach(t => {
+      if(parsed.prog && parsed.prog[t.id]) base.prog[t.id] = { ...base.prog[t.id], ...parsed.prog[t.id] };
+    });
+    return base;
+  }catch(e){ return defaultState(); }
+}
+function saveState(){
+  try{ localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(STATE)); }catch(e){}
+}
+function addDailyCount(n=1){
+  const d = todayStr();
+  STATE.daily[d] = (STATE.daily[d] || 0) + n;
+}
+
+/* ================= 4. DERIVED METRICS & HUD ================= */
+function topicFloors(id){
+  const s = STATE.prog[id]?.solved || 0;
+  return Math.min(CONFIG.FLOORS_PER_BUILDING, Math.floor(s / CONFIG.QUESTIONS_PER_FLOOR));
+}
+function topicInFloor(id){
+  const s = STATE.prog[id]?.solved || 0;
+  if(s >= CONFIG.FLOORS_PER_BUILDING * CONFIG.QUESTIONS_PER_FLOOR) return CONFIG.QUESTIONS_PER_FLOOR;
+  return s % CONFIG.QUESTIONS_PER_FLOOR;
+}
+function topicProgress(id){
+  const maxQ = CONFIG.FLOORS_PER_BUILDING * CONFIG.QUESTIONS_PER_FLOOR;
+  return Math.min(1, (STATE.prog[id]?.solved || 0) / maxQ);
+}
+function isTopicStarted(id){ return (STATE.prog[id]?.solved || 0) > 0; }
+function isTopicDone(id){ return topicProgress(id) >= 1; }
+function isTopicLate(id){
+  const nr = STATE.prog[id]?.nextReview;
+  return Boolean(nr && nr < todayStr());
+}
+function nextReviewDays(id){
+  const nr = STATE.prog[id]?.nextReview;
+  if(!nr) return null;
+  const diff = Math.round((new Date(nr) - new Date(todayStr())) / 86400000);
+  return diff;
+}
+function buildCityData(){
+  let bricks = 0, doneCount = 0, activeCount = 0;
+  const projects = TOPICS.map((t, idx) => {
+    const fl = topicFloors(t.id);
+    const pr = topicProgress(t.id);
+    const started = isTopicStarted(t.id);
+    const done = pr >= 1;
+    bricks += fl;
+    if(done) doneCount++;
+    else if(started) activeCount++;
+    return {
+      id: t.id, name: t.name, tr: t.tr, cat: t.cat, theme: t.theme,
+      color: CONFIG.COLORS.palette[idx % CONFIG.COLORS.palette.length],
+      coord: CONFIG.PARCELS[idx],
+      floors: fl, inFloor: topicInFloor(t.id), progress: pr,
+      started, done, late: isTopicLate(t.id), nextDays: nextReviewDays(t.id),
+      aiCount: (STATE.prog[t.id]?.aiQs?.length || 0) + (STATE.prog[t.id]?.customWords?.length || 0)
+    };
+  });
+  const xp = bricks * CONFIG.XP.floor + doneCount * CONFIG.XP.complete + (STATE.xpBonus || 0);
+  const level = Math.floor(xp / 100) + 1;
+  return { today: todayStr(), bricks, doneCount, activeCount, xp, level, xpPct: xp % 100, projects };
+}
+
+/* ================= 5. PURE SVG ISOMETRIC CITY ENGINE ================= */
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs={}, parent=null){
+  const n = document.createElementNS(NS, tag);
+  for(const [k,v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function hash2(a,b){ const h = Math.sin(a*127.1 + b*311.7)*43758.5453; return h - Math.floor(h); }
+function shade(hex, pct){
+  const n = parseInt(hex.slice(1),16);
+  const r = Math.min(255,Math.max(0,((n>>16)&255)+pct));
+  const g = Math.min(255,Math.max(0,((n>>8)&255)+pct));
+  const b = Math.min(255,Math.max(0,(n&255)+pct));
+  return "#" + ((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+function catmullRomPath(pts){
+  if(pts.length < 2) return "";
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0 = pts[Math.max(0,i-1)], p1 = pts[i], p2 = pts[i+1], p3 = pts[Math.min(pts.length-1,i+2)];
+    const c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+    const c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function renderCity(container, data, options={}){
+  const A = options.tileSize || 20;
+  const k = A / 24;
+  const isFS = Boolean(options.fullscreen);
+  const selectedId = options.selectedId || null;
+  const onSelect = options.onSelect || (() => {});
+  const W = CONFIG.GRID.W, H = CONFIG.GRID.H;
+  const padX = 28 * k, padTop = 125 * k, cliff = isFS ? 22 : 14;
+  const OX = H * A + padX;
+  const OY = padTop;
+  const iso = (x,y) => [OX + (x - y) * A, OY + (x + y) * A * 0.5];
+  const svgW = (W + H) * A + padX * 2;
+  const svgH = (W + H) * A * 0.5 + padTop + cliff + 40 * k;
+
+  container.innerHTML = "";
+  const svg = el("svg", {
+    viewBox: `0 0 ${svgW.toFixed(0)} ${svgH.toFixed(0)}`,
+    width: isFS ? svgW.toFixed(0) : "100%",
+    height: isFS ? svgH.toFixed(0) : "100%",
+    preserveAspectRatio: "xMidYMid meet"
+  }, container);
+
+  const defs = el("defs", {}, svg);
+  const clipId = "island-clip-" + (isFS ? "fs" : "pv");
+  const c0 = iso(0,0), c1 = iso(W,0), c2 = iso(W,H), c3 = iso(0,H);
+  const islandPts = `${c0[0]},${c0[1]} ${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${c3[0]},${c3[1]}`;
+  const cp = el("clipPath", { id: clipId }, defs);
+  el("polygon", { points: islandPts }, cp);
+
+  // Distant silhouette
+  const sil = el("g", { opacity: "0.22", fill: "#7a68c7" }, svg);
+  el("path", { d:`M ${svgW*.08} ${OY+35*k} Q ${svgW*.18} ${OY-18*k} ${svgW*.28} ${OY+30*k} L ${svgW*.34} ${OY-25*k} L ${svgW*.37} ${OY+25*k} Q ${svgW*.5} ${OY-15*k} ${svgW*.63} ${OY+22*k} L ${svgW*.74} ${OY-20*k} L ${svgW*.82} ${OY+35*k} Z` }, sil);
+
+  // Island 3D cliffs & base
+  el("polygon", { points:`${c3[0]},${c3[1]} ${c2[0]},${c2[1]} ${c2[0]},${c2[1]+cliff} ${c3[0]},${c3[1]+cliff}`, fill: CONFIG.COLORS.cliffL, stroke: CONFIG.COLORS.stroke }, svg);
+  el("polygon", { points:`${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${c2[0]},${c2[1]+cliff} ${c1[0]},${c1[1]+cliff}`, fill: CONFIG.COLORS.cliffR, stroke: CONFIG.COLORS.stroke }, svg);
+  el("polygon", { points: islandPts, fill: CONFIG.COLORS.ground, stroke: CONFIG.COLORS.stroke, "stroke-width": 1.1 }, svg);
+
+  const ground = el("g", { "clip-path": `url(#${clipId})` }, svg);
+
+  // Water (Lingua Boğazı on right edge x: 21..24.2)
+  const wL = [[21.4,-0.5],[21.0,4],[21.8,9],[20.9,14],[21.6,19.5]].map(p=>iso(p[0],p[1]));
+  const wR = [[24.3,19.5],[23.8,14],[24.5,9],[23.7,4],[24.4,-0.5]].map(p=>iso(p[0],p[1]));
+  const waterD = catmullRomPath(wL) + " L " + wR[0].join(" ") + " " + catmullRomPath(wR).slice(1) + " Z";
+  el("path", { d: waterD, fill: CONFIG.COLORS.beach, stroke: CONFIG.COLORS.beach, "stroke-width": 18*k }, ground);
+  el("path", { d: waterD, fill: CONFIG.COLORS.water, class:"water-pulse" }, ground);
+  const wMid = iso(22.6, 13.5);
+  const wt = el("text", {
+    x: wMid[0], y: wMid[1], fill:"#467fa1", "font-size": 10*k, "font-style":"italic", "font-weight":"700",
+    "letter-spacing": 1.5*k, "text-anchor":"middle", transform:`rotate(-26.57 ${wMid[0]} ${wMid[1]})`
+  }, ground);
+  wt.textContent = "LİNGUA BOĞAZI";
+
+  // Ferry on water
+  const ferryPathId = "ferry-p-" + (isFS ? "fs":"pv");
+  const fPts = [[22.6,1],[22.4,6],[22.9,11],[22.3,16],[22.7,18.2]].map(p=>iso(p[0],p[1]));
+  el("path", { id: ferryPathId, d: catmullRomPath(fPts), fill:"none" }, defs);
+  const ferry = el("g", {}, ground);
+  el("polygon", { points:`-9,0 9,0 6,4 -6,4`, fill:"#fff", stroke:"#4a3a6e", "stroke-width":0.8 }, ferry);
+  el("rect", { x:-4, y:-4, width:8, height:4, rx:1, fill:"#ff7096" }, ferry);
+  const amF = el("animateMotion", { dur:"31s", repeatCount:"indefinite" }, ferry);
+  el("mpath", { href:`#${ferryPathId}` }, amF);
+
+  // Roads (Catmull-Rom)
+  const roads = [
+    [[0,3.7],[7,3.7],[14,3.7],[21.2,3.7]],
+    [[0,7.1],[7,7.1],[14,7.1],[21.2,7.1]],
+    [[0,10.5],[7,10.5],[14,10.5],[21.2,10.5]],
+    [[0,13.9],[7,13.9],[14,13.9],[21.2,13.9]],
+    [[3.7,0],[3.7,7],[3.7,14],[3.7,19]],
+    [[10.5,0],[10.5,7],[10.5,14],[10.5,19]],
+    [[17.3,0],[17.3,7],[17.3,14],[17.3,19]]
+  ];
+  const roadPaths = [];
+  roads.forEach((pts, ri) => {
+    const d = catmullRomPath(pts.map(p=>iso(p[0],p[1])));
+    roadPaths.push(d);
+    const mainR = ri === 1 || ri === 2 || ri === 5;
+    const rw = (mainR ? 13 : 9) * k;
+    el("path", { d, fill:"none", stroke: CONFIG.COLORS.roadEdge, "stroke-width": rw + 3*k, "stroke-linecap":"round" }, ground);
+    el("path", { d, fill:"none", stroke: CONFIG.COLORS.roadFill, "stroke-width": rw, "stroke-linecap":"round" }, ground);
+    if(mainR) el("path", { d, fill:"none", stroke: CONFIG.COLORS.dash, "stroke-width": 1.3*k, "stroke-dasharray":`${5*k} ${5*k}` }, ground);
+  });
+
+  // Roundabout at (10.5, 10.5)
+  const rb = iso(10.5, 10.5);
+  el("ellipse", { cx:rb[0], cy:rb[1], rx:16*k, ry:8*k, fill:CONFIG.COLORS.roadFill, stroke:CONFIG.COLORS.roadEdge, "stroke-width":1.5*k }, ground);
+  el("ellipse", { cx:rb[0], cy:rb[1], rx:8*k, ry:4*k, fill:CONFIG.COLORS.park }, ground);
+
+  // Draw Parcel Pads
+  function drawPad(cx, cy, half, fill){
+    const p = [iso(cx-half,cy-half), iso(cx+half,cy-half), iso(cx+half,cy+half), iso(cx-half,cy+half)];
+    el("polygon", { points:p.map(q=>q.join(",")).join(" "), fill, stroke:CONFIG.COLORS.stroke, "stroke-width":0.85 }, ground);
+  }
+  drawPad(CONFIG.PARK[0], CONFIG.PARK[1], 1.25, CONFIG.COLORS.park);
+  drawPad(CONFIG.MAIN[0], CONFIG.MAIN[1], 1.28, CONFIG.COLORS.plaza);
+  data.projects.forEach(p => {
+    const padFill = p.done ? CONFIG.COLORS.plaza : p.started ? CONFIG.COLORS.dirt : CONFIG.COLORS.sand;
+    drawPad(p.coord[0], p.coord[1], 1.18, padFill);
+  });
+
+  // Fullscreen animated cars on roads
+  if(isFS){
+    const carCols = ["#ff7aa2","#ffd166","#5ce1e6","#a78bfa","#6ee7b7","#fb923c"];
+    for(let i=0;i<6;i++){
+      const cid = "road-c-"+i;
+      el("path", { id:cid, d:roadPaths[i % roadPaths.length], fill:"none" }, defs);
+      const car = el("g", {}, ground);
+      el("rect", { x:-4.5*k, y:-2.2*k, width:9*k, height:4.4*k, rx:2*k, fill:carCols[i], stroke:"#2a2160", "stroke-width":0.7 }, car);
+      const am = el("animateMotion", { dur:`${14 + i*3}s`, repeatCount:"indefinite", rotate:"auto", begin:`-${i*2.3}s` }, car);
+      el("mpath", { href:`#${cid}` }, am);
+    }
+  }
+
+  // Depth-sorted object list
+  const items = [];
+
+  // Entrance sign
+  items.push({ depth: 0.4, draw: (g) => {
+    const p = iso(7.2, 0.2);
+    el("line",{x1:p[0]-22*k,y1:p[1],x2:p[0]-22*k,y2:p[1]-26*k,stroke:"#fff","stroke-width":2*k},g);
+    el("line",{x1:p[0]+22*k,y1:p[1],x2:p[0]+22*k,y2:p[1]-26*k,stroke:"#fff","stroke-width":2*k},g);
+    el("rect",{x:p[0]-36*k,y:p[1]-34*k,width:72*k,height:16*k,rx:4*k,fill:"#5b3fd6",stroke:"#fff","stroke-width":1.2*k},g);
+    const t = el("text",{x:p[0],y:p[1]-23*k,fill:"#fff","font-size":8.2*k,"font-weight":"800","text-anchor":"middle"},g);
+    t.textContent = "LİNGUACİTY";
+  }});
+
+  // Fountain in park
+  items.push({ depth: CONFIG.PARK[0]+CONFIG.PARK[1], draw: (g) => {
+    const p = iso(CONFIG.PARK[0], CONFIG.PARK[1]);
+    el("ellipse",{cx:p[0],cy:p[1],rx:14*k,ry:7*k,fill:"#bce4fa",stroke:"#8ba5c4","stroke-width":1.4*k},g);
+    el("rect",{x:p[0]-3*k,y:p[1]-11*k,width:6*k,height:11*k,fill:"#d8d2e8"},g);
+    el("path",{d:`M ${p[0]} ${p[1]-11*k} Q ${p[0]-8*k} ${p[1]-20*k} ${p[0]-10*k} ${p[1]-3*k} M ${p[0]} ${p[1]-11*k} Q ${p[0]+8*k} ${p[1]-20*k} ${p[0]+10*k} ${p[1]-3*k}`,fill:"none",stroke:"#7cc7f0","stroke-width":1.5*k,class:"bob"},g);
+  }});
+
+  // Suspension Bridge across Lingua Boğazı
+  items.push({ depth: 22.8 + 8.8, draw: (g) => {
+    const a = iso(20.6, 8.8), b = iso(24.7, 8.8), t1 = iso(21.6, 8.8), t2 = iso(23.7, 8.8);
+    el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#fff","stroke-width":6*k},g);
+    el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#c4b8db","stroke-width":3*k},g);
+    [t1,t2].forEach(pt => {
+      el("line",{x1:pt[0]-3*k,y1:pt[1]+4*k,x2:pt[0]-3*k,y2:pt[1]-34*k,stroke:"#ff6b8b","stroke-width":2.2*k},g);
+      el("line",{x1:pt[0]+3*k,y1:pt[1]+4*k,x2:pt[0]+3*k,y2:pt[1]-34*k,stroke:"#ff6b8b","stroke-width":2.2*k},g);
+      el("line",{x1:pt[0]-3*k,y1:pt[1]-22*k,x2:pt[0]+3*k,y2:pt[1]-22*k,stroke:"#ff6b8b","stroke-width":1.6*k},g);
+    });
+    el("path",{d:`M ${a[0]} ${a[1]} Q ${t1[0]-8*k} ${t1[1]-14*k} ${t1[0]} ${t1[1]-33*k} Q ${(t1[0]+t2[0])/2} ${(t1[1]+t2[1])/2-12*k} ${t2[0]} ${t2[1]-33*k} Q ${t2[0]+8*k} ${t2[1]-14*k} ${b[0]} ${b[1]}`,fill:"none",stroke:"#fff","stroke-width":1.4*k},g);
+  }});
+
+  // 2 Scenic Landmarks on far bank (Tower + Lighthouse)
+  items.push({ depth: 24.8 + 3.2, draw: (g) => {
+    const p = iso(24.8, 3.2);
+    el("rect",{x:p[0]-7*k,y:p[1]-34*k,width:14*k,height:34*k,fill:"#e8dcc8",stroke:CONFIG.COLORS.stroke},g);
+    el("polygon",{points:`${p[0]-9*k},${p[1]-34*k} ${p[0]+9*k},${p[1]-34*k} ${p[0]},${p[1]-52*k}`,fill:"#7e8ca6",stroke:CONFIG.COLORS.stroke},g);
+  }});
+  items.push({ depth: 24.7 + 14.5, draw: (g) => {
+    const p = iso(24.7, 14.5);
+    el("ellipse",{cx:p[0],cy:p[1],rx:12*k,ry:6*k,fill:"#efe4d4"},g);
+    el("rect",{x:p[0]-5*k,y:p[1]-24*k,width:10*k,height:24*k,fill:"#fff",stroke:CONFIG.COLORS.stroke},g);
+    el("polygon",{points:`${p[0]-7*k},${p[1]-24*k} ${p[0]+7*k},${p[1]-24*k} ${p[0]},${p[1]-34*k}`,fill:"#ff7096"},g);
+  }});
+
+  // Procedural neighborhood tiny houses & trees on outer rim
+  const wallCols = ["#f9efe3","#f3e2d8","#e8e4f5","#eef5e8"];
+  const roofCols = ["#e07a5f","#d9826c","#8c7aa9","#6fa89b"];
+  for(let gx=0.6; gx<25.4; gx+=1.15){
+    for(let gy=0.6; gy<18.4; gy+=1.15){
+      const h = hash2(gx, gy);
+      const x = gx + (h-0.5)*0.35, y = gy + (hash2(gy,gx)-0.5)*0.35;
+      if(x > 20.4 && x < 24.5) continue;
+      let near = Math.hypot(x-CONFIG.PARK[0],y-CONFIG.PARK[1]) < 1.55 || Math.hypot(x-CONFIG.MAIN[0],y-CONFIG.MAIN[1]) < 1.55;
+      if(!near){
+        for(const p of CONFIG.PARCELS){ if(Math.hypot(x-p[0],y-p[1]) < 1.52){ near=true; break; } }
+      }
+      if(near) continue;
+      if([3.7,7.1,10.5,13.9].some(ry=>Math.abs(y-ry)<0.55) || [3.7,10.5,17.3].some(rx=>Math.abs(x-rx)<0.55)) continue;
+      items.push({ depth: x + y, draw: (g) => {
+        const p = iso(x,y);
+        if(h < 0.34){
+          el("rect",{x:p[0]-1.2*k,y:p[1]-5*k,width:2.4*k,height:6*k,fill:"#8d6346"},g);
+          el("circle",{cx:p[0],cy:p[1]-9*k,r:5.2*k,fill:h<0.17?"#7ac77b":"#5fb36d",stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
+        } else {
+          const hw = 5.5*k, hh = 2.8*k, bh = (6 + (h*7))*k;
+          const wc = wallCols[Math.floor(h*4)%4], rc = roofCols[Math.floor(hash2(x,y)*4)%4];
+          el("polygon",{points:`${p[0]-hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-bh} ${p[0]-hw},${p[1]-bh}`,fill:wc,stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
+          el("polygon",{points:`${p[0]+hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-bh} ${p[0]+hw},${p[1]-bh}`,fill:shade(wc,-14),stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
+          el("polygon",{points:`${p[0]-hw},${p[1]-bh} ${p[0]},${p[1]-bh+hh} ${p[0]+hw},${p[1]-bh} ${p[0]},${p[1]-bh-hh*1.6}`,fill:rc,stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
+        }
+      }});
+    }
+  }
+
+  // Helper: Draw isometric building box + roof + states
+  function drawBuilding(g, obj, idx){
+    const isMain = Boolean(obj.main);
+    const p = iso(obj.coord[0], obj.coord[1]);
+    const isSel = selectedId === obj.id;
+    const wrap = el("g", {
+      class: "bldg-pop",
+      style: `animation-delay:${Math.min(idx,16)*0.04}s;cursor:pointer;`,
+      role: "button",
+      tabindex: "0",
+      "aria-label": isMain ? "Lingua Akademi Merkez Bina" : `${obj.name}: yüzde ${Math.round(obj.progress*100)}, seviye ${obj.floors} / 4${obj.late?", tekrar zamanı":""}`
+    }, g);
+    wrap.addEventListener("click", (e) => { e.stopPropagation(); onSelect(obj); });
+
+    // CASE 0: EMPTY PLOT (0% solved)
+    if(!isMain && !obj.started){
+      const hs = 0.95;
+      const cA=iso(obj.coord[0]-hs,obj.coord[1]-hs), cB=iso(obj.coord[0]+hs,obj.coord[1]-hs), cC=iso(obj.coord[0]+hs,obj.coord[1]+hs), cD=iso(obj.coord[0]-hs,obj.coord[1]+hs);
+      const stCol = isSel ? "#ffffff" : "#ff8a3d";
+      el("polygon",{points:`${cA} ${cB} ${cC} ${cD}`,fill:"none",stroke:stCol,"stroke-width":isSel?2.8*k:1.6*k,"stroke-dasharray":`${4*k} ${3*k}`},wrap);
+      [cA,cB,cC,cD].forEach(c => {
+        el("polygon",{points:`${c[0]-2.6*k},${c[1]} ${c[0]+2.6*k},${c[1]} ${c[0]},${c[1]-6*k}`,fill:"#ff6b2b"},wrap);
+      });
+      el("rect",{x:p[0]+6*k,y:p[1]+1*k,width:7*k,height:4*k,fill:"#d96b43",stroke:"#7c2d12","stroke-width":0.5},wrap);
+      el("line",{x1:p[0]-10*k,y1:p[1]+2*k,x2:p[0]-10*k,y2:p[1]-14*k,stroke:"#8d6346","stroke-width":1.6*k},wrap);
+      el("line",{x1:p[0]+10*k,y1:p[1]+2*k,x2:p[0]+10*k,y2:p[1]-14*k,stroke:"#8d6346","stroke-width":1.6*k},wrap);
+      el("rect",{x:p[0]-20*k,y:p[1]-25*k,width:40*k,height:16*k,rx:3*k,fill:"#fff",stroke:isSel?"#8b5cf6":"#ff8a3d","stroke-width":isSel?2*k:1*k},wrap);
+      el("rect",{x:p[0]-20*k,y:p[1]-25*k,width:40*k,height:5*k,rx:2*k,fill:"#ff8a3d"},wrap);
+      const t1 = el("text",{x:p[0],y:p[1]-21.2*k,fill:"#fff","font-size":3.8*k,"font-weight":"800","text-anchor":"middle"},wrap);
+      t1.textContent = obj.cat==="vault" ? "DEPO ARSASI" : "KONU ARSASI";
+      const nm = obj.name.length > 13 ? obj.name.slice(0,12)+"…" : obj.name;
+      const t2 = el("text",{x:p[0],y:p[1]-13.5*k,fill:"#231942","font-size":5.4*k,"font-weight":"800","text-anchor":"middle"},wrap);
+      t2.textContent = nm;
+      if(obj.aiCount > 0){
+        el("rect",{x:p[0]+11*k,y:p[1]-31*k,width:16*k,height:9*k,rx:4.5*k,fill:"#9333ea",stroke:"#fff","stroke-width":0.8},wrap);
+        const at = el("text",{x:p[0]+19*k,y:p[1]-24.8*k,fill:"#fff","font-size":5.2*k,"font-weight":"800","text-anchor":"middle"},wrap);
+        at.textContent = `✨+${obj.aiCount}`;
+      }
+      el("circle",{cx:p[0],cy:p[1]-10*k,r:24*k,fill:"transparent"},wrap);
+      return;
+    }
+
+    // CASE 1 & 2: CONSTRUCTION OR COMPLETED OR MAIN
+    const BS = k * (isMain ? 1.1 : 0.92);
+    const hw = 22 * BS, hh = 11 * BS;
+    const L = isMain ? Math.min(8, Math.max(5, 5 + Math.floor(data.doneCount/5))) : obj.floors;
+    const flH = 8.5 * BS, baseH = 7 * BS;
+    const H = baseH + L * flH;
+    const col = isMain ? CONFIG.COLORS.main : obj.color;
+    const wallBase = isMain ? "#e9ddff" : shade(col, 62);
+    const wallL = wallBase, wallR = shade(wallBase, -20);
+    const st = isSel ? "#ffffff" : CONFIG.COLORS.stroke;
+    const sw = isSel ? 2.4*k : 0.9;
+
+    el("ellipse",{cx:p[0],cy:p[1]+2*BS,rx:hw*1.12,ry:hh*1.12,fill:"rgba(30,20,60,.18)"},wrap);
+
+    const isSite = !isMain && !obj.done;
+    const fS = 1.05;
+    const fA=iso(obj.coord[0]-fS,obj.coord[1]-fS), fB=iso(obj.coord[0]+fS,obj.coord[1]-fS), fC=iso(obj.coord[0]+fS,obj.coord[1]+fS), fD=iso(obj.coord[0]-fS,obj.coord[1]+fS);
+    if(isSite){
+      el("polyline",{points:`${fD} ${fA} ${fB}`,fill:"none",stroke:"#fff","stroke-width":3*k,"stroke-linejoin":"round"},wrap);
+    }
+
+    el("polygon",{points:`${p[0]-hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-3*BS} ${p[0]-hw},${p[1]-3*BS}`,fill:"#b8aec9"},wrap);
+    el("polygon",{points:`${p[0]+hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-3*BS} ${p[0]+hw},${p[1]-3*BS}`,fill:"#9c91b2"},wrap);
+
+    el("polygon",{points:`${p[0]-hw},${p[1]-3*BS} ${p[0]},${p[1]+hh-3*BS} ${p[0]},${p[1]+hh-H} ${p[0]-hw},${p[1]-H}`,fill:wallL,stroke:st,"stroke-width":sw},wrap);
+    el("polygon",{points:`${p[0]+hw},${p[1]-3*BS} ${p[0]},${p[1]+hh-3*BS} ${p[0]},${p[1]+hh-H} ${p[0]+hw},${p[1]-H}`,fill:wallR,stroke:st,"stroke-width":sw},wrap);
+
+    el("polygon",{points:`${p[0]-hw},${p[1]-H+3*BS} ${p[0]},${p[1]+hh-H+3*BS} ${p[0]},${p[1]+hh-H} ${p[0]-hw},${p[1]-H}`,fill:col},wrap);
+    el("polygon",{points:`${p[0]+hw},${p[1]-H+3*BS} ${p[0]},${p[1]+hh-H+3*BS} ${p[0]},${p[1]+hh-H} ${p[0]+hw},${p[1]-H}`,fill:shade(col,-22)},wrap);
+
+    el("polygon",{points:`${p[0]-hw*0.58},${p[1]+hh*0.42-3*BS} ${p[0]-hw*0.36},${p[1]+hh*0.64-3*BS} ${p[0]-hw*0.36},${p[1]+hh*0.64-9*BS} ${p[0]-hw*0.58},${p[1]+hh*0.42-9*BS}`,fill:"#7c4d3a"},wrap);
+
+    for(let f=0; f<L; f++){
+      const fy = baseH + f*flH + 1.5*BS;
+      for(let w=0; w<2; w++){
+        const u1 = 0.22 + w*0.42, u2 = u1 + 0.22;
+        const litL = ((f*3 + w + 0 + L) % 4) !== 0;
+        const litR = ((f*3 + w + 2 + L) % 4) !== 0;
+        el("polygon",{
+          points:`${p[0]-hw*(1-u1)},${p[1]+hh*u1-fy} ${p[0]-hw*(1-u2)},${p[1]+hh*u2-fy} ${p[0]-hw*(1-u2)},${p[1]+hh*u2-fy-4.5*BS} ${p[0]-hw*(1-u1)},${p[1]+hh*u1-fy-4.5*BS}`,
+          fill: litL ? "#ffe9a8" : "#6c6196"
+        },wrap);
+        el("polygon",{
+          points:`${p[0]+hw*(1-u1)},${p[1]+hh*u1-fy} ${p[0]+hw*(1-u2)},${p[1]+hh*u2-fy} ${p[0]+hw*(1-u2)},${p[1]+hh*u2-fy-4.5*BS} ${p[0]+hw*(1-u1)},${p[1]+hh*u1-fy-4.5*BS}`,
+          fill: litR ? "#ffd97d" : "#594f82"
+        },wrap);
+      }
+    }
+
+    let topH = H;
+    if(isSite){
+      const uH = H + 9*BS;
+      el("polygon",{points:`${p[0]},${p[1]-H-hh} ${p[0]+hw},${p[1]-H} ${p[0]},${p[1]-H+hh} ${p[0]-hw},${p[1]-H}`,fill:"#cfd4df",stroke:CONFIG.COLORS.stroke},wrap);
+      [[p[0]-hw,p[1]],[p[0],p[1]+hh],[p[0]+hw,p[1]],[p[0],p[1]-hh]].forEach(pt => {
+        el("line",{x1:pt[0],y1:pt[1]-H,x2:pt[0],y2:pt[1]-uH,stroke:"#aeb6c8","stroke-width":2*BS},wrap);
+      });
+      el("polygon",{points:`${p[0]},${p[1]-uH-hh} ${p[0]+hw},${p[1]-uH} ${p[0]},${p[1]-uH+hh} ${p[0]-hw},${p[1]-uH}`,fill:"rgba(207,212,223,.45)",stroke:"#8c96ad","stroke-dasharray":`${3*BS} ${2*BS}`},wrap);
+      el("line",{x1:p[0]-hw-2*BS,y1:p[1]-2*BS,x2:p[0]-hw-2*BS,y2:p[1]-uH,stroke:"#ff8c32","stroke-width":1.1*BS},wrap);
+      el("line",{x1:p[0],y1:p[1]+hh-2*BS,x2:p[0],y2:p[1]+hh-uH,stroke:"#ff8c32","stroke-width":1.1*BS},wrap);
+      el("line",{x1:p[0]-hw-2*BS,y1:p[1]-H*0.5,x2:p[0],y2:p[1]+hh-H*0.5,stroke:"#ff8c32","stroke-width":1.1*BS,"stroke-dasharray":`${3*BS} ${2*BS}`},wrap);
+
+      const cx = p[0] + hw + 6*BS, cy = p[1] - 2*BS, cTop = p[1] - uH - 18*BS;
+      el("line",{x1:cx,y1:cy,x2:cx,y2:cTop,stroke:"#f5b700","stroke-width":2.6*BS},wrap);
+      el("line",{x1:cx-24*BS,y1:cTop+3*BS,x2:cx+10*BS,y2:cTop+3*BS,stroke:"#f5b700","stroke-width":2.2*BS},wrap);
+      el("rect",{x:cx+6*BS,y:cTop+1*BS,width:5*BS,height:4*BS,fill:"#6c6196"},wrap);
+      const trol = el("g",{class:"crane-trolley"},wrap);
+      el("rect",{x:cx-22*BS,y:cTop+4*BS,width:4*BS,height:2.5*BS,fill:"#3b2f63"},trol);
+      const hk = el("g",{class:"crane-hook"},trol);
+      el("line",{x1:cx-20*BS,y1:cTop+6.5*BS,x2:cx-20*BS,y2:cTop+16*BS,stroke:"#3b2f63","stroke-width":0.9*BS},hk);
+      el("rect",{x:cx-24*BS,y:cTop+16*BS,width:8*BS,height:2.5*BS,fill:col},hk);
+
+      el("line",{x1:fD[0],y1:fD[1],x2:fC[0],y2:fC[1],stroke:col,"stroke-width":4.2*k,"stroke-linecap":"round"},wrap);
+      el("line",{x1:fC[0],y1:fC[1],x2:fB[0],y2:fB[1],stroke:"#fff","stroke-width":3*k,"stroke-linecap":"round"},wrap);
+      const bx = cx + 2*BS, by = cTop + 10*BS;
+      const bub = el("g",{class:"bob"},wrap);
+      el("circle",{cx:bx,cy:by,r:7*BS,fill:obj.late?"#ef4444":"#fff",stroke:"#1c1740","stroke-width":1.1*BS},bub);
+      const bt = el("text",{x:bx,y:by+2.5*BS,fill:obj.late?"#fff":"#1c1740","font-size":6.5*BS,"font-weight":"800","text-anchor":"middle"},bub);
+      bt.textContent = obj.late ? "!" : (obj.nextDays !== null ? `${Math.max(0,obj.nextDays)}g` : `${obj.inFloor}`);
+      if(obj.late){
+        for(let s=0;s<2;s++){
+          el("circle",{cx:p[0]+(s*5-2)*BS,cy:p[1]-uH-6*BS,r:4*BS,fill:"rgba(180,180,200,.7)",class:"smoke-rise",style:`animation-delay:${s*1.2}s`},wrap);
+        }
+      }
+      topH = uH + 14*BS;
+    } else {
+      const roofCol = isMain ? CONFIG.COLORS.main : CONFIG.COLORS.gold;
+      el("polygon",{points:`${p[0]},${p[1]-H-hh} ${p[0]+hw},${p[1]-H} ${p[0]},${p[1]-H+hh} ${p[0]-hw},${p[1]-H}`,fill:roofCol,stroke:st,"stroke-width":sw},wrap);
+      if(isMain){
+        el("polygon",{points:`${p[0]-hw*0.55},${p[1]-H} ${p[0]},${p[1]-H+hh*0.55} ${p[0]+hw*0.55},${p[1]-H} ${p[0]},${p[1]-H-22*BS}`,fill:CONFIG.COLORS.gold,stroke:st,"stroke-width":0.9},wrap);
+        el("circle",{cx:p[0],cy:p[1]-H-7*BS,r:4.5*BS,fill:"#fff",stroke:"#1c1740","stroke-width":0.9},wrap);
+        el("path",{d:`M ${p[0]} ${p[1]-H-7*BS} L ${p[0]} ${p[1]-H-10*BS} M ${p[0]} ${p[1]-H-7*BS} L ${p[0]+2.5*BS} ${p[1]-H-7*BS}`,stroke:"#1c1740","stroke-width":0.9},wrap);
+        topH = H + 26*BS;
+      } else {
+        el("polygon",{points:`${p[0]-hw*0.65},${p[1]-H} ${p[0]},${p[1]-H+hh*0.65} ${p[0]+hw*0.65},${p[1]-H} ${p[0]},${p[1]-H-14*BS}`,fill:col,stroke:st,"stroke-width":0.8},wrap);
+        el("line",{x1:p[0],y1:p[1]-H-12*BS,x2:p[0],y2:p[1]-H-29*BS,stroke:"#fff","stroke-width":1.6*BS},wrap);
+        el("polygon",{points:`${p[0]},${p[1]-H-29*BS} ${p[0]+14*BS},${p[1]-H-24*BS} ${p[0]},${p[1]-H-19*BS}`,fill:"#ff5c93",class:"flag-wave"},wrap);
+        topH = H + 30*BS;
+      }
+    }
+
+    const sy = p[1] - topH - 10*BS;
+    el("path",{d:`M ${p[0]-7*BS} ${sy-7*BS} L ${p[0]+7*BS} ${sy-7*BS} L ${p[0]+7*BS} ${sy+1*BS} L ${p[0]} ${sy+7*BS} L ${p[0]-7*BS} ${sy+1*BS} Z`,fill:col,stroke:"#fff","stroke-width":1.1*BS},wrap);
+    const stxt = el("text",{x:p[0],y:sy+2*BS,fill:"#fff","font-size":7.5*BS,"font-weight":"800","text-anchor":"middle"},wrap);
+    stxt.textContent = isMain ? "★" : String(L);
+
+    if(!isMain && obj.aiCount > 0){
+      el("rect",{x:p[0]+8*BS,y:sy-8*BS,width:17*BS,height:9*BS,rx:4.5*BS,fill:"#9333ea",stroke:"#fff","stroke-width":0.8},wrap);
+      const at = el("text",{x:p[0]+16.5*BS,y:sy-1.5*BS,fill:"#fff","font-size":5.5*BS,"font-weight":"800","text-anchor":"middle"},wrap);
+      at.textContent = `✨+${obj.aiCount}`;
+    }
+    el("circle",{cx:p[0],cy:p[1]-H*0.5,r:24*BS,fill:"transparent"},wrap);
+  }
+
+  items.push({ depth: CONFIG.MAIN[0] + CONFIG.MAIN[1], draw: (g) => drawBuilding(g, { id:"__main__", main:true, name:"Lingua Akademi", coord:CONFIG.MAIN }, 0) });
+  data.projects.forEach((p, idx) => {
+    items.push({ depth: p.coord[0] + p.coord[1], draw: (g) => drawBuilding(g, p, idx+1) });
+  });
+
+  items.sort((a,b) => a.depth - b.depth);
+  const objLayer = el("g", {}, svg);
+  items.forEach(it => it.draw(objLayer));
+
+  if(isFS){
+    for(let c=0;c<3;c++){
+      const cg = el("g",{opacity:"0.18",fill:"#fff"},svg);
+      el("ellipse",{cx:svgW*(0.15+c*0.3),cy:42+c*18,rx:36,ry:11},cg);
+      el("ellipse",{cx:svgW*(0.17+c*0.3),cy:36+c*18,rx:22,ry:10},cg);
+    }
+  }
+  return { width: svgW, height: svgH };
+}
+
+/* ================= 6. OFFLINE 50-QUESTION GENERATOR ================= */
+const SUBJ = [
+  {s:"I",be:"am",was:"was",have:"have",do:"do",s3:false},
+  {s:"You",be:"are",was:"were",have:"have",do:"do",s3:false},
+  {s:"He",be:"is",was:"was",have:"has",do:"does",s3:true},
+  {s:"She",be:"is",was:"was",have:"has",do:"does",s3:true},
+  {s:"We",be:"are",was:"were",have:"have",do:"do",s3:false},
+  {s:"They",be:"are",was:"were",have:"have",do:"do",s3:false}
+];
+const VERBS = [
+  {v1:"work",vs:"works",v2:"worked",v3:"worked",ing:"working",obj:"on the automation project"},
+  {v1:"check",vs:"checks",v2:"checked",v3:"checked",ing:"checking",obj:"the sensor logs"},
+  {v1:"write",vs:"writes",v2:"wrote",v3:"written",ing:"writing",obj:"a short English summary"},
+  {v1:"study",vs:"studies",v2:"studied",v3:"studied",ing:"studying",obj:"new vocabulary phrases"},
+  {v1:"build",vs:"builds",v2:"built",v3:"built",ing:"building",obj:"a mobile app prototype"},
+  {v1:"review",vs:"reviews",v2:"reviewed",v3:"reviewed",ing:"reviewing",obj:"the technical report"},
+  {v1:"test",vs:"tests",v2:"tested",v3:"tested",ing:"testing",obj:"the backup system"},
+  {v1:"speak",vs:"speaks",v2:"spoke",v3:"spoken",ing:"speaking",obj:"with the client team"},
+  {v1:"finish",vs:"finishes",v2:"finished",v3:"finished",ing:"finishing",obj:"the daily module"},
+  {v1:"plan",vs:"plans",v2:"planned",v3:"planned",ing:"planning",obj:"the weekly schedule"}
+];
+const GRAMMAR_BANK = {
+  "g-modals":[
+    ["You ___ wear safety glasses in the plant.","must",["must","must to","musted","musting"],"Zorunluluk bildiren 'must' sonrası fiil yalın gelir."],
+    ["She ___ speak three languages fluently.","can",["can","cans","can to","canning"],"Modal fiiller -s veya to almaz."],
+    ["We ___ review these cards before sleeping.","should",["should","shoulds","should to","shoulding"],"Tavsiye için 'should + V1' kullanılır."],
+    ["It ___ rain later, take an umbrella.","might",["might","mights","might to","mighting"],"Düşük ihtimal için 'might + V1'."],
+    ["___ you help me configure this drive?","Could",["Could","Could to","Shoulds","Musts"],"Kibar rica için 'Could you + V1'."]
+  ],
+  "g-passive":[
+    ["The logs ___ saved every ten seconds.","are",["are","is","be","was being"],"Çoğul özne + geniş zaman edilgen: are + V3."],
+    ["This bridge ___ built decades ago.","was",["was","were","is","has"],"Tekil özne + geçmiş zaman edilgen: was + V3."],
+    ["The new version will ___ released tomorrow.","be",["be","been","being","is"],"Gelecek edilgen: will be + V3."],
+    ["English is ___ all around the world.","spoken",["spoken","speak","spoke","speaking"],"Edilgen yapıda ana fiil daima V3 olur."],
+    ["The faulty sensor has been ___.","replaced",["replaced","replace","replacing","replaces"],"Present Perfect Passive: has been + V3."]
+  ],
+  "g-if":[
+    ["If you practice daily, you ___ improve fast.","will",["will","would","had","were"],"Type 1 (gerçek olasılık): If + V1, will + V1."],
+    ["If I ___ more free time, I would learn Spanish.","had",["had","have","will have","having"],"Type 2 (hayali): If + V2, would + V1."],
+    ["If we had tested earlier, we ___ caught the bug.","would have",["would have","will have","had","would"],"Type 3 (geçmiş pişmanlık): If + had V3, would have V3."],
+    ["If water reaches 100°C, it ___.","boils",["boils","will boil","boiled","would boil"],"Type 0 (bilimsel gerçek): her iki taraf geniş zaman."],
+    ["She won't call unless she ___ help.","needs",["needs","will need","needed","needing"],"Unless (= if not) yan cümlesinde will kullanılmaz."]
+  ],
+  "g-rel":[
+    ["The engineer ___ fixed the servo is here.","who",["who","which","where","what"],"Kişiler için 'who' kullanılır."],
+    ["Here is the tool ___ measures latency.","which",["which","who","where","whose"],"Nesneler için 'which' kullanılır."],
+    ["That is the office ___ we met last year.","where",["where","who","which","whose"],"Yer bildirirken 'where' kullanılır."],
+    ["I met a developer ___ app went viral.","whose",["whose","who","which","where"],"Aitlik ('kimin') için 'whose' kullanılır."],
+    ["Istanbul, ___ sits on two continents, is huge.","which",["which","that","who","where"],"Virgülden sonra (non-defining) 'that' değil 'which' gelir."]
+  ],
+  "g-gerund":[
+    ["I really enjoy ___ new apps.","building",["building","to build","build","built"],"'Enjoy' fiili kendisinden sonra V-ing (gerund) alır."],
+    ["They decided ___ the meeting to Friday.","to move",["to move","moving","move","moved"],"'Decide' fiili 'to + V1' (infinitive) alır."],
+    ["Thank you for ___ me out today.","helping",["helping","to help","help","helped"],"Edatlardan (for, in, at, about) sonra daima V-ing gelir."],
+    ["She promised ___ the report on time.","to send",["to send","sending","send","sent"],"'Promise' fiili 'to + V1' alır."],
+    ["You should avoid ___ late-night coffee.","drinking",["drinking","to drink","drink","drank"],"'Avoid' fiili daima V-ing alır."]
+  ],
+  "g-rep":[
+    ["He said that he ___ busy then.","was",["was","is","will be","be"],"Dolaylı anlatımda 'am/is' geçmişe ('was') kayar."],
+    ["She ___ me that the file was ready.","told",["told","said","spoke","talked"],"Kişi nesnesi ('me') varsa 'tell/told' kullanılır."],
+    ["They asked ___ I could join the call.","if",["if","that","what","do"],"Evet/hayır soruları 'if / whether' ile aktarılır."],
+    ["He said he ___ finished the task.","had",["had","has","have","is"],"Past/Present Perfect dolaylı anlatımda 'had + V3' olur."],
+    ["She told us ___ wait outside.","to",["to","that","for","at"],"Emir/rica aktarımında 'tell + kişi + to V1' kullanılır."]
+  ],
+  "g-conj":[
+    ["___ it was raining, we walked to the ferry.","Although",["Although","Despite","Because of","However"],"Tam cümleden önce 'Although' gelir."],
+    ["___ the heavy traffic, he arrived on time.","Despite",["Despite","Although","Even though","Because"],"İsim grubundan önce 'Despite' kullanılır."],
+    ["I stayed home ___ I had a fever.","because",["because","so","although","despite"],"Sebep bağlacı olarak 'because + cümle' kullanılır."],
+    ["The drive failed; ___, the line stopped.","therefore",["therefore","although","despite","unless"],"Sonuç bildirmek için 'therefore' (bu yüzden) kullanılır."],
+    ["You can pay either by card ___ in cash.","or",["or","nor","and","but"],"'Either ... or' kalıbı birlikte kullanılır."]
+  ],
+  "g-prep":[
+    ["The flight departs ___ 07:30.","at",["at","on","in","to"],"Kesin saatlerden önce 'at' kullanılır."],
+    ["We have a review meeting ___ Monday.","on",["on","in","at","by"],"Günlerden önce 'on' kullanılır."],
+    ["She moved to Istanbul ___ October.","in",["in","on","at","to"],"Aylar ve yıllardan önce 'in' kullanılır."],
+    ["He is in charge ___ customer support.","of",["of","for","at","with"],"Doğru kalıp: 'in charge of'."],
+    ["I'm really interested ___ automation.","in",["in","on","at","for"],"Doğru kalıp: 'interested in'."]
+  ],
+  "g-phrasal":[
+    ["We need to ___ out the root cause.","figure",["figure","make","do","take"],"'Figure out' = çözmek, anlamak."],
+    ["Don't ___ off today's practice.","put",["put","set","give","run"],"'Put off' = ertelemek."],
+    ["Our team will ___ into the bug.","look",["look","watch","see","view"],"'Look into' = incelemek, araştırmak."],
+    ["We ___ out of coffee this morning.","ran",["ran","went","fell","took"],"'Run out of' = tükenmek."],
+    ["Never ___ up on learning English.","give",["give","turn","break","call"],"'Give up' = pes etmek, vazgeçmek."]
+  ],
+  "g-comp":[
+    ["This SSD is much ___ than the old disk.","faster",["faster","more fast","fastest","fast"],"Tek heceli sıfatlarda '-er + than' kullanılır."],
+    ["That was the ___ presentation of the day.","best",["best","goodest","most good","better"],"Good → better → the best."],
+    ["This route is ___ expensive than the tunnel.","more",["more","most","much","very"],"Uzun sıfatlarda 'more + sıfat + than'."],
+    ["The more you practice, the ___ it gets.","easier",["easier","easy","easiest","more easy"],"'The more ..., the -er ...' kalıbı."],
+    ["His English is getting ___ every week.","better",["better","gooder","best","more good"],"Giderek iyileşme: 'getting better'."]
+  ],
+  "g-wish":[
+    ["I wish I ___ closer to the office.","lived",["lived","live","will live","living"],"Şimdiki zaman dileği için Past Simple (V2) kullanılır."],
+    ["I wish I ___ studied harder last year.","had",["had","have","would","was"],"Geçmiş pişmanlık: wish + had + V3."],
+    ["I wish it ___ stop raining soon.","would",["would","will","had","did"],"Değişmesini istediğimiz durumlarda: wish + would."],
+    ["She wishes she ___ play the piano.","could",["could","can","will","may"],"Yetenek dileğinde 'can' yerine 'could' gelir."],
+    ["If only we ___ backed up the data!","had",["had","have","were","did"],"Geçmiş 'keşke': If only + had + V3."]
+  ]
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function generateQuestion(topic, qIndex){
+  if(topic.cat === "vault"){
+    const allWords = [...topic.words, ...(STATE.prog[topic.id]?.customWords || [])];
+    const target = allWords[qIndex % allWords.length];
+    const others = shuffle(allWords.filter(w => w.en !== target.en)).slice(0,3);
+    const mode = qIndex % 3;
+    if(mode === 0){
+      return {
+        stem: `"${target.en}" ifadesinin Türkçe karşılığı nedir?`,
+        ans: target.tr,
+        opts: shuffle([target.tr, ...others.map(o=>o.tr)]),
+        exp: `Örnek: "${target.ex}"`
+      };
+    } else if(mode === 1){
+      return {
+        stem: `"${target.tr}" anlamını veren İngilizce kalıp hangisidir?`,
+        ans: target.en,
+        opts: shuffle([target.en, ...others.map(o=>o.en)]),
+        exp: `Örnek: "${target.ex}"`
+      };
+    } else {
+      const blanked = target.ex.replace(new RegExp(target.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"), "_____");
+      return {
+        stem: `Boşluğu tamamla: "${blanked === target.ex ? target.ex + " ("+target.tr+")" : blanked}"`,
+        ans: target.en,
+        opts: shuffle([target.en, ...others.map(o=>o.en)]),
+        exp: `Tam cümle: "${target.ex}" (${target.tr})`
+      };
+    }
+  }
+
+  if(topic.cat === "grammar"){
+    const bank = GRAMMAR_BANK[topic.id];
+    const row = bank[qIndex % bank.length];
+    return { stem: row[0], ans: row[1], opts: shuffle(row[2]), exp: row[3] };
+  }
+
+  const sj = SUBJ[(qIndex * 3 + 1) % SUBJ.length];
+  const vb = VERBS[(qIndex * 7 + 2) % VERBS.length];
+  const S = sj.s, O = vb.obj;
+  let stem="", ans="", wrong=[], exp=topic.formula;
+
+  switch(topic.id){
+    case "t-pres-sim":
+      stem = `${S} always ___ ${O}.`;
+      ans = sj.s3 ? vb.vs : vb.v1;
+      wrong = [sj.s3 ? vb.v1 : vb.vs, vb.ing, vb.v2];
+      break;
+    case "t-pres-cont":
+      stem = `Right now, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
+      ans = `${sj.be} ${vb.ing}`;
+      wrong = [`${sj.be} ${vb.v1}`, `${sj.was} ${vb.ing}`, sj.s3?vb.vs:vb.v1];
+      break;
+    case "t-pres-perf":
+      stem = `${S} ___ ${O} recently.`;
+      ans = `${sj.have} ${vb.v3}`;
+      wrong = [`${sj.have} ${vb.v1}`, `had ${vb.v3}`, `${sj.be} ${vb.v3}`];
+      break;
+    case "t-pres-perf-c":
+      stem = `${S} ___ ${O} for two hours.`;
+      ans = `${sj.have} been ${vb.ing}`;
+      wrong = [`${sj.have} ${vb.ing}`, `${sj.be} ${vb.ing}`, `had been ${vb.ing}`];
+      break;
+    case "t-past-sim":
+      stem = `Yesterday, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
+      ans = vb.v2;
+      wrong = [vb.v1, `${sj.have} ${vb.v3}`, `${sj.was} ${vb.ing}`];
+      break;
+    case "t-past-cont":
+      stem = `At 9 PM last night, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
+      ans = `${sj.was} ${vb.ing}`;
+      wrong = [`${sj.be} ${vb.ing}`, vb.v2, `${sj.was} ${vb.v1}`];
+      break;
+    case "t-past-perf":
+      stem = `Before the call started, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
+      ans = `had ${vb.v3}`;
+      wrong = [`${sj.have} ${vb.v3}`, `had ${vb.v1}`, vb.v2];
+      break;
+    case "t-past-perf-c":
+      stem = `${S} ___ ${O} for hours before taking a break.`;
+      ans = `had been ${vb.ing}`;
+      wrong = [`${sj.have} been ${vb.ing}`, `had ${vb.ing}`, `${sj.was} ${vb.ing}`];
+      break;
+    case "t-fut-will":
+      stem = `Don't worry, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O} soon.`;
+      ans = `will ${vb.v1}`;
+      wrong = [`will ${vb.ing}`, `will to ${vb.v1}`, `${sj.be} ${vb.v1}`];
+      break;
+    case "t-fut-going":
+      stem = `It's planned: ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O} tomorrow.`;
+      ans = `${sj.be} going to ${vb.v1}`;
+      wrong = [`${sj.be} going ${vb.v1}`, `will going to ${vb.v1}`, `${sj.was} going to ${vb.v1}`];
+      break;
+    case "t-fut-cont":
+      stem = `This time tomorrow, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
+      ans = `will be ${vb.ing}`;
+      wrong = [`will ${vb.ing}`, `will be ${vb.v1}`, `${sj.be} ${vb.ing}`];
+      break;
+    case "t-fut-perf":
+      stem = `By Friday evening, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
+      ans = `will have ${vb.v3}`;
+      wrong = [`will ${vb.v3}`, `will have ${vb.v1}`, `had ${vb.v3}`];
+      break;
+    default:
+      stem = `By next month, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O} for a year.`;
+      ans = `will have been ${vb.ing}`;
+      wrong = [`will have ${vb.ing}`, `will be ${vb.ing}`, `had been ${vb.ing}`];
+  }
+  const uniq = Array.from(new Set([ans, ...wrong])).slice(0,4);
+  return { stem, ans, opts: shuffle(uniq), exp: `${topic.name} (${topic.formula})` };
+}
+
+/* ================= 7. SPEECH (TTS) ================= */
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.94;
+  window.speechSynthesis.speak(u);
+}
+
+/* ================= 8. UI RENDERING & MODALS ================= */
+let activeFilter = "all";
+let currentModalId = null;
+let currentModalTab = "study";
+let fsSelected = null;
+let fsPan = { x:0, y:0, s:1, rot:false };
+
+function renderAll(){
+  const data = buildCityData();
+  document.getElementById("hud-lvl").textContent = data.level;
+  document.getElementById("hud-xp").textContent = `${data.xp} XP`;
+  document.getElementById("hud-xpbar").style.width = `${data.xpPct}%`;
+  document.getElementById("hud-bricks").textContent = data.bricks;
+  document.getElementById("hud-active").textContent = data.activeCount;
+  document.getElementById("fs-lvl").textContent = data.level;
+  document.getElementById("fs-xp").textContent = `${data.xp} XP`;
+  document.getElementById("fs-xpbar").style.width = `${data.xpPct}%`;
+  document.getElementById("fs-bricks").textContent = data.bricks;
+  document.getElementById("fs-active").textContent = data.activeCount;
+
+  renderCity(document.getElementById("preview-stage"), data, {
+    tileSize: 20, fullscreen: false,
+    onSelect: (obj) => openFullscreen(obj)
+  });
+
+  const list = document.getElementById("legend-list");
+  const filtered = data.projects.filter(p => {
+    if(activeFilter === "all") return true;
+    if(activeFilter === "active") return p.started && !p.done;
+    return p.cat === activeFilter;
+  });
+  let html = "";
+  if(filtered.length === 0){
+    html = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13.5px;">Henüz aktif şantiye yok. Herhangi bir boş arsaya dokun ve ilk soruyu çöz, ilk vincin kurulsun!</div>`;
+  } else {
+    filtered.forEach(p => {
+      const stTxt = p.done ? "Bina tamam · Bayrak dikildi" :
+        p.started ? `Şantiye · Kat ${p.floors}/4 · Sıradaki: ${p.inFloor}/50 soru` :
+        "Boş Arsa · İlk soruyu çözerek inşaatı başlat";
+      html += `
+        <div class="legend-item ${p.late?"late":""}" data-open="${p.id}">
+          <span class="dot" style="background:${p.color}"></span>
+          <div class="leg-main">
+            <div class="leg-title">${p.name} <span style="font-size:11px;color:var(--muted);font-weight:600;">(${p.tr})</span> ${p.aiCount?`<span class="ai-tag">✨ +${p.aiCount}</span>`:""}</div>
+            <div class="leg-sub">${stTxt}${p.late?" · ⚠️ Tekrar gecikti":""}</div>
+          </div>
+          <div class="leg-pct">${Math.round(p.progress*100)}%</div>
+        </div>`;
+    });
+  }
+  const emptyCount = data.projects.filter(p => !p.started).length;
+  html += `<div class="legend-item" style="border-color:rgba(255,138,61,.45);background:rgba(255,138,61,.12);cursor:default;">
+    <span class="dot" style="background:#ff8a3d"></span>
+    <div class="leg-main"><div class="leg-title">${emptyCount} boş konu arsası</div><div class="leg-sub">Her kat için 50 soru · 4 katta bina tamamlanır</div></div>
+  </div>`;
+  list.innerHTML = html;
+  list.querySelectorAll("[data-open]").forEach(el => {
+    el.onclick = () => openBuildingModal(el.dataset.open, "study");
+  });
+
+  renderSRS(data);
+  renderAIControls();
+  renderStats(data);
+  if(document.getElementById("fs-overlay").classList.contains("open")) renderFullscreenSVG(data);
+}
+
+/* ================= 9. BUILDING MODAL (STUDY / 50Q QUIZ / AI TAB) ================= */
+function openBuildingModal(id, tab="study"){
+  if(id === "__main__") return;
+  currentModalId = id;
+  currentModalTab = tab;
+  document.getElementById("bldg-modal").classList.add("open");
+  renderBuildingModal();
+}
+
+function renderBuildingModal(){
+  const t = TOPICS.find(x => x.id === currentModalId);
+  if(!t) return;
+  const pr = STATE.prog[t.id];
+  const fl = topicFloors(t.id), inf = topicInFloor(t.id), pct = Math.round(topicProgress(t.id)*100);
+  document.getElementById("m-title").textContent = `${t.name} (${t.tr})`;
+  document.getElementById("m-sub").textContent = `Kat ${fl} / 4 · Bu katta ${inf} / 50 soru · Toplam %${pct}`;
+
+  const tabsEl = document.getElementById("m-tabs");
+  const aiN = pr.aiQs.length;
+  const tabDefs = t.cat === "vault"
+    ? [["study",`📦 Kartlar (${t.words.length+pr.customWords.length})`],["quiz",`🏗️ Quiz (${inf}/50)`],["ai",`✨ AI Soruları (${aiN})`]]
+    : [["study","📖 Konu & Örnek"],["quiz",`🏗️ İnşaat (${inf}/50)`],["ai",`✨ AI Soruları (${aiN})`]];
+  tabsEl.innerHTML = tabDefs.map(([k,lbl]) => `<button class="tab-btn ${currentModalTab===k?"active":""}" data-tab="${k}">${lbl}</button>`).join("");
+  tabsEl.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { currentModalTab = b.dataset.tab; renderBuildingModal(); });
+
+  const body = document.getElementById("m-body");
+  if(currentModalTab === "study"){
+    if(t.cat === "vault"){
+      const allW = [...pr.customWords, ...t.words];
+      body.innerHTML = `
+        <div class="panel">
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">➕ Kendi Kelimeni / Kalıbını Ekle</div>
+          <input id="nw-en" class="field" placeholder="İngilizce kelime veya kalıp">
+          <input id="nw-tr" class="field" placeholder="Türkçe anlamı">
+          <input id="nw-ex" class="field" placeholder="Örnek cümle (İngilizce)">
+          <button class="primary-btn" id="btn-add-w" style="margin-top:8px;">Depoya Kaydet</button>
+        </div>
+        ${allW.map(w => `
+          <div class="ex-row">
+            <div>
+              <div style="font-weight:800;color:#ffe9a8;">${w.en} <span style="color:#fff;font-weight:600;">— ${w.tr}</span></div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${w.ex}</div>
+            </div>
+            <button class="speak-btn" data-say="${w.en}. ${w.ex}">🔊</button>
+          </div>`).join("")}
+      `;
+      body.querySelector("#btn-add-w").onclick = () => {
+        const en = body.querySelector("#nw-en").value.trim();
+        const tr = body.querySelector("#nw-tr").value.trim();
+        const ex = body.querySelector("#nw-ex").value.trim() || `I use "${en}" in daily speech.`;
+        if(!en || !tr) return;
+        pr.customWords.unshift({en,tr,ex});
+        saveState(); renderAll(); renderBuildingModal();
+      };
+      body.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+    } else {
+      body.innerHTML = `
+        <div class="panel">
+          <div style="font-size:12px;color:var(--muted);font-weight:700;">FORMÜL & YAPI</div>
+          <div class="formula-box">${t.formula}</div>
+          <div class="trap-box">⚠️ <strong>Türkçe Tuzağı:</strong> ${t.trap}</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:10px;">SESLİ ÖRNEK CÜMLELER</div>
+          ${t.ex.map(e => `
+            <div class="ex-row">
+              <div><div style="font-weight:700;">${e[0]}</div><div style="font-size:12px;color:var(--muted);">${e[1]}</div></div>
+              <button class="speak-btn" data-say="${e[0]}">🔊</button>
+            </div>`).join("")}
+          <button class="primary-btn" id="btn-start-q" style="margin-top:12px;">🏗️ İnşaat Quizine Başla (${inf}/50)</button>
+        </div>`;
+      body.querySelector("#btn-start-q").onclick = () => { currentModalTab="quiz"; renderBuildingModal(); };
+      body.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+    }
+  } else if(currentModalTab === "quiz"){
+    renderQuizPanel(body, t, false);
+  } else {
+    renderAIQuestionsTab(body, t);
+  }
+}
+
+function recordCorrectAnswer(topicId){
+  const pr = STATE.prog[topicId];
+  const prevFloors = topicFloors(topicId);
+  pr.solved = Math.min(CONFIG.FLOORS_PER_BUILDING * CONFIG.QUESTIONS_PER_FLOOR, pr.solved + 1);
+  if(!pr.nextReview){
+    const d = new Date(); d.setDate(d.getDate() + CONFIG.SRS_DAYS[0]);
+    pr.nextReview = d.toISOString().slice(0,10);
+  }
+  addDailyCount(1);
+  saveState();
+  renderAll();
+  const newFloors = topicFloors(topicId);
+  return newFloors > prevFloors;
+}
+
+function renderQuizPanel(body, t, isRetry){
+  const pr = STATE.prog[t.id];
+  const fl = topicFloors(t.id), inf = topicInFloor(t.id);
+  const q = generateQuestion(t, pr.solved + (isRetry ? Math.floor(Math.random()*20)+1 : 0));
+  const doneAll = isTopicDone(t.id);
+  body.innerHTML = `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+        <span>${doneAll ? "🏆 Bina Tamamlandı (Ekstra Pratik)" : `🏗️ Kat ${fl+1} İnşaatı`}</span>
+        <span>${inf} / ${CONFIG.QUESTIONS_PER_FLOOR} soru</span>
+      </div>
+      <div class="q-bar"><div class="q-fill" style="width:${(inf/CONFIG.QUESTIONS_PER_FLOOR)*100}%"></div></div>
+      <div class="q-stem">${q.stem}</div>
+      <div id="q-opts"></div>
+      <div id="q-fb"></div>
+    </div>`;
+  const optsEl = body.querySelector("#q-opts");
+  let answered = false;
+  q.opts.forEach(opt => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = opt;
+    b.onclick = () => {
+      if(answered) return;
+      answered = true;
+      const ok = opt === q.ans;
+      b.classList.add(ok ? "ok" : "bad");
+      if(!ok){
+        Array.from(optsEl.children).forEach(x => { if(x.textContent===q.ans) x.classList.add("ok"); });
+      }
+      let lvlMsg = "";
+      if(ok){
+        const leveled = recordCorrectAnswer(t.id);
+        if(leveled) lvlMsg = "<br><strong>🎉 TEBRİKLER! Yeni kat çıktı (+1 Tuğla, +20 XP)!</strong>";
+      }
+      body.querySelector("#q-fb").innerHTML = `
+        <div class="feedback ${ok?"ok":"bad"}">${ok?"✅ Doğru!":"❌ Yanlış."} ${q.exp}${lvlMsg}</div>
+        <button class="primary-btn" id="btn-next-q">Sonraki Soru →</button>`;
+      body.querySelector("#btn-next-q").onclick = () => renderBuildingModal();
+    };
+    optsEl.appendChild(b);
+  });
+}
+
+function renderAIQuestionsTab(body, t){
+  const pr = STATE.prog[t.id];
+  if(!pr.aiQs.length){
+    body.innerHTML = `
+      <div class="panel" style="text-align:center;">
+        <p style="font-size:13.5px;color:var(--muted);">Bu binada henüz AI ile türetilmiş soru yok.</p>
+        <button class="primary-btn" id="jump-ai">✨ AI Stüdyo'dan Bu Binaya Soru Türet</button>
+      </div>`;
+    body.querySelector("#jump-ai").onclick = () => {
+      document.getElementById("bldg-modal").classList.remove("open");
+      switchView("ai");
+      document.getElementById("ai-target").value = t.id;
+    };
+    return;
+  }
+  body.innerHTML = pr.aiQs.map((q, idx) => `
+    <div class="panel" data-aiq="${idx}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="ai-tag">✨ AI Soru #${idx+1}</span>
+        <button class="sec-btn" style="padding:4px 8px;font-size:11px;" data-del-ai="${idx}">Sil</button>
+      </div>
+      <div class="q-stem" style="font-size:14px;">${q.stem}</div>
+      <div>${q.opts.map(o => `<button class="opt-btn" data-pick="${o.replace(/"/g,'&quot;')}">${o}</button>`).join("")}</div>
+      <div class="ai-fb"></div>
+    </div>`).join("");
+
+  body.querySelectorAll("[data-del-ai]").forEach(btn => {
+    btn.onclick = () => {
+      pr.aiQs.splice(Number(btn.dataset.delAi), 1);
+      saveState(); renderAll(); renderBuildingModal();
+    };
+  });
+  body.querySelectorAll("[data-aiq]").forEach(card => {
+    const q = pr.aiQs[Number(card.dataset.aiq)];
+    let done = false;
+    card.querySelectorAll("[data-pick]").forEach(btn => {
+      btn.onclick = () => {
+        if(done) return; done = true;
+        const ok = btn.dataset.pick === q.ans;
+        btn.classList.add(ok ? "ok" : "bad");
+        if(ok) recordCorrectAnswer(t.id);
+        card.querySelector(".ai-fb").innerHTML = `<div class="feedback ${ok?"ok":"bad"}">${ok?"✅ Doğru! (+1 kat sayacı)":"❌ Doğru cevap: "+q.ans} — ${q.exp||""}</div>`;
+      };
+    });
+  });
+}
+
+/* ================= 10. SRS REVIEW TAB ================= */
+function renderSRS(data){
+  const box = document.getElementById("srs-list");
+  const started = data.projects.filter(p => p.started);
+  if(!started.length){
+    box.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13.5px;">Henüz tekrar edilecek konu yok. Şehirde bir arsaya başlayıp ilk soruları çözdüğünde 1 → 3 → 7 → 21 günlük tekrar planın otomatik oluşur.</div>`;
+    return;
+  }
+  box.innerHTML = started.map(p => {
+    const pr = STATE.prog[p.id];
+    const stepDays = CONFIG.SRS_DAYS[Math.min(pr.srsStep, CONFIG.SRS_DAYS.length-1)];
+    return `
+      <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-weight:800;">${p.name} ${p.late?'<span style="color:#f87171;">⚠️ Zamanı Geldi</span>':""}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Sonraki tekrar: ${pr.nextReview || "Bugün"} · Aralık: ${stepDays} gün</div>
+        </div>
+        <button class="sec-btn" data-srs-ok="${p.id}">✅ Tekrar Yaptım (+10 XP)</button>
+      </div>`;
+  }).join("");
+  box.querySelectorAll("[data-srs-ok]").forEach(btn => {
+    btn.onclick = () => {
+      const pr = STATE.prog[btn.dataset.srsOk];
+      pr.srsStep = Math.min(CONFIG.SRS_DAYS.length-1, (pr.srsStep||0) + 1);
+      const d = new Date(); d.setDate(d.getDate() + CONFIG.SRS_DAYS[pr.srsStep]);
+      pr.nextReview = d.toISOString().slice(0,10);
+      STATE.xpBonus = (STATE.xpBonus || 0) + CONFIG.XP.srs;
+      saveState(); renderAll();
+    };
+  });
+}
+
+/* ================= 11. AI STUDIO (DIRECT GEMINI REST API) ================= */
+function renderAIControls(){
+  const sel = document.getElementById("ai-target");
+  if(!sel.options.length){
+    sel.innerHTML = TOPICS.map(t => `<option value="${t.id}">${t.name} (${t.tr})</option>`).join("");
+  }
+  const savedKey = localStorage.getItem(CONFIG.API_KEY_STORE) || "";
+  document.getElementById("ai-key-input").value = savedKey;
+  document.getElementById("ai-key-status").textContent = savedKey ? "✅ API anahtarı cihazında kayıtlı." : "⚠️ AI Stüdyo için ücretsiz Gemini API anahtarı gerekli.";
+
+  const sum = document.getElementById("ai-added-summary");
+  const augmented = TOPICS.filter(t => (STATE.prog[t.id].aiQs.length + STATE.prog[t.id].customWords.length) > 0);
+  if(!augmented.length){
+    sum.textContent = "Henüz hiçbir binaya AI içeriği eklenmedi.";
+  } else {
+    sum.innerHTML = augmented.map(t => {
+      const qn = STATE.prog[t.id].aiQs.length, wn = STATE.prog[t.id].customWords.length;
+      return `<div class="ex-row">
+        <div><strong>${t.name}</strong> · ${qn ? `${qn} AI sorusu` : ""} ${wn ? `${wn} ek kelime` : ""}</div>
+        <button class="sec-btn" style="padding:6px 10px;" data-jump-bldg="${t.id}">Aç →</button>
+      </div>`;
+    }).join("");
+    sum.querySelectorAll("[data-jump-bldg]").forEach(b => b.onclick = () => openBuildingModal(b.dataset.jumpBldg, STATE.prog[b.dataset.jumpBldg].aiQs.length ? "ai" : "study"));
+  }
+}
+
+document.getElementById("btn-save-key").onclick = () => {
+  const k = document.getElementById("ai-key-input").value.trim();
+  localStorage.setItem(CONFIG.API_KEY_STORE, k);
+  renderAIControls();
+};
+
+document.getElementById("btn-ai-gen").onclick = async () => {
+  const key = (localStorage.getItem(CONFIG.API_KEY_STORE) || "").trim();
+  const out = document.getElementById("ai-output");
+  if(!key){ out.innerHTML = `<div class="feedback bad">Önce yukarıdaki kutuya ücretsiz Gemini API anahtarını kaydedin.</div>`; return; }
+  const targetId = document.getElementById("ai-target").value;
+  const topic = TOPICS.find(t => t.id === targetId);
+  const mode = document.getElementById("ai-mode").value;
+  const extra = document.getElementById("ai-prompt").value.trim();
+
+  out.innerHTML = `<div class="feedback">⏳ Gemini içerik türetiyor...</div>`;
+  let prompt = "";
+  if(mode === "quiz"){
+    prompt = `Create 5 multiple-choice English questions for Turkish learners on "${topic.name} (${topic.tr})". ${extra}. Return ONLY valid JSON array: [{"stem":"...","opts":["a","b","c","d"],"ans":"exact option text","exp":"short Turkish explanation"}]`;
+  } else if(mode === "vocab"){
+    prompt = `Create 5 useful English words or phrases with Turkish meaning and natural English example sentence related to "${topic.name}". ${extra}. Return ONLY valid JSON array: [{"en":"...","tr":"...","ex":"..."}]`;
+  } else {
+    prompt = `Write a short natural 6-line English dialogue practicing "${topic.name} (${topic.tr})" with Turkish translation and 3 key takeaways. ${extra}.`;
+  }
+
+  try{
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] })
+    });
+    const json = await res.json();
+    const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if(!txt) throw new Error(json?.error?.message || "Yanıt alınamadı");
+
+    if(mode === "dialog"){
+      out.innerHTML = `<div class="panel" style="white-space:pre-wrap;font-size:13px;line-height:1.5;">${txt.replace(/</g,"&lt;")}</div>`;
+      return;
+    }
+    const clean = txt.replace(/```json|```/g,"").trim();
+    const arr = JSON.parse(clean);
+    out.innerHTML = `
+      <div class="panel">
+        <div style="font-weight:800;margin-bottom:8px;">✨ ${arr.length} içerik hazır (${topic.name})</div>
+        ${arr.map((it,i) => `<div style="font-size:12.5px;margin-bottom:6px;color:var(--muted);">${i+1}. ${it.stem || (it.en + " — " + it.tr)}</div>`).join("")}
+        <button class="primary-btn" id="btn-commit-ai">➕ '${topic.name}' Binasına Ekle</button>
+      </div>`;
+    out.querySelector("#btn-commit-ai").onclick = () => {
+      if(mode === "quiz") STATE.prog[topic.id].aiQs.push(...arr);
+      else STATE.prog[topic.id].customWords.unshift(...arr);
+      saveState(); renderAll();
+      out.innerHTML = `
+        <div class="ok-banner">
+          <div>✅ <strong>${arr.length} içerik '${topic.name}' binasına eklendi!</strong></div>
+          <button class="primary-btn" id="btn-open-now">🚀 Şimdi Binayı Aç ve Çöz</button>
+        </div>`;
+      out.querySelector("#btn-open-now").onclick = () => openBuildingModal(topic.id, mode === "quiz" ? "ai" : "study");
+    };
+  }catch(err){
+    out.innerHTML = `<div class="feedback bad">Hata: ${err.message}</div>`;
+  }
+};
+
+/* ================= 12. ANALYTICS, BACKUP & RESET ================= */
+function renderStats(data){
+  const ranks = [[0,"🌱 Yeni Yerleşimci"],[200,"🧱 Şantiye Şefi"],[600,"🏗️ Baş Mimar"],[1400,"🏙️ Şehir Planlamacısı"],[3000,"👑 LinguaCity Başkanı"]];
+  let rank = ranks[0][1];
+  ranks.forEach(([min,lbl]) => { if(data.xp >= min) rank = lbl; });
+  document.getElementById("stat-rank").textContent = rank;
+
+  const totalSolved = Object.values(STATE.prog).reduce((a,b)=>a+(b.solved||0),0);
+  document.getElementById("stat-kpis").innerHTML = `
+    <div class="kpi"><div style="font-size:12px;color:var(--muted);">TOPLAM XP</div><div class="kpi-val">${data.xp}</div></div>
+    <div class="kpi"><div style="font-size:12px;color:var(--muted);">ÇÖZÜLEN SORU</div><div class="kpi-val">${totalSolved}</div></div>
+    <div class="kpi"><div style="font-size:12px;color:var(--muted);">TAMAMLANAN KAT</div><div class="kpi-val">${data.bricks} / 108</div></div>
+    <div class="kpi"><div style="font-size:12px;color:var(--muted);">BİTEN BİNA</div><div class="kpi-val">${data.doneCount} / 27</div></div>`;
+
+  const bars = document.getElementById("stat-bars");
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = d.toISOString().slice(0,10);
+    days.push({ lbl: k.slice(5), val: STATE.daily[k] || 0 });
+  }
+  const mx = Math.max(10, ...days.map(x=>x.val));
+  bars.innerHTML = days.map(d => `
+    <div class="bar-col">
+      <div style="font-size:10px;color:var(--muted);">${d.val}</div>
+      <div class="bar-rect" style="height:${Math.max(5,(d.val/mx)*72)}px;"></div>
+      <div style="font-size:10px;color:var(--muted);">${d.lbl}</div>
+    </div>`).join("");
+}
+
+document.getElementById("btn-export").onclick = () => {
+  const blob = new Blob([JSON.stringify(STATE,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `linguacity-yedek-${todayStr()}.json`;
+  a.click();
+};
+document.getElementById("btn-import").onclick = () => document.getElementById("import-file").click();
+document.getElementById("import-file").onchange = (e) => {
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{ STATE = JSON.parse(r.result); saveState(); renderAll(); }catch(err){}
+  };
+  r.readAsText(file);
+};
+
+/* ================= 13. FULLSCREEN PAN / ZOOM / ROTATE ================= */
+function openFullscreen(selectedObj=null){
+  fsSelected = selectedObj;
+  const ov = document.getElementById("fs-overlay");
+  ov.classList.add("open");
+  if(ov.requestFullscreen) ov.requestFullscreen().catch(()=>{});
+  renderFullscreenSVG(buildCityData(), true);
+  updateSelCard(selectedObj);
+}
+function renderFullscreenSVG(data, doFit=false){
+  const inner = document.getElementById("fs-inner");
+  const dim = renderCity(inner, data, {
+    tileSize: 30, fullscreen: true, selectedId: fsSelected?.id || null,
+    onSelect: (obj) => { fsSelected = obj; renderFullscreenSVG(buildCityData(), false); updateSelCard(obj); }
+  });
+  inner.dataset.w = dim.width; inner.dataset.h = dim.height;
+  if(doFit) fitFullscreen();
+}
+function applyFsTransform(){
+  document.getElementById("fs-inner").style.transform = `translate(${fsPan.x}px, ${fsPan.y}px) scale(${fsPan.s})`;
+}
+function fitFullscreen(){
+  const cv = document.getElementById("fs-canvas");
+  const inner = document.getElementById("fs-inner");
+  const w = Number(inner.dataset.w)||1400, h = Number(inner.dataset.h)||800;
+  const cw = cv.clientWidth || window.innerWidth, ch = cv.clientHeight || window.innerHeight;
+  const s = Math.min(cw/w, ch/h) * 1.12;
+  fsPan.s = s; fsPan.x = (cw - w*s)/2; fsPan.y = (ch - h*s)/2;
+  applyFsTransform();
+}
+function updateSelCard(obj){
+  const card = document.getElementById("sel-card");
+  if(!obj){ card.classList.remove("show"); return; }
+  card.classList.add("show");
+  const openBtn = document.getElementById("sel-open-btn");
+  if(obj.main){
+    document.getElementById("sel-name").innerHTML = `⭐ Lingua Akademi`;
+    document.getElementById("sel-pct").textContent = "Merkez";
+    document.getElementById("sel-meta").textContent = "Şehrin kalbi. Diğer 27 binayı yükselttikçe akademi kulesi de büyür.";
+    openBtn.style.display = "none";
+  } else {
+    openBtn.style.display = "block";
+    document.getElementById("sel-name").innerHTML = `<span class="dot" style="background:${obj.color}"></span>${obj.name}`;
+    document.getElementById("sel-pct").textContent = obj.started ? `%${Math.round(obj.progress*100)}` : "Arsa";
+    document.getElementById("sel-meta").textContent = obj.done
+      ? `${obj.tr} · Tamamlandı, bayrak dikildi!`
+      : obj.started
+      ? `${obj.tr} · Şantiye · Kat ${obj.floors}/4 · Sıradaki: ${obj.inFloor}/50 soru${obj.late?" · gecikme var, duman tütüyor":""}`
+      : `${obj.tr} · Boş arsa · İlk soruyu çözünce vinç kurulur.`;
+    openBtn.textContent = obj.started ? "Binayı Aç" : "İnşaatı Başlat";
+    openBtn.onclick = () => { closeFullscreen(); openBuildingModal(obj.id, obj.started ? "quiz" : "study"); };
+  }
+}
+function closeFullscreen(){
+  document.getElementById("fs-overlay").classList.remove("open");
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+
+// Pan & Pinch Zoom Handlers
+(() => {
+  const cv = document.getElementById("fs-canvas");
+  let drag = null, pinch = null;
+  cv.addEventListener("pointerdown", e => {
+    if(e.target.closest(".sel-card")) return;
+    drag = { x:e.clientX - fsPan.x, y:e.clientY - fsPan.y };
+  });
+  window.addEventListener("pointermove", e => {
+    if(!drag || pinch) return;
+    fsPan.x = e.clientX - drag.x; fsPan.y = e.clientY - drag.y;
+    applyFsTransform();
+  });
+  window.addEventListener("pointerup", () => { drag = null; });
+  cv.addEventListener("touchstart", e => {
+    if(e.touches.length === 2){
+      drag = null;
+      pinch = { d: Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY), s: fsPan.s };
+    }
+  }, {passive:true});
+  cv.addEventListener("touchmove", e => {
+    if(pinch && e.touches.length === 2){
+      const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+      fsPan.s = Math.min(2.8, Math.max(0.35, pinch.s * (d / pinch.d)));
+      applyFsTransform();
+    }
+  }, {passive:true});
+  cv.addEventListener("touchend", () => { pinch = null; });
+})();
+
+document.getElementById("btn-enter-fs").onclick = () => openFullscreen(null);
+document.getElementById("preview-stage").onclick = () => openFullscreen(null);
+document.getElementById("btn-fs-close").onclick = closeFullscreen;
+document.getElementById("fs-zin").onclick = () => { fsPan.s = Math.min(2.8, fsPan.s*1.2); applyFsTransform(); };
+document.getElementById("fs-zout").onclick = () => { fsPan.s = Math.max(0.35, fsPan.s/1.2); applyFsTransform(); };
+document.getElementById("fs-fit").onclick = fitFullscreen;
+document.getElementById("fs-rot").onclick = () => {
+  fsPan.rot = !fsPan.rot;
+  document.getElementById("fs-rotator").classList.toggle("rotated", fsPan.rot);
+  setTimeout(fitFullscreen, 60);
+};
+
+/* ================= 14. NAVIGATION, RESET & PWA INSTALL ================= */
+function switchView(v){
+  document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+}
+document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
+document.querySelectorAll("#cat-filters .chip").forEach(c => {
+  c.onclick = () => {
+    activeFilter = c.dataset.cat;
+    document.querySelectorAll("#cat-filters .chip").forEach(x => x.classList.toggle("active", x===c));
+    renderAll();
+  };
+});
+document.getElementById("m-close").onclick = () => document.getElementById("bldg-modal").classList.remove("open");
+document.getElementById("bldg-modal").onclick = e => { if(e.target.id==="bldg-modal") e.target.classList.remove("open"); };
+
+function askReset(){ document.getElementById("confirm-modal").classList.add("open"); }
+document.getElementById("btn-reset-top").onclick = askReset;
+document.getElementById("btn-reset-stats").onclick = askReset;
+document.getElementById("c-cancel").onclick = () => document.getElementById("confirm-modal").classList.remove("open");
+document.getElementById("c-ok").onclick = () => {
+  STATE = defaultState(); saveState();
+  document.getElementById("confirm-modal").classList.remove("open");
+  renderAll();
+};
+
+// PWA Service Worker + Install Prompt
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+let deferredPrompt = null;
+const installBtn = document.getElementById("btn-install");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = "inline-flex";
+});
+installBtn.onclick = async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.style.display = "none";
+};
+
+renderAll();
+</script>
+</body>
+</html>

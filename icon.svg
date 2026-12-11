@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1740"/>
+      <stop offset="100%" stop-color="#312475"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#ff9f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <polygon points="256,376 420,294 256,212 92,294" fill="#f2ede3"/>
+  <polygon points="92,294 256,376 256,412 92,330" fill="#d8cfc0"/>
+  <polygon points="420,294 256,376 256,412 420,330" fill="#c0b4a2"/>
+  <polygon points="184,282 256,318 256,164 184,128" fill="#8b7dff"/>
+  <polygon points="328,282 256,318 256,164 328,128" fill="#6354db"/>
+  <polygon points="256,92 328,128 256,164 184,128" fill="url(#gold)"/>
+  <rect x="206" y="172" width="16" height="22" rx="3" fill="#ffe9a8"/>
+  <rect x="232" y="185" width="16" height="22" rx="3" fill="#ffe9a8"/>
+  <rect x="206" y="218" width="16" height="22" rx="3" fill="#ffe9a8"/>
+  <rect x="232" y="231" width="16" height="22" rx="3" fill="#c5bcff"/>
+  <rect x="268" y="185" width="16" height="22" rx="3" fill="#ffe9a8"/>
+  <rect x="294" y="172" width="16" height="22" rx="3" fill="#b4a7ff"/>
+  <rect x="268" y="231" width="16" height="22" rx="3" fill="#ffe9a8"/>
+  <line x1="256" y1="128" x2="256" y2="66" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="256,68 308,84 256,102" fill="#ff6fb5"/>
+</svg>
