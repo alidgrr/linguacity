@@ -301,9 +301,9 @@ input,select,textarea{font-family:inherit;}
   <main class="view" id="view-ai">
     <div class="panel">
       <h2 class="title-font">🔑 Gemini API Bağlantısı (PWA)</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin:5px 0 8px;">Normal çalışma ve 50 soruluk kat testleri %100 çevrimdışıdır. Sadece yeni soru/kelime türetmek için <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#ffd84d;">aistudio.google.com</a> üzerinden alacağın ücretsiz anahtarı gir.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin:5px 0 8px;">Normal çalışma ve 50 soruluk kat testleri %100 çevrimdışıdır. Sadece yeni soru/kelime türetmek için <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#ffd84d;">aistudio.google.com</a> üzerinden alacağın ücretsiz anahtarı (<code>AQ...</code> veya <code>AIzaSy...</code>) gir.</p>
       <div style="display:flex;gap:8px;">
-        <input type="password" id="ai-key-input" class="field" style="margin:0;flex:1;" placeholder="AIzaSy...">
+        <input type="password" id="ai-key-input" class="field" style="margin:0;flex:1;" placeholder="AQ... veya AIzaSy...">
         <button class="sec-btn" id="btn-save-key">Kaydet</button>
       </div>
       <div id="ai-key-status" style="font-size:11.5px;color:var(--muted);margin-top:6px;"></div>
@@ -428,6 +428,7 @@ input,select,textarea{font-family:inherit;}
 const CONFIG = {
   STORAGE_KEY: "linguacity_pwa_v1",
   API_KEY_STORE: "linguacity_gemini_key",
+  GEMINI_URL: "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
   QUESTIONS_PER_FLOOR: 50,
   FLOORS_PER_BUILDING: 4,
   XP: { floor: 20, complete: 100, srs: 10 },
@@ -681,18 +682,15 @@ function renderCity(container, data, options={}){
   const cp = el("clipPath", { id: clipId }, defs);
   el("polygon", { points: islandPts }, cp);
 
-  // Distant silhouette
   const sil = el("g", { opacity: "0.22", fill: "#7a68c7" }, svg);
   el("path", { d:`M ${svgW*.08} ${OY+35*k} Q ${svgW*.18} ${OY-18*k} ${svgW*.28} ${OY+30*k} L ${svgW*.34} ${OY-25*k} L ${svgW*.37} ${OY+25*k} Q ${svgW*.5} ${OY-15*k} ${svgW*.63} ${OY+22*k} L ${svgW*.74} ${OY-20*k} L ${svgW*.82} ${OY+35*k} Z` }, sil);
 
-  // Island 3D cliffs & base
   el("polygon", { points:`${c3[0]},${c3[1]} ${c2[0]},${c2[1]} ${c2[0]},${c2[1]+cliff} ${c3[0]},${c3[1]+cliff}`, fill: CONFIG.COLORS.cliffL, stroke: CONFIG.COLORS.stroke }, svg);
   el("polygon", { points:`${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${c2[0]},${c2[1]+cliff} ${c1[0]},${c1[1]+cliff}`, fill: CONFIG.COLORS.cliffR, stroke: CONFIG.COLORS.stroke }, svg);
   el("polygon", { points: islandPts, fill: CONFIG.COLORS.ground, stroke: CONFIG.COLORS.stroke, "stroke-width": 1.1 }, svg);
 
   const ground = el("g", { "clip-path": `url(#${clipId})` }, svg);
 
-  // Water (Lingua Boğazı on right edge x: 21..24.2)
   const wL = [[21.4,-0.5],[21.0,4],[21.8,9],[20.9,14],[21.6,19.5]].map(p=>iso(p[0],p[1]));
   const wR = [[24.3,19.5],[23.8,14],[24.5,9],[23.7,4],[24.4,-0.5]].map(p=>iso(p[0],p[1]));
   const waterD = catmullRomPath(wL) + " L " + wR[0].join(" ") + " " + catmullRomPath(wR).slice(1) + " Z";
@@ -705,7 +703,6 @@ function renderCity(container, data, options={}){
   }, ground);
   wt.textContent = "LİNGUA BOĞAZI";
 
-  // Ferry on water
   const ferryPathId = "ferry-p-" + (isFS ? "fs":"pv");
   const fPts = [[22.6,1],[22.4,6],[22.9,11],[22.3,16],[22.7,18.2]].map(p=>iso(p[0],p[1]));
   el("path", { id: ferryPathId, d: catmullRomPath(fPts), fill:"none" }, defs);
@@ -715,7 +712,6 @@ function renderCity(container, data, options={}){
   const amF = el("animateMotion", { dur:"31s", repeatCount:"indefinite" }, ferry);
   el("mpath", { href:`#${ferryPathId}` }, amF);
 
-  // Roads (Catmull-Rom)
   const roads = [
     [[0,3.7],[7,3.7],[14,3.7],[21.2,3.7]],
     [[0,7.1],[7,7.1],[14,7.1],[21.2,7.1]],
@@ -736,12 +732,10 @@ function renderCity(container, data, options={}){
     if(mainR) el("path", { d, fill:"none", stroke: CONFIG.COLORS.dash, "stroke-width": 1.3*k, "stroke-dasharray":`${5*k} ${5*k}` }, ground);
   });
 
-  // Roundabout at (10.5, 10.5)
   const rb = iso(10.5, 10.5);
   el("ellipse", { cx:rb[0], cy:rb[1], rx:16*k, ry:8*k, fill:CONFIG.COLORS.roadFill, stroke:CONFIG.COLORS.roadEdge, "stroke-width":1.5*k }, ground);
   el("ellipse", { cx:rb[0], cy:rb[1], rx:8*k, ry:4*k, fill:CONFIG.COLORS.park }, ground);
 
-  // Draw Parcel Pads
   function drawPad(cx, cy, half, fill){
     const p = [iso(cx-half,cy-half), iso(cx+half,cy-half), iso(cx+half,cy+half), iso(cx-half,cy+half)];
     el("polygon", { points:p.map(q=>q.join(",")).join(" "), fill, stroke:CONFIG.COLORS.stroke, "stroke-width":0.85 }, ground);
@@ -753,7 +747,6 @@ function renderCity(container, data, options={}){
     drawPad(p.coord[0], p.coord[1], 1.18, padFill);
   });
 
-  // Fullscreen animated cars on roads
   if(isFS){
     const carCols = ["#ff7aa2","#ffd166","#5ce1e6","#a78bfa","#6ee7b7","#fb923c"];
     for(let i=0;i<6;i++){
@@ -766,10 +759,8 @@ function renderCity(container, data, options={}){
     }
   }
 
-  // Depth-sorted object list
   const items = [];
 
-  // Entrance sign
   items.push({ depth: 0.4, draw: (g) => {
     const p = iso(7.2, 0.2);
     el("line",{x1:p[0]-22*k,y1:p[1],x2:p[0]-22*k,y2:p[1]-26*k,stroke:"#fff","stroke-width":2*k},g);
@@ -779,7 +770,6 @@ function renderCity(container, data, options={}){
     t.textContent = "LİNGUACİTY";
   }});
 
-  // Fountain in park
   items.push({ depth: CONFIG.PARK[0]+CONFIG.PARK[1], draw: (g) => {
     const p = iso(CONFIG.PARK[0], CONFIG.PARK[1]);
     el("ellipse",{cx:p[0],cy:p[1],rx:14*k,ry:7*k,fill:"#bce4fa",stroke:"#8ba5c4","stroke-width":1.4*k},g);
@@ -787,7 +777,6 @@ function renderCity(container, data, options={}){
     el("path",{d:`M ${p[0]} ${p[1]-11*k} Q ${p[0]-8*k} ${p[1]-20*k} ${p[0]-10*k} ${p[1]-3*k} M ${p[0]} ${p[1]-11*k} Q ${p[0]+8*k} ${p[1]-20*k} ${p[0]+10*k} ${p[1]-3*k}`,fill:"none",stroke:"#7cc7f0","stroke-width":1.5*k,class:"bob"},g);
   }});
 
-  // Suspension Bridge across Lingua Boğazı
   items.push({ depth: 22.8 + 8.8, draw: (g) => {
     const a = iso(20.6, 8.8), b = iso(24.7, 8.8), t1 = iso(21.6, 8.8), t2 = iso(23.7, 8.8);
     el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#fff","stroke-width":6*k},g);
@@ -800,7 +789,6 @@ function renderCity(container, data, options={}){
     el("path",{d:`M ${a[0]} ${a[1]} Q ${t1[0]-8*k} ${t1[1]-14*k} ${t1[0]} ${t1[1]-33*k} Q ${(t1[0]+t2[0])/2} ${(t1[1]+t2[1])/2-12*k} ${t2[0]} ${t2[1]-33*k} Q ${t2[0]+8*k} ${t2[1]-14*k} ${b[0]} ${b[1]}`,fill:"none",stroke:"#fff","stroke-width":1.4*k},g);
   }});
 
-  // 2 Scenic Landmarks on far bank (Tower + Lighthouse)
   items.push({ depth: 24.8 + 3.2, draw: (g) => {
     const p = iso(24.8, 3.2);
     el("rect",{x:p[0]-7*k,y:p[1]-34*k,width:14*k,height:34*k,fill:"#e8dcc8",stroke:CONFIG.COLORS.stroke},g);
@@ -813,7 +801,6 @@ function renderCity(container, data, options={}){
     el("polygon",{points:`${p[0]-7*k},${p[1]-24*k} ${p[0]+7*k},${p[1]-24*k} ${p[0]},${p[1]-34*k}`,fill:"#ff7096"},g);
   }});
 
-  // Procedural neighborhood tiny houses & trees on outer rim
   const wallCols = ["#f9efe3","#f3e2d8","#e8e4f5","#eef5e8"];
   const roofCols = ["#e07a5f","#d9826c","#8c7aa9","#6fa89b"];
   for(let gx=0.6; gx<25.4; gx+=1.15){
@@ -843,7 +830,6 @@ function renderCity(container, data, options={}){
     }
   }
 
-  // Helper: Draw isometric building box + roof + states
   function drawBuilding(g, obj, idx){
     const isMain = Boolean(obj.main);
     const p = iso(obj.coord[0], obj.coord[1]);
@@ -857,7 +843,6 @@ function renderCity(container, data, options={}){
     }, g);
     wrap.addEventListener("click", (e) => { e.stopPropagation(); onSelect(obj); });
 
-    // CASE 0: EMPTY PLOT (0% solved)
     if(!isMain && !obj.started){
       const hs = 0.95;
       const cA=iso(obj.coord[0]-hs,obj.coord[1]-hs), cB=iso(obj.coord[0]+hs,obj.coord[1]-hs), cC=iso(obj.coord[0]+hs,obj.coord[1]+hs), cD=iso(obj.coord[0]-hs,obj.coord[1]+hs);
@@ -885,7 +870,6 @@ function renderCity(container, data, options={}){
       return;
     }
 
-    // CASE 1 & 2: CONSTRUCTION OR COMPLETED OR MAIN
     const BS = k * (isMain ? 1.1 : 0.92);
     const hw = 22 * BS, hh = 11 * BS;
     const L = isMain ? Math.min(8, Math.max(5, 5 + Math.floor(data.doneCount/5))) : obj.floors;
@@ -1528,15 +1512,17 @@ function renderSRS(data){
   });
 }
 
-/* ================= 11. AI STUDIO (DIRECT GEMINI REST API) ================= */
+/* ================= 11. AI STUDIO (GEMINI REST API WITH X-GOOG-API-KEY HEADER) ================= */
 function renderAIControls(){
   const sel = document.getElementById("ai-target");
   if(!sel.options.length){
     sel.innerHTML = TOPICS.map(t => `<option value="${t.id}">${t.name} (${t.tr})</option>`).join("");
   }
-  const savedKey = localStorage.getItem(CONFIG.API_KEY_STORE) || "";
+  const savedKey = (localStorage.getItem(CONFIG.API_KEY_STORE) || "").replace(/\s+/g, "");
   document.getElementById("ai-key-input").value = savedKey;
-  document.getElementById("ai-key-status").textContent = savedKey ? "✅ API anahtarı cihazında kayıtlı." : "⚠️ AI Stüdyo için ücretsiz Gemini API anahtarı gerekli.";
+  document.getElementById("ai-key-status").textContent = savedKey
+    ? `✅ API anahtarı cihazında kayıtlı (${savedKey.slice(0,6)}...${savedKey.slice(-4)}).`
+    : "⚠️ AI Stüdyo için ücretsiz Gemini API anahtarı gerekli.";
 
   const sum = document.getElementById("ai-added-summary");
   const augmented = TOPICS.filter(t => (STATE.prog[t.id].aiQs.length + STATE.prog[t.id].customWords.length) > 0);
@@ -1555,15 +1541,19 @@ function renderAIControls(){
 }
 
 document.getElementById("btn-save-key").onclick = () => {
-  const k = document.getElementById("ai-key-input").value.trim();
+  const k = document.getElementById("ai-key-input").value.replace(/\s+/g, "");
   localStorage.setItem(CONFIG.API_KEY_STORE, k);
   renderAIControls();
 };
 
 document.getElementById("btn-ai-gen").onclick = async () => {
-  const key = (localStorage.getItem(CONFIG.API_KEY_STORE) || "").trim();
+  const typedKey = document.getElementById("ai-key-input").value.replace(/\s+/g, "");
+  if(typedKey){ localStorage.setItem(CONFIG.API_KEY_STORE, typedKey); }
+  const key = (typedKey || localStorage.getItem(CONFIG.API_KEY_STORE) || "").replace(/\s+/g, "");
   const out = document.getElementById("ai-output");
-  if(!key){ out.innerHTML = `<div class="feedback bad">Önce yukarıdaki kutuya ücretsiz Gemini API anahtarını kaydedin.</div>`; return; }
+  if(!key){ out.innerHTML = `<div class="feedback bad">Önce yukarıdaki kutuya ücretsiz Gemini API anahtarını yapıştırıp Kaydet'e basın.</div>`; return; }
+  renderAIControls();
+
   const targetId = document.getElementById("ai-target").value;
   const topic = TOPICS.find(t => t.id === targetId);
   const mode = document.getElementById("ai-mode").value;
@@ -1580,8 +1570,12 @@ document.getElementById("btn-ai-gen").onclick = async () => {
   }
 
   try{
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-      method:"POST", headers:{"Content-Type":"application/json"},
+    const res = await fetch(CONFIG.GEMINI_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-goog-api-key": key
+      },
       body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] })
     });
     const json = await res.json();
@@ -1721,7 +1715,6 @@ function closeFullscreen(){
   if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
 }
 
-// Pan & Pinch Zoom Handlers
 (() => {
   const cv = document.getElementById("fs-canvas");
   let drag = null, pinch = null;
