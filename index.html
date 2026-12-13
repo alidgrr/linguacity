@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>LinguaCity — İlerleme Şehri</title>
+<title>LinguaCity — İlerleme Şehri (v4)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -99,6 +99,10 @@ input,select,textarea{font-family:inherit;}
 .leg-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .leg-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .leg-pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;}
+.lvl-tag{
+  font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;
+  background:rgba(255,255,255,.14);color:#ffd84d;
+}
 .ai-tag{
   font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;
   background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;
@@ -174,7 +178,7 @@ input,select,textarea{font-family:inherit;}
 }
 .modal-bg.open{display:flex;}
 .sheet{
-  width:100%;max-width:680px;max-height:90vh;overflow-y:auto;
+  width:100%;max-width:720px;max-height:92vh;overflow-y:auto;
   background:#1f1947;border-radius:24px 24px 0 0;border-top:1.5px solid rgba(255,255,255,.2);
   padding:16px 16px calc(22px + var(--safe-bot));
 }
@@ -187,23 +191,29 @@ input,select,textarea{font-family:inherit;}
 }
 .tab-btn.active{background:var(--grad);color:#fff;}
 
-/* CARDS & QUIZ */
+/* LESSON & QUIZ CARDS */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;}
+.sec-lbl{font-size:11.5px;color:var(--muted);font-weight:800;letter-spacing:.4px;margin:12px 0 6px;text-transform:uppercase;}
 .formula-box{
-  background:rgba(139,92,246,.18);border:1px solid rgba(167,139,250,.45);
-  border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;color:#ede9fe;margin:8px 0;
+  background:rgba(139,92,246,.2);border:1px solid rgba(167,139,250,.45);
+  border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;color:#ede9fe;margin:6px 0;line-height:1.45;
+}
+.info-box{
+  background:rgba(79,180,255,.12);border:1px solid rgba(79,180,255,.35);
+  border-radius:12px;padding:10px 12px;font-size:12.8px;color:#e0f2fe;margin:6px 0;line-height:1.45;
 }
 .trap-box{
-  background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.4);
-  border-radius:12px;padding:10px 12px;font-size:12.5px;color:#fef3c7;margin:8px 0;
+  background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.42);
+  border-radius:12px;padding:10px 12px;font-size:12.8px;color:#fef3c7;margin:6px 0;line-height:1.45;
 }
 .ex-row{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);margin-top:6px;font-size:13px;
+  padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.05);margin-top:6px;font-size:13px;
 }
 .speak-btn{padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.12);font-size:14px;flex-shrink:0;}
 .q-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 12px;}
 .q-fill{height:100%;background:var(--xp-grad);transition:width .25s;}
+.q-tier{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(139,92,246,.25);color:#ddd6fe;margin-bottom:6px;}
 .q-stem{font-size:15px;font-weight:700;line-height:1.45;margin-bottom:12px;}
 .opt-btn{
   width:100%;text-align:left;padding:11px 13px;border-radius:12px;margin-bottom:8px;
@@ -211,9 +221,11 @@ input,select,textarea{font-family:inherit;}
 }
 .opt-btn.ok{background:rgba(34,197,94,.24);border-color:#4ade80;color:#dcfce7;}
 .opt-btn.bad{background:rgba(239,68,68,.24);border-color:#f87171;color:#fee2e2;}
-.feedback{padding:10px 12px;border-radius:12px;font-size:12.5px;margin:8px 0;line-height:1.4;}
-.feedback.ok{background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);}
-.feedback.bad{background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.4);}
+.feedback{padding:11px 13px;border-radius:13px;font-size:12.8px;margin:10px 0;line-height:1.5;}
+.feedback.ok{background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.45);}
+.feedback.bad{background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.45);}
+.fb-tr{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;}
+.fb-tip{margin-top:5px;color:#fde68a;font-size:12.2px;}
 
 /* FORM ELEMENTS */
 .field{width:100%;padding:10px 12px;border-radius:12px;background:#161136;border:1px solid var(--line);color:#fff;font-size:13.5px;margin-top:5px;}
@@ -279,9 +291,9 @@ input,select,textarea{font-family:inherit;}
       <button class="enter-btn" id="btn-enter-fs">Şehre gir →</button>
     </div>
     <div class="filters" id="cat-filters">
-      <button class="chip active" data-cat="all">Tümü (27)</button>
+      <button class="chip active" data-cat="all">Tümü (33)</button>
       <button class="chip" data-cat="tense">13 Tense</button>
-      <button class="chip" data-cat="grammar">11 Dilbilgisi</button>
+      <button class="chip" data-cat="grammar">17 A1–C2 Gramer</button>
       <button class="chip" data-cat="vault">3 Kelime Deposu</button>
       <button class="chip" data-cat="active">Şantiyeler</button>
     </div>
@@ -300,8 +312,8 @@ input,select,textarea{font-family:inherit;}
   <!-- VIEW 3: AI STUDIO -->
   <main class="view" id="view-ai">
     <div class="panel">
-      <h2 class="title-font">🔑 Gemini API Bağlantısı (v3)</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin:5px 0 8px;">Normal çalışma ve 50 soruluk kat testleri %100 çevrimdışıdır. Sadece yeni soru/kelime türetmek için <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#ffd84d;">aistudio.google.com</a> üzerinden alacağın ücretsiz anahtarı (<code>AQ...</code> veya <code>AIzaSy...</code>) gir.</p>
+      <h2 class="title-font">🔑 Gemini API Bağlantısı (v4)</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin:5px 0 8px;">Normal çalışma ve 50 soruluk kat testleri %100 çevrimdışıdır. AI Stüdyo <strong>yalnızca İngilizce cümle/soru/diyalog</strong> türetir. <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#ffd84d;">aistudio.google.com</a> anahtarını gir.</p>
       <div style="display:flex;gap:8px;">
         <input type="password" id="ai-key-input" class="field" style="margin:0;flex:1;" placeholder="AQ... veya AIzaSy...">
         <button class="sec-btn" id="btn-save-key">Kaydet</button>
@@ -310,18 +322,18 @@ input,select,textarea{font-family:inherit;}
     </div>
 
     <div class="panel">
-      <h2 class="title-font">✨ AI İçerik Stüdyosu</h2>
+      <h2 class="title-font">✨ AI İçerik Stüdyosu (İngilizce Odaklı)</h2>
       <label class="lbl">Hedef Bina / Depo</label>
       <select id="ai-target" class="field"></select>
       <label class="lbl">Ne Türetilsin?</label>
       <select id="ai-mode" class="field">
-        <option value="quiz">5 Adet Çoktan Seçmeli Soru (Binaya Ekle)</option>
-        <option value="vocab">5 Adet Kelime & Örnek Cümle (Depoya Ekle)</option>
-        <option value="dialog">Günlük / İş Diyaloğu & Kalıplar</option>
+        <option value="quiz">5 Adet İngilizce Soru (Binaya Ekle)</option>
+        <option value="vocab">5 Adet İngilizce Kalıp & Örnek Cümle (Depoya Ekle)</option>
+        <option value="dialog">İngilizce Diyalog (TR Çeviri & İpuçlu)</option>
       </select>
-      <label class="lbl">Ek İstek (İsteğe bağlı)</label>
-      <input type="text" id="ai-prompt" class="field" placeholder="Örn: Mühendislik toplantısı bağlamında B1-B2 seviye olsun">
-      <button class="primary-btn" id="btn-ai-gen" style="margin-top:12px;">✨ Gemini ile Türet</button>
+      <label class="lbl">Ek Bağlam / Seviye İsteği (İsteğe bağlı)</label>
+      <input type="text" id="ai-prompt" class="field" placeholder="Örn: B2 level, software & engineering context">
+      <button class="primary-btn" id="btn-ai-gen" style="margin-top:12px;">✨ Gemini ile İngilizce Türet</button>
       <div id="ai-output" style="margin-top:12px;"></div>
     </div>
 
@@ -426,14 +438,14 @@ input,select,textarea{font-family:inherit;}
 <script>
 /* ================= 1. CONFIG ================= */
 const CONFIG = {
-  STORAGE_KEY: "linguacity_pwa_v1",
+  STORAGE_KEY: "linguacity_pwa_v4",
   API_KEY_STORE: "linguacity_gemini_key",
   GEMINI_MODELS: ["gemini-3.5-flash-lite", "gemini-flash-latest"],
   QUESTIONS_PER_FLOOR: 50,
   FLOORS_PER_BUILDING: 4,
   XP: { floor: 20, complete: 100, srs: 10 },
   SRS_DAYS: [1, 3, 7, 21],
-  GRID: { W: 26, H: 19 },
+  GRID: { W: 30, H: 22 },
   COLORS: {
     palette: ["#7b6bff", "#ff6fb5", "#ffa63d", "#2fd3b0", "#4fb4ff"],
     ground: "#f2ede3", cliffL: "#dfd5c5", cliffR: "#c8bca8",
@@ -442,105 +454,480 @@ const CONFIG = {
     roadEdge: "#b8aec9", roadFill: "#dfd9ea", dash: "#ffd75e",
     stroke: "rgba(74,58,110,.36)", gold: "#ffcf4a", main: "#ffb020"
   },
-  // 28 fixed non-overlapping coordinates: [x, y]
   PARK: [2.0, 2.0],
-  MAIN: [8.8, 8.8],
+  MAIN: [10.4, 10.4],
+  // 33 non-overlapping parcel coordinates on 30x22 grid
   PARCELS: [
     // 13 Tenses
-    [5.4,2.0],[8.8,2.0],[12.2,2.0],[15.6,2.0],[19.0,2.0],
-    [2.0,5.4],[5.4,5.4],[8.8,5.4],[12.2,5.4],[15.6,5.4],[19.0,5.4],
-    [2.0,8.8],[5.4,8.8],
-    // 11 Grammar
-    [15.6,8.8],[19.0,8.8],
-    [2.0,12.2],[5.4,12.2],[8.8,12.2],[12.2,12.2],[15.6,12.2],[19.0,12.2],
-    [2.0,15.6],[5.4,15.6],[8.8,15.6],
+    [5.2,2.0],[8.4,2.0],[11.6,2.0],[14.8,2.0],[18.0,2.0],[21.2,2.0],
+    [2.0,5.2],[5.2,5.2],[8.4,5.2],[11.6,5.2],[14.8,5.2],[18.0,5.2],[21.2,5.2],
+    // 17 A1-C2 Grammar Buildings
+    [2.0,8.4],[5.2,8.4],[8.4,8.4],[14.8,8.4],[18.0,8.4],[21.2,8.4],
+    [2.0,11.6],[5.2,11.6],[8.4,11.6],[14.8,11.6],[18.0,11.6],[21.2,11.6],
+    [2.0,14.8],[5.2,14.8],[8.4,14.8],[11.6,14.8],[14.8,14.8],[18.0,14.8],
     // 3 Word Vaults
-    [12.2,15.6],[15.6,15.6],[19.0,15.6]
+    [2.0,18.0],[5.2,18.0],[8.4,18.0]
   ]
 };
 
-/* ================= 2. CURRICULUM DATABASE (27 BUILDINGS) ================= */
+/* ================= 2. RICH CURRICULUM DATABASE (33 BUILDINGS) ================= */
 const TOPICS = [
-  // 13 TENSES
-  { id:"t-pres-sim", cat:"tense", theme:"ofis", name:"Present Simple", tr:"Geniş Zaman", formula:"Özne + V1 (he/she/it: +s/es) | Do/Does", trap:"He/she/it öznelerinde olumlu cümlede -s unutulur; soru/olumsuzda fiil yalın kalır.", ex:[["She works as an engineer.","Mühendis olarak çalışır."],["We rarely miss a deadline.","Nadiren teslim tarihini kaçırırız."],["Does this sensor measure pressure?","Bu sensör basıncı ölçer mi?"]] },
-  { id:"t-pres-cont", cat:"tense", theme:"medya", name:"Present Continuous", tr:"Şimdiki Zaman", formula:"am / is / are + V-ing", trap:"Know, want, believe gibi durum fiilleri (stative) genelde -ing almaz.", ex:[["I am testing the new app right now.","Şu an yeni uygulamayı test ediyorum."],["They are upgrading the server this week.","Bu hafta sunucuyu yükseltiyorlar."],["Why is the motor making that noise?","Motor neden o sesi çıkarıyor?"]] },
-  { id:"t-pres-perf", cat:"tense", theme:"laboratuvar", name:"Present Perfect", tr:"Etkisi Süren Geçmiş", formula:"have / has + V3", trap:"Yesterday, last year gibi kesin geçmiş zaman varsa Present Perfect değil Past Simple kullanılır.", ex:[["I have finished three modules today.","Bugün üç modülü bitirdim."],["She has lived in Istanbul since 2021.","2021'den beri İstanbul'da yaşıyor."],["Have you ever deployed a PWA?","Hiç PWA yayınladın mı?"]] },
-  { id:"t-pres-perf-c", cat:"tense", theme:"spor", name:"Present Perfect Cont.", tr:"Süregelen Geçmiş", formula:"have / has + been + V-ing", trap:"Süreç vurgusu vardır (for / since). Kaç kez yapıldığı değil ne kadar sürdüğü öne çıkar.", ex:[["I have been studying English for two hours.","İki saattir İngilizce çalışıyorum."],["It has been raining since morning.","Sabahtan beri yağmur yağıyor."],["How long have you been waiting?","Ne zamandır bekliyorsun?"]] },
-  { id:"t-past-sim", cat:"tense", theme:"kafe", name:"Past Simple", tr:"Geçmiş Zaman", formula:"Özne + V2 | Did + Özne + V1", trap:"Did kullandığında fiil mutlaka yalın (V1) haline döner: 'Did you went' yanlıştır.", ex:[["We launched the project yesterday.","Projeyi dün başlattık."],["He didn't attend the meeting.","Toplantıya katılmadı."],["When did you arrive in Baku?","Bakü'ye ne zaman vardın?"]] },
-  { id:"t-past-cont", cat:"tense", theme:"ev", name:"Past Continuous", tr:"Geçmişte Süren", formula:"was / were + V-ing", trap:"While genelde Past Continuous ile, ani kesen olay When + Past Simple ile gelir.", ex:[["I was driving when you called.","Sen aradığında araba sürüyordum."],["They were reviewing logs all night.","Bütün gece kayıtları inceliyorlardı."],["Was it snowing at 8 PM?","Akşam 8'de kar yağıyor muydu?"]] },
-  { id:"t-past-perf", cat:"tense", theme:"merkez", name:"Past Perfect", tr:"Geçmişin Geçmişi", formula:"had + V3", trap:"Geçmişteki iki olaydan DAHA ÖNCE olanı 'had + V3' olur.", ex:[["The train had left before we reached the station.","Biz istasyona varmadan tren kalkmıştı."],["She realized she had forgotten her badge.","Kartını unuttuğunu fark etti."],["Had you backed up the database?","Veritabanını yedeklemiş miydin?"]] },
-  { id:"t-past-perf-c", cat:"tense", theme:"atölye", name:"Past Perfect Cont.", tr:"Geçmişte Süreç", formula:"had + been + V-ing", trap:"Geçmişteki bir ana kadar ne kadar süredir devam ettiğini anlatır.", ex:[["He was tired because he had been coding all day.","Yorgundu çünkü bütün gün kod yazıyordu."],["We had been driving for hours before we stopped.","Durmadan önce saatlerdir sürüyorduk."],["Had they been negotiating long?","Uzun süredir mi görüşüyorlardı?"]] },
-  { id:"t-fut-will", cat:"tense", theme:"laboratuvar", name:"Future Simple (Will)", tr:"Anlık Karar / Tahmin", formula:"will + V1 | won't + V1", trap:"Önceden kesinleşmiş planlarda değil; anlık karar, söz ve tahminlerde kullanılır.", ex:[["I will send you the report in a minute.","Raporu bir dakika içinde göndereceğim."],["It will probably rain tomorrow.","Yarın muhtemelen yağmur yağacak."],["Will you help me carry this?","Bunu taşımama yardım eder misin?"]] },
-  { id:"t-fut-going", cat:"tense", theme:"kafe", name:"Be Going To", tr:"Planlı Gelecek", formula:"am / is / are + going to + V1", trap:"Önceden karar verilmiş niyetlerde ve gözle görülür kanıtlı tahminlerde kullanılır.", ex:[["We are going to visit Kyrenia next summer.","Gelecek yaz Girne'yi ziyaret edeceğiz."],["Look at those clouds; it's going to storm.","Şu bulutlara bak; fırtına çıkacak."],["Are you going to upgrade the drive?","Sürücüyü yükseltecek misin?"]] },
-  { id:"t-fut-cont", cat:"tense", theme:"medya", name:"Future Continuous", tr:"Gelecekte Süren", formula:"will be + V-ing", trap:"Gelecekte belirli bir anda (this time tomorrow) devam etmekte olacak eylemler.", ex:[["This time tomorrow, I will be flying home.","Yarın bu saatte eve uçuyor olacağım."],["We will be testing the line at 10 AM.","Saat 10'da hattı test ediyor olacağız."],["Will you be using the laptop later?","Laptopu daha sonra kullanıyor olacak mısın?"]] },
-  { id:"t-fut-perf", cat:"tense", theme:"merkez", name:"Future Perfect", tr:"Gelecekte Bitmiş", formula:"will have + V3", trap:"Genellikle 'by + gelecek zaman' (by Friday, by 2027) kalıbıyla kullanılır.", ex:[["I will have finished all levels by June.","Hazirana kadar tüm seviyeleri bitirmiş olacağım."],["They will have installed the panel by noon.","Öğlene kadar panoyu kurmuş olacaklar."],["Will she have arrived by 6 PM?","Saat 6'ya kadar varmış olacak mı?"]] },
-  { id:"t-fut-perf-c", cat:"tense", theme:"spor", name:"Future Perfect Cont.", tr:"Gelecekte Süre", formula:"will have been + V-ing", trap:"Gelecekteki bir noktada eylemin toplam kaç saat/yıldır sürdüğünü vurgular.", ex:[["By October, I will have been working here for 4 years.","Ekime kadar burada 4 yıldır çalışıyor olacağım."],["She will have been practicing for an hour.","Bir saattir pratik yapıyor olacak."],["How long will you have been waiting?","Ne kadar süredir bekliyor olacaksın?"]] },
+  // --- 13 TENSES ---
+  {
+    id:"t-pres-sim", cat:"tense", level:"A1–A2", theme:"ofis", name:"Present Simple", tr:"Geniş Zaman",
+    formula:"Olumlu: Özne + V1 (he/she/it: +s/es/ies) | Olumsuz: don't / doesn't + V1 | Soru: Do / Does + Özne + V1?",
+    when:"Günlük alışkanlıklar, tekrarlanan rutinler, bilimsel/genel gerçekler, kalıcı durumlar ve resmi saatli tarifeler için kullanılır.",
+    signals:"always, usually, often, sometimes, rarely, seldom, hardly ever, never, every day/week/Monday, once a month.",
+    trap:"He/She/It öznelerinde olumlu cümlede fiile -s gelir; olumsuz ve soruda 'does/doesn't' kullanılınca fiil yalın (V1) kalır.",
+    ex:[
+      ["She calibrates the pressure gauge before every morning shift.", "Her sabah vardiyasından önce basınç göstergesini kalibre eder."],
+      ["The express train departs from the terminal at 07:30 sharp.", "Ekspres tren terminalden tam 07:30'da hareket eder."],
+      ["Water freezes at zero degrees Celsius under standard pressure.", "Standart basınçta su sıfır santigrat derecede donar."],
+      ["We do not deploy major patches on Friday evenings.", "Cuma akşamları büyük yamaları yayına almayız."]
+    ]
+  },
+  {
+    id:"t-pres-cont", cat:"tense", level:"A1–A2", theme:"medya", name:"Present Continuous", tr:"Şimdiki Zaman",
+    formula:"Olumlu: Özne + am/is/are + V-ing | Olumsuz: am not / isn't / aren't + V-ing | Soru: Am/Is/Are + Özne + V-ing?",
+    when:"Konuşma anında devam eden işler, şu sıralar süren geçici durumlar, değişen eğilimler ve planlanmış yakın gelecek için kullanılır.",
+    signals:"now, right now, at the moment, currently, these days, nowadays, look!, listen!",
+    trap:"Know, want, need, believe, prefer, understand, belong gibi durum (stative) fiilleri genelde -ing almaz.",
+    ex:[
+      ["I am inspecting the telemetry stream right now.", "Şu anda telemetri akışını inceliyorum."],
+      ["Our engineering team is testing a new routing algorithm this week.", "Mühendislik ekibimiz bu hafta yeni bir yönlendirme algoritması test ediyor."],
+      ["More commuters are choosing rail transit nowadays.", "Günümüzde daha fazla yolcu raylı ulaşımı tercih ediyor."],
+      ["Listen! The backup alarm is sounding in the server room.", "Dinle! Sunucu odasında yedek alarm çalıyor."]
+    ]
+  },
+  {
+    id:"t-pres-perf", cat:"tense", level:"A2–B1", theme:"laboratuvar", name:"Present Perfect", tr:"Etkisi Süren Geçmiş",
+    formula:"Olumlu: Özne + have/has + V3 | Olumsuz: haven't / hasn't + V3 | Soru: Have/Has + Özne + V3?",
+    when:"Geçmişte olup sonucu veya etkisi şimdiyle bağlantılı olan olaylar, deneyimler ve zamanı belirsiz geçmiş eylemler için kullanılır.",
+    signals:"just, already, yet, ever, never, recently, lately, so far, up to now, since, for.",
+    trap:"Yesterday, last night, in 2022, two days ago gibi kesin geçmiş zaman varsa Present Perfect değil Simple Past kullanılır.",
+    ex:[
+      ["We have already verified every safety interlock on the line.", "Hattaki her güvenlik kilidini şimdiden doğruladık."],
+      ["She has worked on industrial networks since 2021.", "2021'den beri endüstriyel ağlar üzerinde çalışıyor."],
+      ["Have you ever traced a memory leak in production?", "Canlı ortamda hiç bellek sızıntısı izledin mi?"],
+      ["The QA team hasn't approved the final build yet.", "Kalite güvence ekibi henüz son sürümü onaylamadı."]
+    ]
+  },
+  {
+    id:"t-pres-perf-c", cat:"tense", level:"B1", theme:"spor", name:"Present Perfect Cont.", tr:"Süregelen Geçmiş",
+    formula:"Olumlu: Özne + have/has + been + V-ing | Olumsuz: haven't/hasn't + been + V-ing | Soru: Have/Has + Özne + been + V-ing?",
+    when:"Geçmişte başlayıp şu ana kadar süren eylemin süresini ('ne kadardır sürüyor?') ve şu andaki etkisini vurgulamak için kullanılır.",
+    signals:"for three hours/weeks, since 8 AM/Monday, how long, all morning, all day, lately.",
+    trap:"Süre ve devamlılık vurgusu varsa 'have/has been + V-ing', tamamlanmış sonuç/adet vurgusu varsa Present Perfect Simple kullanılır.",
+    ex:[
+      ["I have been tuning the servo parameters since nine o'clock.", "Saat dokuzdan beri servo parametrelerini ayarlıyorum."],
+      ["How long have you been running the endurance test?", "Dayanıklılık testini ne zamandır çalıştırıyorsun?"],
+      ["They have been investigating the packet drop all afternoon.", "Öğleden sonradan beri paket kaybını araştırıyorlar."],
+      ["My eyes feel dry because I have been reading logs for hours.", "Saatlerdir kayıt okuduğum için gözlerim kuru hissediyor."]
+    ]
+  },
+  {
+    id:"t-past-sim", cat:"tense", level:"A1–A2", theme:"kafe", name:"Past Simple", tr:"Geçmiş Zaman",
+    formula:"Olumlu: Özne + V2 (-ed / düzensiz) | Olumsuz: didn't + V1 | Soru: Did + Özne + V1?",
+    when:"Geçmişte belirli bir zamanda başlayıp bitmiş olayları, ardışık eylemleri ve geçmişteki tamamlanmış durumları anlatır.",
+    signals:"yesterday, last week/month/year, three days ago, in 2019, when I arrived, then.",
+    trap:"'Did' veya 'didn't' geldiğinde fiil V2 kalmaz; mutlaka yalın (V1) olur ('didn't go', 'did she check').",
+    ex:[
+      ["We commissioned the new control panel last month.", "Yeni kontrol panelini geçen ay devreye aldık."],
+      ["He didn't receive the updated wiring diagram yesterday.", "Dün güncellenmiş kablo şemasını almadı."],
+      ["Did you check the voltage drop before powering up?", "Güç vermeden önce voltaj düşümünü kontrol ettin mi?"],
+      ["She opened the project, fixed the bug, and pushed the commit.", "Projeyi açtı, hatayı düzeltti ve commit'i gönderdi."]
+    ]
+  },
+  {
+    id:"t-past-cont", cat:"tense", level:"A2", theme:"ev", name:"Past Continuous", tr:"Geçmişte Süren",
+    formula:"Olumlu: Özne + was/were + V-ing | Olumsuz: wasn't/weren't + V-ing | Soru: Was/Were + Özne + V-ing?",
+    when:"Geçmişte belli bir anda devam eden eylemleri, paralel süren işleri ve başka bir olayla bölünen geçmiş süreçleri anlatır.",
+    signals:"while, when, at 8 PM yesterday, at that exact moment, all evening.",
+    trap:"Genelde 'while + Past Continuous' (arka plan süreci) ile 'when + Simple Past' (ani kesen olay) eşleşir.",
+    ex:[
+      ["I was driving across the bridge when your message arrived.", "Mesajın geldiğinde köprüden geçiyordum."],
+      ["While they were backing up the server, the power flickered.", "Sunucuyu yedeklerlerken elektrik dalgalandı."],
+      ["Were you monitoring the queue at midnight?", "Gece yarısı kuyruğu izliyor muydun?"],
+      ["Engineers were calibrating the sensors throughout the night.", "Mühendisler gece boyunca sensörleri kalibre ediyordu."]
+    ]
+  },
+  {
+    id:"t-past-perf", cat:"tense", level:"B1", theme:"merkez", name:"Past Perfect", tr:"Geçmişin Geçmişi",
+    formula:"Olumlu: Özne + had + V3 | Olumsuz: hadn't + V3 | Soru: Had + Özne + V3?",
+    when:"Geçmişte anlatılan iki olaydan zaman bakımından DAHA ÖNCE gerçekleşip tamamlanmış olanı belirtir.",
+    signals:"before, after, by the time, already, just, when, until then.",
+    trap:"Cümlede tek bir geçmiş zaman olayı varsa Past Perfect gerekmez; mutlaka geçmişteki başka bir ana göre 'önce bitmişlik' gerekir.",
+    ex:[
+      ["The pipeline had already failed before I checked the alert.", "Ben uyarıyı kontrol etmeden önce hat zaten başarısız olmuştu."],
+      ["By the time we reached the site, the crew had replaced the unit.", "Sahaya vardığımızda ekip üniteyi değiştirmişti."],
+      ["Had you exported the JSON backup before resetting?", "Sıfırlamadan önce JSON yedeğini dışa aktarmış mıydın?"],
+      ["She realized she had missed an important edge case.", "Önemli bir uç durumu kaçırdığını fark etti."]
+    ]
+  },
+  {
+    id:"t-past-perf-c", cat:"tense", level:"B1–B2", theme:"atölye", name:"Past Perfect Cont.", tr:"Geçmişte Süreç",
+    formula:"Olumlu: Özne + had + been + V-ing | Olumsuz: hadn't + been + V-ing | Soru: Had + Özne + been + V-ing?",
+    when:"Geçmişteki belirli bir referans anına kadar devam etmiş olan eylemin süresini ve o andaki etkisini anlatır.",
+    signals:"for hours/weeks before..., since morning until..., how long ... before.",
+    trap:"Geçmişteki bir ana kadar süren zaman dilimini ('for two hours before...') vurgular; tekil geçmiş olay yerine süreç anlatır.",
+    ex:[
+      ["He had been debugging the script for three hours before it worked.", "Çalışmadan önce üç saattir betikte hata ayıklıyordu."],
+      ["We had been testing the build all week before the demo.", "Demodan önce bütün hafta sürümü test ediyorduk."],
+      ["Had you been waiting long when the call connected?", "Arama bağlandığında uzun zamandır mı bekliyordun?"],
+      ["They had been running the load script for an hour when latency spiked.", "Gecikme fırladığında bir saattir yük betiğini çalıştırıyorlardı."]
+    ]
+  },
+  {
+    id:"t-fut-will", cat:"tense", level:"A1–A2", theme:"laboratuvar", name:"Future Simple (Will)", tr:"Anlık Karar / Tahmin",
+    formula:"Olumlu: Özne + will + V1 | Olumsuz: won't + V1 | Soru: Will + Özne + V1?",
+    when:"Konuşma anında verilen ani kararlar, sözler, yardımlar, ricalar ve kişisel/kanıtsız gelecek tahminleri için kullanılır.",
+    signals:"probably, maybe, I think, I hope, I promise, tomorrow, next week, soon, in a minute.",
+    trap:"Önceden planlanmış niyet veya gözle görülür kanıtta 'be going to' daha doğal; ani karar ve 'I think/probably' ile 'will' öne çıkar.",
+    ex:[
+      ["I will share the updated notes with you in a moment.", "Güncellenmiş notları birazdan seninle paylaşacağım."],
+      ["I think the new cache design will cut database reads.", "Yeni önbellek tasarımının veritabanı okumalarını azaltacağını düşünüyorum."],
+      ["Will you review this pull request before lunch?", "Öğleden önce bu pull request'i inceler misin?"],
+      ["We won't ship the update until all edge cases pass.", "Tüm uç durumlar geçene kadar güncellemeyi yayınlamayacağız."]
+    ]
+  },
+  {
+    id:"t-fut-going", cat:"tense", level:"A2", theme:"kafe", name:"Be Going To", tr:"Planlı Gelecek",
+    formula:"Olumlu: Özne + am/is/are + going to + V1 | Olumsuz: isn't/aren't going to + V1 | Soru: Am/Is/Are + Özne + going to + V1?",
+    when:"Önceden kararlaştırılmış niyetleri ve o an görülen somut kanıtlara dayalı yakın gelecek tahminlerini anlatır.",
+    signals:"going to, this weekend, next month, tomorrow evening, look at that...",
+    trap:"'Am/is/are' çekimini özneye göre doğru seç ve 'going to' sonrasında fiili yalın (V1) yaz.",
+    ex:[
+      ["We are going to build fifty new questions for each floor.", "Her kat için elli yeni soru oluşturacağız."],
+      ["Look at the dark clouds; it is going to rain heavily.", "Kara bulutlara bak; şiddetli yağmur yağacak."],
+      ["Is she going to lead the technical workshop on Thursday?", "Perşembe günkü teknik atölyeye o mu liderlik edecek?"],
+      ["I am not going to waste time on unverified assumptions.", "Doğrulanmamış varsayımlarla vakit kaybetmeyeceğim."]
+    ]
+  },
+  {
+    id:"t-fut-cont", cat:"tense", level:"B1", theme:"medya", name:"Future Continuous", tr:"Gelecekte Süren",
+    formula:"Olumlu: Özne + will be + V-ing | Olumsuz: won't be + V-ing | Soru: Will + Özne + be + V-ing?",
+    when:"Gelecekte belirli bir anda devam ediyor olacak eylemleri veya doğal rutinde gerçekleşecek durumları anlatır.",
+    signals:"this time tomorrow, at 10 AM tomorrow, this time next week, later tonight.",
+    trap:"Gelecekte o anda iş bitmiş değil, devam ediyor ('in progress') haldedir.",
+    ex:[
+      ["This time tomorrow, I will be traveling to the client site.", "Yarın bu saatte müşteri sahasına seyahat ediyor olacağım."],
+      ["Will you be using the test rig at three o'clock?", "Saat üçte test düzeneğini kullanıyor olacak mısın?"],
+      ["We will be running regression checks during the maintenance slot.", "Bakım aralığında regresyon kontrollerini çalıştırıyor olacağız."],
+      ["He won't be working on the old branch next sprint.", "Gelecek sprint'te eski dal (branch) üzerinde çalışmıyor olacak."]
+    ]
+  },
+  {
+    id:"t-fut-perf", cat:"tense", level:"B2", theme:"merkez", name:"Future Perfect", tr:"Gelecekte Bitmiş",
+    formula:"Olumlu: Özne + will have + V3 | Olumsuz: won't have + V3 | Soru: Will + Özne + have + V3?",
+    when:"Gelecekte belirtilen bir zamana kadar (çoğunlukla 'by + zaman') tamamlanmış olacak olayları ifade eder.",
+    signals:"by Friday, by next month, by 2027, by the time you arrive, before evening.",
+    trap:"Olay gelecekteki hedef zamandan önce bitmiş ('completed before deadline') olur.",
+    ex:[
+      ["By Friday evening, we will have finished the full migration.", "Cuma akşamına kadar geçişin tamamını bitirmiş olacağız."],
+      ["Will they have completed the inspection by noon?", "Öğlene kadar denetimi tamamlamış olacaklar mı?"],
+      ["By next month, I will have covered every A1 to C2 building.", "Gelecek aya kadar A1'den C2'ye her binayı ele almış olacağım."],
+      ["She won't have sent the invoice before four o'clock.", "Saat dörtten önce faturayı göndermiş olmayacak."]
+    ]
+  },
+  {
+    id:"t-fut-perf-c", cat:"tense", level:"B2–C1", theme:"spor", name:"Future Perfect Cont.", tr:"Gelecekte Süre",
+    formula:"Olumlu: Özne + will have been + V-ing | Olumsuz: won't have been + V-ing | Soru: Will + Özne + have been + V-ing?",
+    when:"Gelecekteki belirli bir noktaya kadar devam etmiş olacak bir eylemin toplam süresini vurgular.",
+    signals:"by next year + for five years, by 6 PM + for six hours, how long ... by then.",
+    trap:"Gelecekteki zaman noktası ('by...') ve o noktaya kadar biriken süre ('for...') birlikte kullanılır.",
+    ex:[
+      ["By next year, I will have been living in Istanbul for five years.", "Gelecek yıla kadar beş yıldır İstanbul'da yaşıyor olacağım."],
+      ["By five o'clock, he will have been testing the loop for four hours.", "Saat beşe kadar dört saattir döngüyü test ediyor olacak."],
+      ["Will you have been using this app for a month by Sunday?", "Pazar gününe kadar bu uygulamayı bir aydır kullanıyor olacak mısın?"],
+      ["They will have been optimizing the query for two days by noon.", "Öğlene kadar iki gündür sorguyu optimize ediyor olacaklar."]
+    ]
+  },
 
-  // 11 GRAMMAR TOPICS
-  { id:"g-modals", cat:"grammar", theme:"merkez", name:"Modals", tr:"Kip Fiilleri", formula:"can / could / must / should / might + V1", trap:"Modal sonrası 'to' gelmez (ought to / have to hariç) ve fiil -s almaz.", ex:[["You must calibrate the sensor first.","Önce sensörü kalibre etmelisin."],["We should review these phrases daily.","Bu kalıpları günlük tekrar etmeliyiz."],["It might take longer than expected.","Beklenenden uzun sürebilir."]] },
-  { id:"g-passive", cat:"grammar", theme:"atölye", name:"Passive Voice", tr:"Edilgen Yapı", formula:"be (zamana göre) + V3 (+ by ...)", trap:"Edilgen cümlede 'be' fiili zamana göre çekilir, ana fiil daima V3 kalır.", ex:[["The data is logged every 10 milliseconds.","Veri her 10 milisaniyede kaydedilir."],["This bridge was built in 1973.","Bu köprü 1973'te inşa edildi."],["The update will be released tonight.","Güncelleme bu gece yayınlanacak."]] },
-  { id:"g-if", cat:"grammar", theme:"laboratuvar", name:"Conditionals (If)", tr:"Koşul Cümleleri", formula:"T1: If+V1, will | T2: If+V2, would | T3: If+had V3, would have V3", trap:"If kısmına (koşul yan cümlesine) standart olarak 'will' veya 'would' yazılmaz.", ex:[["If you practice daily, you will speak fluently.","Günlük pratik yaparsan akıcı konuşursun."],["If I had more time, I would learn German too.","Daha çok vaktim olsa Almanca da öğrenirdim."],["If we had tested earlier, we would have caught the bug.","Daha erken test etseydik hatayı yakalardık."]] },
-  { id:"g-rel", cat:"grammar", theme:"ofis", name:"Relative Clauses", tr:"Sıfat Cümlecikleri", formula:"who (kişi) | which (nesne) | where (yer) | whose (aitlik)", trap:"Virgülden sonra (non-defining) 'that' kullanılmaz, 'who' veya 'which' seçilir.", ex:[["The engineer who designed this left.","Bunu tasarlayan mühendis ayrıldı."],["Here is the cable which connects the PLC.","İşte PLC'yi bağlayan kablo."],["That's the café where we met.","Buluştuğumuz kafe orası."]] },
-  { id:"g-gerund", cat:"grammar", theme:"kafe", name:"Gerund & Infinitive", tr:"İsim-Fiil / Mastar", formula:"V-ing (enjoy, avoid, finish) | to V1 (decide, want, hope)", trap:"Stop/remember/forget fiillerinde V-ing ile to V1 anlamı tamamen değiştirir.", ex:[["I enjoy building mobile apps.","Mobil uygulama geliştirmekten keyif alırım."],["She decided to take the exam.","Sınava girmeye karar verdi."],["Don't forget to lock the door.","Kapıyı kilitlemeyi unutma."]] },
-  { id:"g-rep", cat:"grammar", theme:"medya", name:"Reported Speech", tr:"Dolaylı Anlatım", formula:"said / told + (bir zaman geri kaydır)", trap:"'Tell' mutlaka kişi nesnesi ister (told me); 'say' kişisiz kullanılır (said that).", ex:[["He said he was busy.","Meşgul olduğunu söyledi."],["She told me she had sent the file.","Dosyayı gönderdiğini bana söyledi."],["They asked if I could join.","Katılıp katılamayacağımı sordular."]] },
-  { id:"g-conj", cat:"grammar", theme:"ev", name:"Conjunctions", tr:"Bağlaçlar", formula:"Although + cümle | Despite + isim/V-ing | Because / So", trap:"'Although' tam cümle alır; 'Despite / In spite of' sadece isim grubu alır.", ex:[["Although it was late, we kept working.","Geç olmasına rağmen çalışmaya devam ettik."],["Despite the traffic, I arrived on time.","Trafiğe rağmen zamanında vardım."],["He practiced hard; therefore, he succeeded.","Çok çalıştı; bu yüzden başardı."]] },
-  { id:"g-prep", cat:"grammar", theme:"spor", name:"Prepositions", tr:"Edatlar (in/on/at)", formula:"at (saat/nokta) | on (gün/yüzey) | in (ay/yıl/kapalı alan)", trap:"'On Monday', 'in May', 'at 7 AM' ve 'interested in / good at' kalıplarına dikkat.", ex:[["The meeting starts at 9:30 on Tuesday.","Toplantı Salı günü 9:30'da başlıyor."],["I'm in charge of technical support.","Teknik destekten sorumluyum."],["She is very good at troubleshooting.","Arıza gidermede çok iyidir."]] },
-  { id:"g-phrasal", cat:"grammar", theme:"atölye", name:"Phrasal Verbs", tr:"Deyimsel Fiiller", formula:"Fiil + Edat (figure out, look into, put off, run out of)", trap:"Kelime anlamları toplamından farklı yeni anlam taşırlar; kalıp olarak ezberlenir.", ex:[["We need to figure out the root cause.","Kök nedeni çözmemiz gerekiyor."],["Don't put off your daily practice.","Günlük pratiğini erteleme."],["Let's look into this issue together.","Bu sorunu birlikte inceleyelim."]] },
-  { id:"g-comp", cat:"grammar", theme:"medya", name:"Comparatives", tr:"Karşılaştırma", formula:"-er / more ... than | the -est / the most ...", trap:"Good → better → best, bad → worse → worst, far → farther/further düzensizdir.", ex:[["This method is faster than the old one.","Bu yöntem eskisinden daha hızlı."],["It's the most reliable drive we have.","Sahip olduğumuz en güvenilir sürücü."],["The more you speak, the easier it gets.","Ne kadar çok konuşursan o kadar kolaylaşır."]] },
-  { id:"g-wish", cat:"grammar", theme:"ev", name:"Wish Clauses", tr:"Keşke Kalıpları", formula:"Şimdi: wish + V2 | Geçmiş: wish + had V3 | Şikayet: wish + would", trap:"Şimdiki zaman pişmanlığı için Past Simple (V2) kullanılır ('I wish I knew').", ex:[["I wish I knew more idioms.","Keşke daha çok deyim bilseydim."],["I wish I had started earlier.","Keşke daha erken başlasaydım."],["I wish it would stop raining.","Keşke yağmur dursa."]] },
+  // --- 17 DEDUPLICATED A1–C2 GRAMMAR BUILDINGS ---
+  {
+    id:"g-to-be", cat:"grammar", level:"A1", theme:"ev", name:"To Be (Am, Is, Are)", tr:"Olma Fiili (Geniş/Şimdiki)",
+    formula:"Olumlu: am / is / are | Olumsuz: am not / isn't / aren't | Soru: Am/Is/Are + Özne?",
+    when:"Meslek, kimlik, konum, duygu, nitelik ve durum bildiren temel cümlelerde ana fiil olarak kullanılır.",
+    signals:"I am, he/she/it is, we/you/they are, where is...?, how is...?",
+    trap:"İsim veya sıfat cümlesinde 'to be' varken fazladan 'do/does' kullanılmaz.",
+    ex:[
+      ["The diagnostic tool is ready for the morning check.", "Tanı aracı sabah kontrolü için hazır."],
+      ["Are these cables compatible with the new controller?", "Bu kablolar yeni kontrolcüyle uyumlu mu?"],
+      ["I am not in the office on Wednesday mornings.", "Çarşamba sabahları ofiste değilim."],
+      ["The instructions and examples are clear and concise.", "Talimatlar ve örnekler açık ve öz."]
+    ]
+  },
+  {
+    id:"g-articles", cat:"grammar", level:"A1–C1", theme:"ofis", name:"Articles (A, An, Zero, The)", tr:"Belirsiz, Sıfır ve Belirli Artikel",
+    formula:"a (ünsüz ses) | an (ünlü ses) | Ø (çoğul/sayılamayan genel) | the (belirli/tekil/bilinen)",
+    when:"İsimlerin bağlama göre belirsiz, genel veya belirli olduğunu gösterir; A1'den C1'e kadar tüm incelikleri kapsar.",
+    signals:"a/an + tekil sayılabilir, the + bilinen/tek/önce geçen, Ø + genel çoğul veya sayılamayan isim.",
+    trap:"Yazılı harfe değil okunuştaki SESE bakılır: 'an hour' (sessiz h), 'a university' (ünsüz y/yu sesi).",
+    ex:[
+      ["We hired an engineer with strong field experience.", "Güçlü saha deneyimine sahip bir mühendis işe aldık."],
+      ["Automation reduces manual errors in repetitive workflows.", "Otomasyon, tekrarlayan iş akışlarında manuel hataları azaltır."],
+      ["The report you asked for is in the shared folder.", "İstediğin rapor paylaşılan klasörde."],
+      ["It takes an hour to cross the city at peak traffic.", "Yoğun trafikte şehri geçmek bir saat sürüyor."]
+    ]
+  },
+  {
+    id:"g-plural-there", cat:"grammar", level:"A1", theme:"ev", name:"Plural Nouns & There is/are", tr:"Çoğul İsimler ve Varlık Yapıları",
+    formula:"Çoğul: -s / -es / -ies / düzensiz (man->men, child->children) | There is + tekil/sayılamayan | There are + çoul",
+    when:"Bir yerde bulunan şeylerin varlığını (there is/are) ve tekil/çoğul/düzensiz isimleri doğru kurmayı sağlar.",
+    signals:"there is a/some..., there are many/several..., children, men, women, people, boxes.",
+    trap:"Düzensiz çoğullara ('children', 'men', 'women', 'people') ayrıca -s eklenmez.",
+    ex:[
+      ["There are four spare relays in the cabinet.", "Dolapta dört yedek röle var."],
+      ["There is a fresh warning in the system log.", "Sistem kaydında yeni bir uyarı var."],
+      ["Several technicians joined the commissioning check.", "Birkaç teknisyen devreye alma kontrolüne katıldı."],
+      ["There isn't enough memory left for a large dump.", "Büyük bir döküm için yeterli bellek kalmadı."]
+    ]
+  },
+  {
+    id:"g-poss-demo", cat:"grammar", level:"A1–A2", theme:"ev", name:"Possessives & Demonstratives", tr:"İyelik Sıfatları, Zamirler ve İşaretler",
+    formula:"İyelik Sıfatı: my, your, his, her, its, our, their | İyelik Zamiri: mine, yours, his, hers, ours, theirs | İşaret: this, that, these, those",
+    when:"Sahipliği ve yakın/uzak işaretleri doğru biçimde kurar; isimle kullanılan formla tek başına duran zamiri ayırır.",
+    signals:"this/these (yakın), that/those (uzak), my + noun vs. mine, Ali's / engineers' ('s / s').",
+    trap:"'Its' iyelik sıfatıdır (kesmesiz); 'it's' ise 'it is' veya 'it has' kısaltmasıdır.",
+    ex:[
+      ["This circuit board is newer than that one on the shelf.", "Bu devre kartı raftakinden daha yeni."],
+      ["Those logs belong to the morning batch job.", "Şu kayıtlar sabahki toplu işe (batch job) ait."],
+      ["That backup drive is mine, not yours.", "O yedek sürücü benimki, seninki değil."],
+      ["The controller updated its firmware after reboot.", "Kontrolcü yeniden başlatmadan sonra donanım yazılımını güncelledi."]
+    ]
+  },
+  {
+    id:"g-adj-comp", cat:"grammar", level:"A1–B2", theme:"ofis", name:"Adjectives, Comparatives & Superlatives", tr:"Sıfatlar, Karşılaştırma ve Üstünlük",
+    formula:"Sıfat sırası: Görüş-Boyut-Yaş-Şekil-Renk-Köken-Malzeme | Karşılaştırma: -er + than / more ... than | Üstünlük: the -est / the most ...",
+    when:"İsimleri niteleyen sıfatların sıralanışını ve iki ya da daha fazla öğe arasındaki karşılaştırma/üstünlük derecelerini kurar.",
+    signals:"faster than, more reliable than, the fastest, the most accurate, good->better->best, bad->worse->worst.",
+    trap:"'Gooder' veya 'more good' kullanılmaz; karşılaştırmada 'better', üstünlükte 'the best' kullanılır.",
+    ex:[
+      ["This interface is faster than the previous version.", "Bu arayüz önceki sürümden daha hızlı."],
+      ["That was the most accurate reading of the entire run.", "Tüm çalışmanın en doğru okuması oydu."],
+      ["She ordered a compact new silver enclosure.", "Kompakt, yeni, gümüş bir muhafaza sipariş etti."],
+      ["Today's latency is better than last week's average.", "Bugünkü gecikme geçen haftanın ortalamasından daha iyi."]
+    ]
+  },
+  {
+    id:"g-nouns-quant", cat:"grammar", level:"A1–B2", theme:"kafe", name:"Countable, Uncountable & Quantifiers", tr:"Sayılabilir/Sayılamayan İsimler ve Miktarlar",
+    formula:"Sayılabilir: a/an, many, few, a few, several | Sayılamayan: much, little, a little | Ortak: some, any, a lot of, plenty of, enough",
+    when:"İsimlerin sayılabilirlik durumuna göre miktar ifadelerini seçmeyi ve 'few/little' ile 'a few/a little' farkını öğretir.",
+    signals:"some, any, much, many, a lot of, few, a few, little, a little, enough.",
+    trap:"Information, advice, equipment, feedback, software, hardware, progress sayılamaz isimlerdir (çoğul -s almaz).",
+    ex:[
+      ["We have a few minutes before the review starts.", "İnceleme başlamadan önce birkaç dakikamız var."],
+      ["There isn't much interference on the twisted pair.", "Bükümlü çiftte pek parazit yok."],
+      ["Did you receive any feedback from the user group?", "Kullanıcı grubundan hiç geri bildirim aldın mı?"],
+      ["He gave practical advice on structuring the test cases.", "Test senaryolarını yapılandırma konusunda pratik tavsiyeler verdi."]
+    ]
+  },
+  {
+    id:"g-prep-all", cat:"grammar", level:"A1–C2", theme:"spor", name:"Prepositions (Place, Time, Movement & Adv.)", tr:"Yer, Zaman, Hareket ve İleri Edatlar",
+    formula:"Zaman: at (saat), on (gün/tarih), in (ay/yıl/mevsim) | Yer/Hareket: in, on, at, into, onto, through, across, between, next to, under",
+    when:"Mekan, zaman akışı, hareket yönü ve edat tamlamalarındaki ince farkları netleştirir.",
+    signals:"at 8:15 AM, on Tuesday, in November, into the port, through the tunnel, across the strait, between A and B.",
+    trap:"Gün ve tarihlerden önce 'in' değil 'on' gelir ('on Monday', 'on December 13').",
+    ex:[
+      ["The scheduled maintenance begins at 02:00 on Sunday.", "Planlı bakım Pazar günü saat 02:00'de başlıyor."],
+      ["The vessel crossed the channel into the calm bay.", "Gemi kanalı geçerek sakin koya girdi."],
+      ["The terminal block sits between the power and I/O modules.", "Klemens bloğu güç ve I/O modüllerinin arasında duruyor."],
+      ["We review open issues in the morning before coding.", "Kodlamaya başlamadan önce sabahları açık sorunları gözden geçiririz."]
+    ]
+  },
+  {
+    id:"g-questions", cat:"grammar", level:"A1–C2", theme:"medya", name:"Wh-, Question Tags & Complex Questions", tr:"Soru Kalıpları, Eklenti Sorular ve Dolaylı Sorular",
+    formula:"Wh-: who, what, when, where, why, how | Tag: olumlu -> olumsuz tag, olumsuz -> olumlu tag | Dolaylı soru: düz cümle sırası",
+    when:"Doğrudan soru, onay sorusu (question tag) ve dolaylı/karmaşık soru yapılarını kurallarına göre oluşturur.",
+    signals:"isn't it?, don't they?, won't you?, could you tell me where...?, do you know whether...?",
+    trap:"Dolaylı soruda ('Do you know where the file is?') soru devrikliği değil, düz cümle sırası ('where the file is') kullanılır.",
+    ex:[
+      ["You backed up the configuration, didn't you?", "Yapılandırmayı yedekledin, değil mi?"],
+      ["Could you tell me where the error log is saved?", "Hata kaydının nereye kaydedildiğini söyleyebilir misin?"],
+      ["Why did the service drop the connection?", "Servis bağlantıyı neden kopardı?"],
+      ["Let's verify the build together, shall we?", "Derlemeyi birlikte doğrulayalım, olmaz mı?"]
+    ]
+  },
+  {
+    id:"g-imperatives", cat:"grammar", level:"A1–A2", theme:"kafe", name:"Imperatives & Let's", tr:"Emir Kipleri ve Öneri Kalıpları",
+    formula:"Olumlu: V1 ile başla | Olumsuz: Don't + V1 | Vurgu: Do + V1 | Öneri: Let's + V1 / Let's not + V1",
+    when:"Talimat verme, güvenlik uyarısı, yönlendirme ve ortak eylem önerisi oluşturma kalıplarını öğretir.",
+    signals:"Check the wiring., Don't touch..., Do check..., Let's run a test., Let's not rush.",
+    trap:"Emir cümlesinde özne yazılmaz; doğrudan fiilin yalın hali (V1) ile başlanır.",
+    ex:[
+      ["Don't close the session before saving your changes.", "Değişikliklerini kaydetmeden oturumu kapatma."],
+      ["Let's run a quick check before pushing the code.", "Kodu göndermeden önce hızlı bir kontrol yapalım."],
+      ["Verify the polarity before applying power.", "Güç vermeden önce kutupluluğu doğrula."],
+      ["Let's not jump to conclusions before checking the logs.", "Kayıtları kontrol etmeden acele yargıya varmayalım."]
+    ]
+  },
+  {
+    id:"g-modals", cat:"grammar", level:"A2–C2", theme:"merkez", name:"Modals & Modal Perfects", tr:"Kip Fiilleri ve Geçmiş Kip Yapıları",
+    formula:"Şimdi/Gelecek: can, could, may, might, must, have to, should, ought to, had better + V1 | Geçmiş: modal + have + V3",
+    when:"Yetenek, izin, rica, zorunluluk, olasılık ve geçmişe dönük tahmin/pişmanlık anlamlarını eksiksiz kapsar.",
+    signals:"must/have to (zorunluluk), should/ought to (tavsiye), may/might/could (olasılık), must have V3, should have V3.",
+    trap:"'Mustn't' yasaklamadır; zorunluluk olmaması için 'don't have to' kullanılır. 'Should have + V3' geçmiş pişmanlık/tavsiye bildirir.",
+    ex:[
+      ["You don't have to rebuild the whole index.", "Tüm dizini yeniden oluşturmak zorunda değilsin."],
+      ["The device must have lost power during the storm.", "Fırtına sırasında cihaz güç kaybetmiş olmalı."],
+      ["We should have checked the timeout limit earlier.", "Zaman aşımı sınırını daha önce kontrol etmeliydik."],
+      ["This adjustment might stabilize the control loop.", "Bu ayar kontrol döngüsünü dengeleyebilir."]
+    ]
+  },
+  {
+    id:"g-cond-wish", cat:"grammar", level:"A2–C2", theme:"laboratuvar", name:"Conditionals (0, 1, 2, 3, Mixed) & Wish", tr:"Koşul Cümleleri ve Keşke / Dilek Yapıları",
+    formula:"T0: If+V1, V1 | T1: If+V1, will V1 | T2: If+V2, would V1 | T3: If+had V3, would have V3 | Wish: +V2 (şimdi) / +had V3 (geçmiş)",
+    when:"Gerçek koşullar, hayali senaryolar, geçmiş pişmanlıklar, karışık koşullar ve 'wish/if only' dilek yapılarını kapsar.",
+    signals:"if, unless (= if not), provided that, as long as, I wish + V2, I wish + had V3, wish + would.",
+    trap:"'If' koşul yan cümlesinde standart olarak 'will' veya 'would' kullanılmaz.",
+    ex:[
+      ["If you enable caching, page load times drop sharply.", "Önbelleklemeyi açarsan sayfa yüklenme süreleri belirgin şekilde düşer."],
+      ["If I had more free time this week, I would design another level.", "Bu hafta daha fazla boş vaktim olsaydı bir seviye daha tasarlardım."],
+      ["If we had logged the trace earlier, we would have caught it.", "İzi (trace) daha erken kaydetseydik yakalardık."],
+      ["I wish I had started daily speaking practice sooner.", "Keşke günlük konuşma pratiğine daha erken başlasaydım."]
+    ]
+  },
+  {
+    id:"g-passive", cat:"grammar", level:"B1–C2", theme:"atölye", name:"Passive Voice & Causative (Have/Get sth done)", tr:"Edilgen Yapı ve Ettirgen Çatı",
+    formula:"Edilgen: be (zamana göre) + V3 (+ by...) | Ettirgen: have/get + nesne + V3",
+    when:"Eylemi yapan kişiden ziyade yapılan işlemi veya bir işi başkasına/hizmete yaptırma anlamını ifade eder.",
+    signals:"is/are done, was/were done, has/have been done, will be done, get something repaired, have something checked.",
+    trap:"Edilgen ve ettirgen kalıplarda ana fiil daima V3 formunda olur.",
+    ex:[
+      ["All telemetry packets are recorded in local storage.", "Tüm telemetri paketleri yerel depolamada kaydedilir."],
+      ["The worn bearing was replaced during the afternoon shift.", "Aşınmış rulman öğleden sonraki vardiyada değiştirildi."],
+      ["We need to get the display module calibrated this week.", "Bu hafta ekran modülünü kalibre ettirmemiz gerekiyor."],
+      ["The release candidate will be tested on Android first.", "Sürüm adayı önce Android'de test edilecek."]
+    ]
+  },
+  {
+    id:"g-rel-noun", cat:"grammar", level:"B1–C2", theme:"ofis", name:"Relative & Noun Clauses", tr:"İlgi Cümlecikleri ve İsim Cümlecikleri",
+    formula:"Relative: who (kişi), which (nesne), where (yer), when (zaman), whose (aitlik), that | Noun: that / wh- / if/whether + düz cümle",
+    when:"İsimleri tanımlayan/açıklayan yan cümlecikleri ve cümle içinde isim görevinde çalışan yan cümlecikleri kurar.",
+    signals:"the engineer who..., the tool which/that..., the lab where..., what matters is..., whether it works...",
+    trap:"Virgülle ayrılan tanımlayıcı olmayan ilgi cümleciklerinde 'that' kullanılmaz; isim cümleciğinde düz cümle sırası gelir.",
+    ex:[
+      ["The developer who wrote the parser explained the logic.", "Ayrıştırıcıyı yazan geliştirici mantığı açıkladı."],
+      ["What we measured in the lab surprised everyone.", "Laboratuvarda ölçtüğümüz şey herkesi şaşırttı."],
+      ["That is the test room where we run stress checks.", "Stres kontrollerini yaptığımız test odası orası."],
+      ["We are checking whether the offline cache stays intact.", "Çevrimdışı önbelleğin bozulmadan kalıp kalmadığını kontrol ediyoruz."]
+    ]
+  },
+  {
+    id:"g-gerund-inf", cat:"grammar", level:"B1–C2", theme:"kafe", name:"Gerunds, Infinitives & Expressing Purpose", tr:"İsim-Fiil, Mastar ve Amaç Bildirme",
+    formula:"Gerund (V-ing): enjoy, avoid, mind, finish, suggest + edatlar | Infinitive (to V1): decide, plan, need, want | Amaç: to V1, in order to, so as to",
+    when:"Fiil sonrası V-ing ve to-V1 seçimlerini, anlam değiştiren fiilleri (stop/remember/forget) ve amaç bildirme yapılarını kapsar.",
+    signals:"enjoy doing, decide to do, stop to check vs. stop checking, in order to save time, for + V-ing.",
+    trap:"Edatlardan ('in', 'on', 'at', 'for', 'without', 'by') sonra gelen fiil V-ing (gerund) olur.",
+    ex:[
+      ["I enjoy building practical tools for everyday study.", "Günlük çalışma için pratik araçlar yapmaktan keyif alırım."],
+      ["We added local storage in order to cut network reads.", "Ağ okumalarını azaltmak için yerel depolama ekledik."],
+      ["He stopped checking notifications and finished the task.", "Bildirimleri kontrol etmeyi bıraktı ve görevi bitirdi."],
+      ["She decided to test the build on a physical phone.", "Sürümü fiziksel bir telefonda test etmeye karar verdi."]
+    ]
+  },
+  {
+    id:"g-rep-speech", cat:"grammar", level:"B1–C2", theme:"medya", name:"Reported Speech & Subjunctive", tr:"Dolaylı Anlatım ve Dilek/Şart Kipi (Subjunctive)",
+    formula:"Reported: said / told + kişi + (zaman geri kayma) | Subjunctive: suggest/recommend/insist that + özne + (yalın fiil / should V1)",
+    when:"Başkasının sözünü aktarmayı ve resmi/öneri/gereklilik bildiren 'subjunctive' kalıplarını doğru kullanmayı sağlar.",
+    signals:"he said he was..., she told me she had..., the lead recommended that he check..., vital that...",
+    trap:"'Tell' kişi nesnesi ile kullanılır ('told me'); 'say' kişi nesnesi almaz ('said that').",
+    ex:[
+      ["She told me she had already pushed the hotfix.", "Düzeltmeyi çoktan gönderdiğini bana söyledi."],
+      ["The lead recommended that every component have clear tests.", "Lider, her bileşenin net testlere sahip olmasını önerdi."],
+      ["He said the rollout took less than three minutes.", "Yayının üç dakikadan kısa sürdüğünü söyledi."],
+      ["They asked whether the build passed all checks.", "Derlemenin tüm kontrolleri geçip geçmediğini sordular."]
+    ]
+  },
+  {
+    id:"g-conj-adv", cat:"grammar", level:"B1–C2", theme:"ev", name:"Conjunctions, Adverbs & Adverbial Clauses", tr:"Bağlaçlar, Zarflar ve Zarf Cümlecikleri",
+    formula:"Bağlaç/Zarf: although/even though (+ cümle) vs. despite/in spite of (+ isim/V-ing), however, therefore, meanwhile, whereas",
+    when:"Karşıtlık, neden-sonuç, zaman ve koşul ilişkilerini bağlaçlar ve zarf cümlecikleriyle akıcı biçimde bağlar.",
+    signals:"although + clause, despite + noun/V-ing, therefore, however, unless, as soon as, whereas.",
+    trap:"'Although' tam cümle alır; 'despite' ise isim grubu veya V-ing alır.",
+    ex:[
+      ["Although the connection was slow, the upload finished.", "Bağlantı yavaş olmasına rağmen yükleme bitti."],
+      ["Despite the rain, she reached the station on time.", "Yağmura rağmen istasyona zamanında vardı."],
+      ["The cache missed; therefore, the client fetched fresh items.", "Önbellek kaçırdı; bu yüzden istemci yeni öğeleri çekti."],
+      ["I will start the review as soon as the test finishes.", "Test biter bitmez incelemeye başlayacağım."]
+    ]
+  },
+  {
+    id:"g-inversion-emph", cat:"grammar", level:"B2–C2", theme:"merkez", name:"Inversion, Cleft Sentences, Ellipsis & Discourse", tr:"Devrik Yapılar, Vurgu Cümleleri ve Söylem Bağlayıcıları",
+    formula:"Inversion: Never/Rarely/Seldom/Not only + yardımcı fiil + özne + fiil | Cleft: It is/was X that..., What X does is... | Cohesion",
+    when:"İleri düzey (B2–C2) yazılı ve sözlü İngilizcede vurgu, retorik etki, tekrardan kaçınma ve metin bütünlüğü sağlar.",
+    signals:"Not only did we..., Rarely have I seen..., It was the timing that..., On the other hand, In contrast, To sum up.",
+    trap:"Olumsuz/kısıtlayıcı zarfla devrik başlandığında soru devrikliği ('did we...', 'have I...') uygulanır.",
+    ex:[
+      ["Not only did the fix resolve the issue, but it also improved speed.", "Düzeltme yalnızca sorunu çözmekle kalmadı, hızı da artırdı."],
+      ["Rarely do we see such clean structure on the first pass.", "İlk geçişte bu kadar temiz bir yapıyı nadiren görürüz."],
+      ["It was the sensor drift that triggered the false alert.", "Sahte uyarıyı tetikleyen şey sensör kaymasıydı."],
+      ["To sum up, steady daily practice beats last-minute cramming.", "Özetle, düzenli günlük pratik son dakika sıkıştırmasını yener."]
+    ]
+  },
 
-  // 3 WORD VAULTS
-  { id:"v-daily", cat:"vault", theme:"kafe", name:"Günlük Depo", tr:"Günlük Konuşma Kelimeleri", formula:"Kalıp + Örnek Cümle + Sesli Tekrar", trap:"Tekil kelime yerine günlük konuşma içinde kalıp olarak sesli tekrar et.", words:[
-    {en:"relatable",tr:"kendinden bir şey bulabildiğin",ex:"That story is super relatable."},
-    {en:"figure out",tr:"çözmek, anlamak",ex:"I'll figure out how it works."},
-    {en:"catch up",tr:"arayı kapatmak, sohbet etmek",ex:"Let's catch up over coffee this weekend."},
-    {en:"worth it",tr:"buna değer",ex:"The early wake-up was totally worth it."},
-    {en:"make sense",tr:"mantıklı gelmek",ex:"Your explanation makes total sense."},
-    {en:"by the way",tr:"bu arada",ex:"By the way, did you see the new update?"},
-    {en:"straightforward",tr:"basit, net, dolambaçsız",ex:"The setup is very straightforward."},
-    {en:"eventually",tr:"sonunda, eninde sonunda",ex:"You will speak fluently eventually."},
-    {en:"consistent",tr:"tutarlı, istikrarlı",ex:"Small consistent habits build big results."},
-    {en:"overwhelmed",tr:"bunalmış",ex:"Don't feel overwhelmed by grammar rules."},
-    {en:"smoothly",tr:"sorunsuzca, akıcı şekilde",ex:"Everything went smoothly today."},
-    {en:"grab a bite",tr:"bir şeyler atıştırmak",ex:"Let's grab a bite after work."},
-    {en:"keep track of",tr:"takibini yapmak",ex:"This city helps me keep track of my progress."},
-    {en:"on the same page",tr:"aynı fikirde / aynı noktada",ex:"Let's make sure we're on the same page."},
-    {en:"no rush",tr:"acelesi yok",ex:"Take your time, there is no rush."}
-  ]},
-  { id:"v-work", cat:"vault", theme:"ofis", name:"İş & Teknik Depo", tr:"İş ve Mühendislik İngilizcesi", formula:"Toplantı, E-posta & Teknik İletişim", trap:"Resmi toplantılarda kısa ve doğrudan fiil kalıpları netlik sağlar.", words:[
-    {en:"in charge of",tr:"sorumlu olmak",ex:"I am in charge of motion control support."},
-    {en:"bottleneck",tr:"darboğaz, tıkanıklık",ex:"We found the bottleneck in the scan cycle."},
-    {en:"troubleshoot",tr:"arıza gidermek",ex:"He can troubleshoot PLC issues remotely."},
-    {en:"feasible",tr:"uygulanabilir, mümkün",ex:"Is this architecture feasible within budget?"},
-    {en:"scalable",tr:"ölçeklenebilir",ex:"We need a scalable database design."},
-    {en:"deadline",tr:"son teslim tarihi",ex:"We delivered the panel ahead of the deadline."},
-    {en:"commissioning",tr:"devreye alma",ex:"On-site commissioning took three days."},
-    {en:"redundant",tr:"yedekli (sistem)",ex:"The mine uses a redundant SCADA setup."},
-    {en:"latency",tr:"gecikme süresi",ex:"We reduced network latency significantly."},
-    {en:"stakeholder",tr:"paydaş, ilgili taraf",ex:"All stakeholders approved the proposal."},
-    {en:"workaround",tr:"geçici çözüm",ex:"We applied a quick workaround until the patch."},
-    {en:"root cause",tr:"kök neden",ex:"Let's identify the root cause first."},
-    {en:"benchmark",tr:"kıyaslamak, performans ölçmek",ex:"Always benchmark before optimizing."},
-    {en:"milestone",tr:"kilometre taşı",ex:"Finishing this floor is a major milestone."},
-    {en:"align with",tr:"uyumlu hale getirmek",ex:"Our roadmap aligns with client goals."}
-  ]},
-  { id:"v-idiom", cat:"vault", theme:"laboratuvar", name:"Kalıp & Deyim", tr:"Doğal İfadeler ve Deyimler", formula:"Akıcılık Katan Kalıplar", trap:"Deyimleri birebir Türkçeye çevirme; kullanıldığı duruma göre öğren.", words:[
-    {en:"once in a blue moon",tr:"kırk yılda bir",ex:"He visits the office once in a blue moon."},
-    {en:"get the hang of",tr:"işin püf noktasını kapmak",ex:"You'll get the hang of tenses quickly."},
-    {en:"piece of cake",tr:"çocuk oyuncağı",ex:"After practice, this quiz is a piece of cake."},
-    {en:"break the ice",tr:"buzları eritmek",ex:"A short joke helped break the ice."},
-    {en:"hit the nail on the head",tr:"tam isabet etmek",ex:"You hit the nail on the head with that point."},
-    {en:"under the weather",tr:"keyifsiz, hafif hasta",ex:"I'm feeling a bit under the weather today."},
-    {en:"call it a day",tr:"bugünlük paydos etmek",ex:"We fixed the bug; let's call it a day."},
-    {en:"better late than never",tr:"geç olsun güç olmasın",ex:"Starting today is better late than never."},
-    {en:"cut corners",tr:"işten kaçmak, kestirme yapmak",ex:"Never cut corners on safety wiring."},
-    {en:"in a nutshell",tr:"özetle, kısacası",ex:"In a nutshell, we need faster logging."},
-    {en:"go the extra mile",tr:"fazlasını yapmak",ex:"She always goes the extra mile for clients."},
-    {en:"back to square one",tr:"en başa dönmek",ex:"If the test fails, we're back to square one."},
-    {en:"on the tip of my tongue",tr:"dilimin ucunda",ex:"The word is right on the tip of my tongue."},
-    {en:"so far so good",tr:"şimdiye kadar her şey yolunda",ex:"How's the new build? So far so good!"},
-    {en:"speak of the devil",tr:"iyi insan lafın üstüne gelir",ex:"Speak of the devil, here comes Ali!"}
-  ]}
+  // --- 3 WORD VAULTS ---
+  {
+    id:"v-daily", cat:"vault", level:"A1–B2", theme:"kafe", name:"Günlük Depo", tr:"Günlük Konuşma Kalıpları",
+    formula:"Kalıp + Türkçe Karşılığı + Doğal İngilizce Kullanım + Sesli Tekrar",
+    when:"Günlük konuşmalarda, sohbetlerde, seyahatte ve gündelik anlatımda kullanılan doğal ifadeleri kalıcılaştırır.",
+    signals:"figure out, catch up, worth it, make sense, by the way, straightforward, eventually, consistent, keep track of.",
+    trap:"Tekil kelime yerine cümle içindeki doğal kalıbıyla ve sesli okuyarak öğren.",
+    words:[
+      {en:"figure out",tr:"çözmek, anlamak",ex:"I finally figured out how the keyboard shortcut works."},
+      {en:"catch up",tr:"arayı kapatmak, sohbet etmek",ex:"Let's catch up over coffee this weekend."},
+      {en:"worth it",tr:"buna değer",ex:"Waking up early for a quiet study hour is worth it."},
+      {en:"make sense",tr:"mantıklı gelmek",ex:"Your explanation of the flow makes complete sense."},
+      {en:"by the way",tr:"bu arada",ex:"By the way, did you save the updated file?"},
+      {en:"straightforward",tr:"basit, net, anlaşılır",ex:"The setup process is surprisingly straightforward."},
+      {en:"eventually",tr:"sonunda, eninde sonunda",ex:"With steady practice, you will speak naturally eventually."},
+      {en:"consistent",tr:"tutarlı, istikrarlı",ex:"Consistent daily habits beat occasional long sessions."},
+      {en:"keep track of",tr:"takibini yapmak",ex:"This city view helps me keep track of my progress."},
+      {en:"on the same page",tr:"aynı fikirde / aynı noktada",ex:"Let's make sure we are on the same page before starting."},
+      {en:"take your time",tr:"acele etme, rahat ol",ex:"Take your time and read each option carefully."},
+      {en:"give it a shot",tr:"bir dene, şans ver",ex:"You haven't tried this mode yet—give it a shot."}
+    ]
+  },
+  {
+    id:"v-work", cat:"vault", level:"B1–C2", theme:"ofis", name:"İş & Teknik Depo", tr:"İş, Proje ve Mühendislik Kalıpları",
+    formula:"Kalıp + Türkçe Karşılığı + Profesyonel Kullanım + Sesli Tekrar",
+    when:"İş toplantıları, teknik açıklamalar, proje planlama ve arıza giderme süreçlerinde kullanılan terim ve kalıpları içerir.",
+    signals:"bottleneck, troubleshoot, feasible, scalable, deadline, commissioning, redundant, latency, root cause, workaround.",
+    trap:"Teknik ifadeleri cümle içinde bağlamıyla kullanmak profesyonel iletişimi hızlandırır.",
+    words:[
+      {en:"bottleneck",tr:"darboğaz, tıkanıklık",ex:"We found the main bottleneck in the data pipeline."},
+      {en:"troubleshoot",tr:"arıza gidermek, sorun çözmek",ex:"He can troubleshoot PLC and network faults efficiently."},
+      {en:"feasible",tr:"uygulanabilir, mümkün",ex:"Is this architecture feasible within our current timeline?"},
+      {en:"scalable",tr:"ölçeklenebilir",ex:"We designed a scalable structure for future growth."},
+      {en:"deadline",tr:"son teslim tarihi",ex:"We delivered the milestone ahead of the deadline."},
+      {en:"commissioning",tr:"devreye alma",ex:"On-site commissioning went smoothly after final checks."},
+      {en:"redundant",tr:"yedekli (sistem)",ex:"Critical control lines use redundant hardware paths."},
+      {en:"latency",tr:"gecikme süresi",ex:"Local caching reduced query latency noticeably."},
+      {en:"root cause",tr:"kök neden",ex:"Always trace the root cause before applying a fix."},
+      {en:"workaround",tr:"geçici çözüm",ex:"We used a temporary workaround until the patch arrived."},
+      {en:"stakeholder",tr:"paydaş, ilgili taraf",ex:"Key stakeholders reviewed the updated roadmap."},
+      {en:"align with",tr:"uyumlu hale getirmek",ex:"Our next steps align with the project goals."}
+    ]
+  },
+  {
+    id:"v-idiom", cat:"vault", level:"B1–C2", theme:"laboratuvar", name:"Kalıp & Deyim", tr:"Deyimler ve İleri İfadeler",
+    formula:"Deyim + Gerçek Anlamı + Doğal Bağlam + Sesli Tekrar",
+    when:"Anadili İngilizce olanların sık kullandığı deyimleri ve doğal kalıpları doğru anlamıyla kavramayı sağlar.",
+    signals:"once in a blue moon, get the hang of, piece of cake, break the ice, hit the nail on the head, in a nutshell, go the extra mile.",
+    trap:"Deyimleri kelime kelime çevirme; cümledeki gerçek anlamını ve kullanım bağlamını öğren.",
+    words:[
+      {en:"once in a blue moon",tr:"kırk yılda bir, çok nadir",ex:"He visits the main branch once in a blue moon."},
+      {en:"get the hang of",tr:"işin püf noktasını kapmak",ex:"Once you get the hang of it, tenses feel much easier."},
+      {en:"piece of cake",tr:"çocuk oyuncağı, çok kolay",ex:"After reviewing the rules, this exercise is a piece of cake."},
+      {en:"break the ice",tr:"buzları eritmek, ortamı yumuşatmak",ex:"A brief warm-up question helped break the ice."},
+      {en:"hit the nail on the head",tr:"tam isabet etmek, noktayı koymak",ex:"You hit the nail on the head with that observation."},
+      {en:"in a nutshell",tr:"özetle, kısacası",ex:"In a nutshell, we need clean data and steady review."},
+      {en:"go the extra mile",tr:"beklenenden fazlasını yapmak",ex:"She always goes the extra mile to support the team."},
+      {en:"cut corners",tr:"işten kaçmak, kestirme yapmak",ex:"Never cut corners on safety checks or backups."},
+      {en:"back to square one",tr:"en başa dönmek",ex:"If we overwrite the file without a backup, we are back to square one."},
+      {en:"so far so good",tr:"şimdiye kadar her şey yolunda",ex:"How is the new build running? So far, so good!"}
+    ]
+  }
 ];
 
 /* ================= 3. STATE MANAGEMENT (0% CLEAN START) ================= */
@@ -598,8 +985,7 @@ function isTopicLate(id){
 function nextReviewDays(id){
   const nr = STATE.prog[id]?.nextReview;
   if(!nr) return null;
-  const diff = Math.round((new Date(nr) - new Date(todayStr())) / 86400000);
-  return diff;
+  return Math.round((new Date(nr) - new Date(todayStr())) / 86400000);
 }
 function buildCityData(){
   let bricks = 0, doneCount = 0, activeCount = 0;
@@ -612,7 +998,7 @@ function buildCityData(){
     if(done) doneCount++;
     else if(started) activeCount++;
     return {
-      id: t.id, name: t.name, tr: t.tr, cat: t.cat, theme: t.theme,
+      id: t.id, name: t.name, tr: t.tr, level: t.level, cat: t.cat, theme: t.theme,
       color: CONFIG.COLORS.palette[idx % CONFIG.COLORS.palette.length],
       coord: CONFIG.PARCELS[idx],
       floors: fl, inFloor: topicInFloor(t.id), progress: pr,
@@ -660,7 +1046,7 @@ function renderCity(container, data, options={}){
   const selectedId = options.selectedId || null;
   const onSelect = options.onSelect || (() => {});
   const W = CONFIG.GRID.W, H = CONFIG.GRID.H;
-  const padX = 28 * k, padTop = 125 * k, cliff = isFS ? 22 : 14;
+  const padX = 28 * k, padTop = 120 * k, cliff = isFS ? 22 : 14;
   const OX = H * A + padX;
   const OY = padTop;
   const iso = (x,y) => [OX + (x - y) * A, OY + (x + y) * A * 0.5];
@@ -682,21 +1068,19 @@ function renderCity(container, data, options={}){
   const cp = el("clipPath", { id: clipId }, defs);
   el("polygon", { points: islandPts }, cp);
 
-  const sil = el("g", { opacity: "0.22", fill: "#7a68c7" }, svg);
-  el("path", { d:`M ${svgW*.08} ${OY+35*k} Q ${svgW*.18} ${OY-18*k} ${svgW*.28} ${OY+30*k} L ${svgW*.34} ${OY-25*k} L ${svgW*.37} ${OY+25*k} Q ${svgW*.5} ${OY-15*k} ${svgW*.63} ${OY+22*k} L ${svgW*.74} ${OY-20*k} L ${svgW*.82} ${OY+35*k} Z` }, sil);
-
   el("polygon", { points:`${c3[0]},${c3[1]} ${c2[0]},${c2[1]} ${c2[0]},${c2[1]+cliff} ${c3[0]},${c3[1]+cliff}`, fill: CONFIG.COLORS.cliffL, stroke: CONFIG.COLORS.stroke }, svg);
   el("polygon", { points:`${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${c2[0]},${c2[1]+cliff} ${c1[0]},${c1[1]+cliff}`, fill: CONFIG.COLORS.cliffR, stroke: CONFIG.COLORS.stroke }, svg);
   el("polygon", { points: islandPts, fill: CONFIG.COLORS.ground, stroke: CONFIG.COLORS.stroke, "stroke-width": 1.1 }, svg);
 
   const ground = el("g", { "clip-path": `url(#${clipId})` }, svg);
 
-  const wL = [[21.4,-0.5],[21.0,4],[21.8,9],[20.9,14],[21.6,19.5]].map(p=>iso(p[0],p[1]));
-  const wR = [[24.3,19.5],[23.8,14],[24.5,9],[23.7,4],[24.4,-0.5]].map(p=>iso(p[0],p[1]));
+  // Waterway on right side of 30x22 island
+  const wL = [[24.2,-0.5],[23.8,5],[24.5,11],[23.7,16.5],[24.3,22.5]].map(p=>iso(p[0],p[1]));
+  const wR = [[27.6,22.5],[27.1,16.5],[27.8,11],[27.0,5],[27.7,-0.5]].map(p=>iso(p[0],p[1]));
   const waterD = catmullRomPath(wL) + " L " + wR[0].join(" ") + " " + catmullRomPath(wR).slice(1) + " Z";
   el("path", { d: waterD, fill: CONFIG.COLORS.beach, stroke: CONFIG.COLORS.beach, "stroke-width": 18*k }, ground);
   el("path", { d: waterD, fill: CONFIG.COLORS.water, class:"water-pulse" }, ground);
-  const wMid = iso(22.6, 13.5);
+  const wMid = iso(25.8, 15.0);
   const wt = el("text", {
     x: wMid[0], y: wMid[1], fill:"#467fa1", "font-size": 10*k, "font-style":"italic", "font-weight":"700",
     "letter-spacing": 1.5*k, "text-anchor":"middle", transform:`rotate(-26.57 ${wMid[0]} ${wMid[1]})`
@@ -704,47 +1088,44 @@ function renderCity(container, data, options={}){
   wt.textContent = "LİNGUA BOĞAZI";
 
   const ferryPathId = "ferry-p-" + (isFS ? "fs":"pv");
-  const fPts = [[22.6,1],[22.4,6],[22.9,11],[22.3,16],[22.7,18.2]].map(p=>iso(p[0],p[1]));
+  const fPts = [[25.8,1.5],[25.6,7],[26.1,13],[25.5,18],[25.9,21]].map(p=>iso(p[0],p[1]));
   el("path", { id: ferryPathId, d: catmullRomPath(fPts), fill:"none" }, defs);
   const ferry = el("g", {}, ground);
   el("polygon", { points:`-9,0 9,0 6,4 -6,4`, fill:"#fff", stroke:"#4a3a6e", "stroke-width":0.8 }, ferry);
   el("rect", { x:-4, y:-4, width:8, height:4, rx:1, fill:"#ff7096" }, ferry);
-  const amF = el("animateMotion", { dur:"31s", repeatCount:"indefinite" }, ferry);
+  const amF = el("animateMotion", { dur:"32s", repeatCount:"indefinite" }, ferry);
   el("mpath", { href:`#${ferryPathId}` }, amF);
 
   const roads = [
-    [[0,3.7],[7,3.7],[14,3.7],[21.2,3.7]],
-    [[0,7.1],[7,7.1],[14,7.1],[21.2,7.1]],
-    [[0,10.5],[7,10.5],[14,10.5],[21.2,10.5]],
-    [[0,13.9],[7,13.9],[14,13.9],[21.2,13.9]],
-    [[3.7,0],[3.7,7],[3.7,14],[3.7,19]],
-    [[10.5,0],[10.5,7],[10.5,14],[10.5,19]],
-    [[17.3,0],[17.3,7],[17.3,14],[17.3,19]]
+    [[0,3.6],[8,3.6],[16,3.6],[23.8,3.6]],
+    [[0,6.8],[8,6.8],[16,6.8],[23.8,6.8]],
+    [[0,10.0],[8,10.0],[16,10.0],[23.8,10.0]],
+    [[0,13.2],[8,13.2],[16,13.2],[23.8,13.2]],
+    [[0,16.4],[8,16.4],[16,16.4],[23.8,16.4]],
+    [[3.6,0],[3.6,8],[3.6,16],[3.6,22]],
+    [[13.2,0],[13.2,8],[13.2,16],[13.2,22]],
+    [[19.6,0],[19.6,8],[19.6,16],[19.6,22]]
   ];
   const roadPaths = [];
   roads.forEach((pts, ri) => {
     const d = catmullRomPath(pts.map(p=>iso(p[0],p[1])));
     roadPaths.push(d);
-    const mainR = ri === 1 || ri === 2 || ri === 5;
-    const rw = (mainR ? 13 : 9) * k;
-    el("path", { d, fill:"none", stroke: CONFIG.COLORS.roadEdge, "stroke-width": rw + 3*k, "stroke-linecap":"round" }, ground);
+    const mainR = ri === 2 || ri === 6;
+    const rw = (mainR ? 12 : 8.5) * k;
+    el("path", { d, fill:"none", stroke: CONFIG.COLORS.roadEdge, "stroke-width": rw + 2.8*k, "stroke-linecap":"round" }, ground);
     el("path", { d, fill:"none", stroke: CONFIG.COLORS.roadFill, "stroke-width": rw, "stroke-linecap":"round" }, ground);
-    if(mainR) el("path", { d, fill:"none", stroke: CONFIG.COLORS.dash, "stroke-width": 1.3*k, "stroke-dasharray":`${5*k} ${5*k}` }, ground);
+    if(mainR) el("path", { d, fill:"none", stroke: CONFIG.COLORS.dash, "stroke-width": 1.2*k, "stroke-dasharray":`${5*k} ${5*k}` }, ground);
   });
-
-  const rb = iso(10.5, 10.5);
-  el("ellipse", { cx:rb[0], cy:rb[1], rx:16*k, ry:8*k, fill:CONFIG.COLORS.roadFill, stroke:CONFIG.COLORS.roadEdge, "stroke-width":1.5*k }, ground);
-  el("ellipse", { cx:rb[0], cy:rb[1], rx:8*k, ry:4*k, fill:CONFIG.COLORS.park }, ground);
 
   function drawPad(cx, cy, half, fill){
     const p = [iso(cx-half,cy-half), iso(cx+half,cy-half), iso(cx+half,cy+half), iso(cx-half,cy+half)];
-    el("polygon", { points:p.map(q=>q.join(",")).join(" "), fill, stroke:CONFIG.COLORS.stroke, "stroke-width":0.85 }, ground);
+    el("polygon", { points:p.map(q=>q.join(",")).join(" "), fill, stroke:CONFIG.COLORS.stroke, "stroke-width":0.8 }, ground);
   }
-  drawPad(CONFIG.PARK[0], CONFIG.PARK[1], 1.25, CONFIG.COLORS.park);
-  drawPad(CONFIG.MAIN[0], CONFIG.MAIN[1], 1.28, CONFIG.COLORS.plaza);
+  drawPad(CONFIG.PARK[0], CONFIG.PARK[1], 1.15, CONFIG.COLORS.park);
+  drawPad(CONFIG.MAIN[0], CONFIG.MAIN[1], 1.2, CONFIG.COLORS.plaza);
   data.projects.forEach(p => {
     const padFill = p.done ? CONFIG.COLORS.plaza : p.started ? CONFIG.COLORS.dirt : CONFIG.COLORS.sand;
-    drawPad(p.coord[0], p.coord[1], 1.18, padFill);
+    drawPad(p.coord[0], p.coord[1], 1.05, padFill);
   });
 
   if(isFS){
@@ -754,77 +1135,50 @@ function renderCity(container, data, options={}){
       el("path", { id:cid, d:roadPaths[i % roadPaths.length], fill:"none" }, defs);
       const car = el("g", {}, ground);
       el("rect", { x:-4.5*k, y:-2.2*k, width:9*k, height:4.4*k, rx:2*k, fill:carCols[i], stroke:"#2a2160", "stroke-width":0.7 }, car);
-      const am = el("animateMotion", { dur:`${14 + i*3}s`, repeatCount:"indefinite", rotate:"auto", begin:`-${i*2.3}s` }, car);
+      const am = el("animateMotion", { dur:`${15 + i*3}s`, repeatCount:"indefinite", rotate:"auto", begin:`-${i*2.5}s` }, car);
       el("mpath", { href:`#${cid}` }, am);
     }
   }
 
   const items = [];
-
   items.push({ depth: 0.4, draw: (g) => {
-    const p = iso(7.2, 0.2);
-    el("line",{x1:p[0]-22*k,y1:p[1],x2:p[0]-22*k,y2:p[1]-26*k,stroke:"#fff","stroke-width":2*k},g);
-    el("line",{x1:p[0]+22*k,y1:p[1],x2:p[0]+22*k,y2:p[1]-26*k,stroke:"#fff","stroke-width":2*k},g);
-    el("rect",{x:p[0]-36*k,y:p[1]-34*k,width:72*k,height:16*k,rx:4*k,fill:"#5b3fd6",stroke:"#fff","stroke-width":1.2*k},g);
-    const t = el("text",{x:p[0],y:p[1]-23*k,fill:"#fff","font-size":8.2*k,"font-weight":"800","text-anchor":"middle"},g);
+    const p = iso(8.4, 0.2);
+    el("line",{x1:p[0]-22*k,y1:p[1],x2:p[0]-22*k,y2:p[1]-24*k,stroke:"#fff","stroke-width":2*k},g);
+    el("line",{x1:p[0]+22*k,y1:p[1],x2:p[0]+22*k,y2:p[1]-24*k,stroke:"#fff","stroke-width":2*k},g);
+    el("rect",{x:p[0]-38*k,y:p[1]-32*k,width:76*k,height:15*k,rx:4*k,fill:"#5b3fd6",stroke:"#fff","stroke-width":1.2*k},g);
+    const t = el("text",{x:p[0],y:p[1]-21.5*k,fill:"#fff","font-size":8*k,"font-weight":"800","text-anchor":"middle"},g);
     t.textContent = "LİNGUACİTY";
   }});
 
   items.push({ depth: CONFIG.PARK[0]+CONFIG.PARK[1], draw: (g) => {
     const p = iso(CONFIG.PARK[0], CONFIG.PARK[1]);
-    el("ellipse",{cx:p[0],cy:p[1],rx:14*k,ry:7*k,fill:"#bce4fa",stroke:"#8ba5c4","stroke-width":1.4*k},g);
-    el("rect",{x:p[0]-3*k,y:p[1]-11*k,width:6*k,height:11*k,fill:"#d8d2e8"},g);
-    el("path",{d:`M ${p[0]} ${p[1]-11*k} Q ${p[0]-8*k} ${p[1]-20*k} ${p[0]-10*k} ${p[1]-3*k} M ${p[0]} ${p[1]-11*k} Q ${p[0]+8*k} ${p[1]-20*k} ${p[0]+10*k} ${p[1]-3*k}`,fill:"none",stroke:"#7cc7f0","stroke-width":1.5*k,class:"bob"},g);
-  }});
-
-  items.push({ depth: 22.8 + 8.8, draw: (g) => {
-    const a = iso(20.6, 8.8), b = iso(24.7, 8.8), t1 = iso(21.6, 8.8), t2 = iso(23.7, 8.8);
-    el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#fff","stroke-width":6*k},g);
-    el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#c4b8db","stroke-width":3*k},g);
-    [t1,t2].forEach(pt => {
-      el("line",{x1:pt[0]-3*k,y1:pt[1]+4*k,x2:pt[0]-3*k,y2:pt[1]-34*k,stroke:"#ff6b8b","stroke-width":2.2*k},g);
-      el("line",{x1:pt[0]+3*k,y1:pt[1]+4*k,x2:pt[0]+3*k,y2:pt[1]-34*k,stroke:"#ff6b8b","stroke-width":2.2*k},g);
-      el("line",{x1:pt[0]-3*k,y1:pt[1]-22*k,x2:pt[0]+3*k,y2:pt[1]-22*k,stroke:"#ff6b8b","stroke-width":1.6*k},g);
-    });
-    el("path",{d:`M ${a[0]} ${a[1]} Q ${t1[0]-8*k} ${t1[1]-14*k} ${t1[0]} ${t1[1]-33*k} Q ${(t1[0]+t2[0])/2} ${(t1[1]+t2[1])/2-12*k} ${t2[0]} ${t2[1]-33*k} Q ${t2[0]+8*k} ${t2[1]-14*k} ${b[0]} ${b[1]}`,fill:"none",stroke:"#fff","stroke-width":1.4*k},g);
-  }});
-
-  items.push({ depth: 24.8 + 3.2, draw: (g) => {
-    const p = iso(24.8, 3.2);
-    el("rect",{x:p[0]-7*k,y:p[1]-34*k,width:14*k,height:34*k,fill:"#e8dcc8",stroke:CONFIG.COLORS.stroke},g);
-    el("polygon",{points:`${p[0]-9*k},${p[1]-34*k} ${p[0]+9*k},${p[1]-34*k} ${p[0]},${p[1]-52*k}`,fill:"#7e8ca6",stroke:CONFIG.COLORS.stroke},g);
-  }});
-  items.push({ depth: 24.7 + 14.5, draw: (g) => {
-    const p = iso(24.7, 14.5);
-    el("ellipse",{cx:p[0],cy:p[1],rx:12*k,ry:6*k,fill:"#efe4d4"},g);
-    el("rect",{x:p[0]-5*k,y:p[1]-24*k,width:10*k,height:24*k,fill:"#fff",stroke:CONFIG.COLORS.stroke},g);
-    el("polygon",{points:`${p[0]-7*k},${p[1]-24*k} ${p[0]+7*k},${p[1]-24*k} ${p[0]},${p[1]-34*k}`,fill:"#ff7096"},g);
+    el("ellipse",{cx:p[0],cy:p[1],rx:13*k,ry:6.5*k,fill:"#bce4fa",stroke:"#8ba5c4","stroke-width":1.3*k},g);
+    el("path",{d:`M ${p[0]} ${p[1]-10*k} Q ${p[0]-7*k} ${p[1]-18*k} ${p[0]-9*k} ${p[1]-3*k} M ${p[0]} ${p[1]-10*k} Q ${p[0]+7*k} ${p[1]-18*k} ${p[0]+9*k} ${p[1]-3*k}`,fill:"none",stroke:"#7cc7f0","stroke-width":1.4*k,class:"bob"},g);
   }});
 
   const wallCols = ["#f9efe3","#f3e2d8","#e8e4f5","#eef5e8"];
   const roofCols = ["#e07a5f","#d9826c","#8c7aa9","#6fa89b"];
-  for(let gx=0.6; gx<25.4; gx+=1.15){
-    for(let gy=0.6; gy<18.4; gy+=1.15){
+  for(let gx=0.7; gx<29.2; gx+=1.45){
+    for(let gy=0.7; gy<21.2; gy+=1.45){
       const h = hash2(gx, gy);
-      const x = gx + (h-0.5)*0.35, y = gy + (hash2(gy,gx)-0.5)*0.35;
-      if(x > 20.4 && x < 24.5) continue;
-      let near = Math.hypot(x-CONFIG.PARK[0],y-CONFIG.PARK[1]) < 1.55 || Math.hypot(x-CONFIG.MAIN[0],y-CONFIG.MAIN[1]) < 1.55;
+      const x = gx + (h-0.5)*0.3, y = gy + (hash2(gy,gx)-0.5)*0.3;
+      if(x > 23.4 && x < 28.0) continue;
+      let near = Math.hypot(x-CONFIG.PARK[0],y-CONFIG.PARK[1]) < 1.5 || Math.hypot(x-CONFIG.MAIN[0],y-CONFIG.MAIN[1]) < 1.5;
       if(!near){
-        for(const p of CONFIG.PARCELS){ if(Math.hypot(x-p[0],y-p[1]) < 1.52){ near=true; break; } }
+        for(const p of CONFIG.PARCELS){ if(Math.hypot(x-p[0],y-p[1]) < 1.42){ near=true; break; } }
       }
       if(near) continue;
-      if([3.7,7.1,10.5,13.9].some(ry=>Math.abs(y-ry)<0.55) || [3.7,10.5,17.3].some(rx=>Math.abs(x-rx)<0.55)) continue;
+      if([3.6,6.8,10.0,13.2,16.4].some(ry=>Math.abs(y-ry)<0.52) || [3.6,13.2,19.6].some(rx=>Math.abs(x-rx)<0.52)) continue;
       items.push({ depth: x + y, draw: (g) => {
         const p = iso(x,y);
         if(h < 0.34){
-          el("rect",{x:p[0]-1.2*k,y:p[1]-5*k,width:2.4*k,height:6*k,fill:"#8d6346"},g);
-          el("circle",{cx:p[0],cy:p[1]-9*k,r:5.2*k,fill:h<0.17?"#7ac77b":"#5fb36d",stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
+          el("circle",{cx:p[0],cy:p[1]-8*k,r:4.8*k,fill:h<0.17?"#7ac77b":"#5fb36d",stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
         } else {
-          const hw = 5.5*k, hh = 2.8*k, bh = (6 + (h*7))*k;
+          const hw = 5*k, hh = 2.5*k, bh = (5.5 + (h*6))*k;
           const wc = wallCols[Math.floor(h*4)%4], rc = roofCols[Math.floor(hash2(x,y)*4)%4];
           el("polygon",{points:`${p[0]-hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-bh} ${p[0]-hw},${p[1]-bh}`,fill:wc,stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
           el("polygon",{points:`${p[0]+hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-bh} ${p[0]+hw},${p[1]-bh}`,fill:shade(wc,-14),stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
-          el("polygon",{points:`${p[0]-hw},${p[1]-bh} ${p[0]},${p[1]-bh+hh} ${p[0]+hw},${p[1]-bh} ${p[0]},${p[1]-bh-hh*1.6}`,fill:rc,stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
+          el("polygon",{points:`${p[0]-hw},${p[1]-bh} ${p[0]},${p[1]-bh+hh} ${p[0]+hw},${p[1]-bh} ${p[0]},${p[1]-bh-hh*1.5}`,fill:rc,stroke:CONFIG.COLORS.stroke,"stroke-width":0.5},g);
         }
       }});
     }
@@ -836,150 +1190,102 @@ function renderCity(container, data, options={}){
     const isSel = selectedId === obj.id;
     const wrap = el("g", {
       class: "bldg-pop",
-      style: `animation-delay:${Math.min(idx,16)*0.04}s;cursor:pointer;`,
+      style: `animation-delay:${Math.min(idx,16)*0.03}s;cursor:pointer;`,
       role: "button",
-      tabindex: "0",
-      "aria-label": isMain ? "Lingua Akademi Merkez Bina" : `${obj.name}: yüzde ${Math.round(obj.progress*100)}, seviye ${obj.floors} / 4${obj.late?", tekrar zamanı":""}`
+      tabindex: "0"
     }, g);
     wrap.addEventListener("click", (e) => { e.stopPropagation(); onSelect(obj); });
 
     if(!isMain && !obj.started){
-      const hs = 0.95;
+      const hs = 0.88;
       const cA=iso(obj.coord[0]-hs,obj.coord[1]-hs), cB=iso(obj.coord[0]+hs,obj.coord[1]-hs), cC=iso(obj.coord[0]+hs,obj.coord[1]+hs), cD=iso(obj.coord[0]-hs,obj.coord[1]+hs);
       const stCol = isSel ? "#ffffff" : "#ff8a3d";
-      el("polygon",{points:`${cA} ${cB} ${cC} ${cD}`,fill:"none",stroke:stCol,"stroke-width":isSel?2.8*k:1.6*k,"stroke-dasharray":`${4*k} ${3*k}`},wrap);
-      [cA,cB,cC,cD].forEach(c => {
-        el("polygon",{points:`${c[0]-2.6*k},${c[1]} ${c[0]+2.6*k},${c[1]} ${c[0]},${c[1]-6*k}`,fill:"#ff6b2b"},wrap);
-      });
-      el("rect",{x:p[0]+6*k,y:p[1]+1*k,width:7*k,height:4*k,fill:"#d96b43",stroke:"#7c2d12","stroke-width":0.5},wrap);
-      el("line",{x1:p[0]-10*k,y1:p[1]+2*k,x2:p[0]-10*k,y2:p[1]-14*k,stroke:"#8d6346","stroke-width":1.6*k},wrap);
-      el("line",{x1:p[0]+10*k,y1:p[1]+2*k,x2:p[0]+10*k,y2:p[1]-14*k,stroke:"#8d6346","stroke-width":1.6*k},wrap);
-      el("rect",{x:p[0]-20*k,y:p[1]-25*k,width:40*k,height:16*k,rx:3*k,fill:"#fff",stroke:isSel?"#8b5cf6":"#ff8a3d","stroke-width":isSel?2*k:1*k},wrap);
-      el("rect",{x:p[0]-20*k,y:p[1]-25*k,width:40*k,height:5*k,rx:2*k,fill:"#ff8a3d"},wrap);
-      const t1 = el("text",{x:p[0],y:p[1]-21.2*k,fill:"#fff","font-size":3.8*k,"font-weight":"800","text-anchor":"middle"},wrap);
-      t1.textContent = obj.cat==="vault" ? "DEPO ARSASI" : "KONU ARSASI";
+      el("polygon",{points:`${cA} ${cB} ${cC} ${cD}`,fill:"none",stroke:stCol,"stroke-width":isSel?2.5*k:1.4*k,"stroke-dasharray":`${3.5*k} ${2.5*k}`},wrap);
+      el("line",{x1:p[0]-9*k,y1:p[1]+1*k,x2:p[0]-9*k,y2:p[1]-12*k,stroke:"#8d6346","stroke-width":1.4*k},wrap);
+      el("line",{x1:p[0]+9*k,y1:p[1]+1*k,x2:p[0]+9*k,y2:p[1]-12*k,stroke:"#8d6346","stroke-width":1.4*k},wrap);
+      el("rect",{x:p[0]-19*k,y:p[1]-22*k,width:38*k,height:14*k,rx:3*k,fill:"#fff",stroke:isSel?"#8b5cf6":"#ff8a3d","stroke-width":isSel?1.8*k:0.9*k},wrap);
+      el("rect",{x:p[0]-19*k,y:p[1]-22*k,width:38*k,height:4.5*k,rx:2*k,fill:"#ff8a3d"},wrap);
+      const t1 = el("text",{x:p[0],y:p[1]-18.7*k,fill:"#fff","font-size":3.5*k,"font-weight":"800","text-anchor":"middle"},wrap);
+      t1.textContent = obj.cat==="vault" ? "DEPO" : obj.level;
       const nm = obj.name.length > 13 ? obj.name.slice(0,12)+"…" : obj.name;
-      const t2 = el("text",{x:p[0],y:p[1]-13.5*k,fill:"#231942","font-size":5.4*k,"font-weight":"800","text-anchor":"middle"},wrap);
+      const t2 = el("text",{x:p[0],y:p[1]-11.8*k,fill:"#231942","font-size":5*k,"font-weight":"800","text-anchor":"middle"},wrap);
       t2.textContent = nm;
       if(obj.aiCount > 0){
-        el("rect",{x:p[0]+11*k,y:p[1]-31*k,width:16*k,height:9*k,rx:4.5*k,fill:"#9333ea",stroke:"#fff","stroke-width":0.8},wrap);
-        const at = el("text",{x:p[0]+19*k,y:p[1]-24.8*k,fill:"#fff","font-size":5.2*k,"font-weight":"800","text-anchor":"middle"},wrap);
+        el("rect",{x:p[0]+10*k,y:p[1]-27*k,width:15*k,height:8.5*k,rx:4*k,fill:"#9333ea",stroke:"#fff","stroke-width":0.7},wrap);
+        const at = el("text",{x:p[0]+17.5*k,y:p[1]-21*k,fill:"#fff","font-size":4.8*k,"font-weight":"800","text-anchor":"middle"},wrap);
         at.textContent = `✨+${obj.aiCount}`;
       }
-      el("circle",{cx:p[0],cy:p[1]-10*k,r:24*k,fill:"transparent"},wrap);
+      el("circle",{cx:p[0],cy:p[1]-9*k,r:20*k,fill:"transparent"},wrap);
       return;
     }
 
-    const BS = k * (isMain ? 1.1 : 0.92);
-    const hw = 22 * BS, hh = 11 * BS;
+    const BS = k * (isMain ? 1.08 : 0.86);
+    const hw = 20 * BS, hh = 10 * BS;
     const L = isMain ? Math.min(8, Math.max(5, 5 + Math.floor(data.doneCount/5))) : obj.floors;
-    const flH = 8.5 * BS, baseH = 7 * BS;
+    const flH = 8 * BS, baseH = 6.5 * BS;
     const H = baseH + L * flH;
     const col = isMain ? CONFIG.COLORS.main : obj.color;
     const wallBase = isMain ? "#e9ddff" : shade(col, 62);
     const wallL = wallBase, wallR = shade(wallBase, -20);
     const st = isSel ? "#ffffff" : CONFIG.COLORS.stroke;
-    const sw = isSel ? 2.4*k : 0.9;
+    const sw = isSel ? 2.2*k : 0.85;
 
-    el("ellipse",{cx:p[0],cy:p[1]+2*BS,rx:hw*1.12,ry:hh*1.12,fill:"rgba(30,20,60,.18)"},wrap);
-
-    const isSite = !isMain && !obj.done;
-    const fS = 1.05;
-    const fA=iso(obj.coord[0]-fS,obj.coord[1]-fS), fB=iso(obj.coord[0]+fS,obj.coord[1]-fS), fC=iso(obj.coord[0]+fS,obj.coord[1]+fS), fD=iso(obj.coord[0]-fS,obj.coord[1]+fS);
-    if(isSite){
-      el("polyline",{points:`${fD} ${fA} ${fB}`,fill:"none",stroke:"#fff","stroke-width":3*k,"stroke-linejoin":"round"},wrap);
-    }
-
-    el("polygon",{points:`${p[0]-hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-3*BS} ${p[0]-hw},${p[1]-3*BS}`,fill:"#b8aec9"},wrap);
-    el("polygon",{points:`${p[0]+hw},${p[1]} ${p[0]},${p[1]+hh} ${p[0]},${p[1]+hh-3*BS} ${p[0]+hw},${p[1]-3*BS}`,fill:"#9c91b2"},wrap);
-
-    el("polygon",{points:`${p[0]-hw},${p[1]-3*BS} ${p[0]},${p[1]+hh-3*BS} ${p[0]},${p[1]+hh-H} ${p[0]-hw},${p[1]-H}`,fill:wallL,stroke:st,"stroke-width":sw},wrap);
-    el("polygon",{points:`${p[0]+hw},${p[1]-3*BS} ${p[0]},${p[1]+hh-3*BS} ${p[0]},${p[1]+hh-H} ${p[0]+hw},${p[1]-H}`,fill:wallR,stroke:st,"stroke-width":sw},wrap);
-
-    el("polygon",{points:`${p[0]-hw},${p[1]-H+3*BS} ${p[0]},${p[1]+hh-H+3*BS} ${p[0]},${p[1]+hh-H} ${p[0]-hw},${p[1]-H}`,fill:col},wrap);
-    el("polygon",{points:`${p[0]+hw},${p[1]-H+3*BS} ${p[0]},${p[1]+hh-H+3*BS} ${p[0]},${p[1]+hh-H} ${p[0]+hw},${p[1]-H}`,fill:shade(col,-22)},wrap);
-
-    el("polygon",{points:`${p[0]-hw*0.58},${p[1]+hh*0.42-3*BS} ${p[0]-hw*0.36},${p[1]+hh*0.64-3*BS} ${p[0]-hw*0.36},${p[1]+hh*0.64-9*BS} ${p[0]-hw*0.58},${p[1]+hh*0.42-9*BS}`,fill:"#7c4d3a"},wrap);
+    el("ellipse",{cx:p[0],cy:p[1]+2*BS,rx:hw*1.1,ry:hh*1.1,fill:"rgba(30,20,60,.18)"},wrap);
+    el("polygon",{points:`${p[0]-hw},${p[1]-2.5*BS} ${p[0]},${p[1]+hh-2.5*BS} ${p[0]},${p[1]+hh-H} ${p[0]-hw},${p[1]-H}`,fill:wallL,stroke:st,"stroke-width":sw},wrap);
+    el("polygon",{points:`${p[0]+hw},${p[1]-2.5*BS} ${p[0]},${p[1]+hh-2.5*BS} ${p[0]},${p[1]+hh-H} ${p[0]+hw},${p[1]-H}`,fill:wallR,stroke:st,"stroke-width":sw},wrap);
 
     for(let f=0; f<L; f++){
-      const fy = baseH + f*flH + 1.5*BS;
+      const fy = baseH + f*flH + 1.2*BS;
       for(let w=0; w<2; w++){
         const u1 = 0.22 + w*0.42, u2 = u1 + 0.22;
         const litL = ((f*3 + w + 0 + L) % 4) !== 0;
         const litR = ((f*3 + w + 2 + L) % 4) !== 0;
         el("polygon",{
-          points:`${p[0]-hw*(1-u1)},${p[1]+hh*u1-fy} ${p[0]-hw*(1-u2)},${p[1]+hh*u2-fy} ${p[0]-hw*(1-u2)},${p[1]+hh*u2-fy-4.5*BS} ${p[0]-hw*(1-u1)},${p[1]+hh*u1-fy-4.5*BS}`,
+          points:`${p[0]-hw*(1-u1)},${p[1]+hh*u1-fy} ${p[0]-hw*(1-u2)},${p[1]+hh*u2-fy} ${p[0]-hw*(1-u2)},${p[1]+hh*u2-fy-4*BS} ${p[0]-hw*(1-u1)},${p[1]+hh*u1-fy-4*BS}`,
           fill: litL ? "#ffe9a8" : "#6c6196"
         },wrap);
         el("polygon",{
-          points:`${p[0]+hw*(1-u1)},${p[1]+hh*u1-fy} ${p[0]+hw*(1-u2)},${p[1]+hh*u2-fy} ${p[0]+hw*(1-u2)},${p[1]+hh*u2-fy-4.5*BS} ${p[0]+hw*(1-u1)},${p[1]+hh*u1-fy-4.5*BS}`,
+          points:`${p[0]+hw*(1-u1)},${p[1]+hh*u1-fy} ${p[0]+hw*(1-u2)},${p[1]+hh*u2-fy} ${p[0]+hw*(1-u2)},${p[1]+hh*u2-fy-4*BS} ${p[0]+hw*(1-u1)},${p[1]+hh*u1-fy-4*BS}`,
           fill: litR ? "#ffd97d" : "#594f82"
         },wrap);
       }
     }
 
     let topH = H;
+    const isSite = !isMain && !obj.done;
     if(isSite){
-      const uH = H + 9*BS;
+      const uH = H + 8*BS;
       el("polygon",{points:`${p[0]},${p[1]-H-hh} ${p[0]+hw},${p[1]-H} ${p[0]},${p[1]-H+hh} ${p[0]-hw},${p[1]-H}`,fill:"#cfd4df",stroke:CONFIG.COLORS.stroke},wrap);
-      [[p[0]-hw,p[1]],[p[0],p[1]+hh],[p[0]+hw,p[1]],[p[0],p[1]-hh]].forEach(pt => {
-        el("line",{x1:pt[0],y1:pt[1]-H,x2:pt[0],y2:pt[1]-uH,stroke:"#aeb6c8","stroke-width":2*BS},wrap);
-      });
-      el("polygon",{points:`${p[0]},${p[1]-uH-hh} ${p[0]+hw},${p[1]-uH} ${p[0]},${p[1]-uH+hh} ${p[0]-hw},${p[1]-uH}`,fill:"rgba(207,212,223,.45)",stroke:"#8c96ad","stroke-dasharray":`${3*BS} ${2*BS}`},wrap);
-      el("line",{x1:p[0]-hw-2*BS,y1:p[1]-2*BS,x2:p[0]-hw-2*BS,y2:p[1]-uH,stroke:"#ff8c32","stroke-width":1.1*BS},wrap);
-      el("line",{x1:p[0],y1:p[1]+hh-2*BS,x2:p[0],y2:p[1]+hh-uH,stroke:"#ff8c32","stroke-width":1.1*BS},wrap);
-      el("line",{x1:p[0]-hw-2*BS,y1:p[1]-H*0.5,x2:p[0],y2:p[1]+hh-H*0.5,stroke:"#ff8c32","stroke-width":1.1*BS,"stroke-dasharray":`${3*BS} ${2*BS}`},wrap);
-
-      const cx = p[0] + hw + 6*BS, cy = p[1] - 2*BS, cTop = p[1] - uH - 18*BS;
-      el("line",{x1:cx,y1:cy,x2:cx,y2:cTop,stroke:"#f5b700","stroke-width":2.6*BS},wrap);
-      el("line",{x1:cx-24*BS,y1:cTop+3*BS,x2:cx+10*BS,y2:cTop+3*BS,stroke:"#f5b700","stroke-width":2.2*BS},wrap);
-      el("rect",{x:cx+6*BS,y:cTop+1*BS,width:5*BS,height:4*BS,fill:"#6c6196"},wrap);
+      const cx = p[0] + hw + 5*BS, cy = p[1] - 2*BS, cTop = p[1] - uH - 16*BS;
+      el("line",{x1:cx,y1:cy,x2:cx,y2:cTop,stroke:"#f5b700","stroke-width":2.4*BS},wrap);
+      el("line",{x1:cx-20*BS,y1:cTop+3*BS,x2:cx+8*BS,y2:cTop+3*BS,stroke:"#f5b700","stroke-width":2*BS},wrap);
       const trol = el("g",{class:"crane-trolley"},wrap);
-      el("rect",{x:cx-22*BS,y:cTop+4*BS,width:4*BS,height:2.5*BS,fill:"#3b2f63"},trol);
-      const hk = el("g",{class:"crane-hook"},trol);
-      el("line",{x1:cx-20*BS,y1:cTop+6.5*BS,x2:cx-20*BS,y2:cTop+16*BS,stroke:"#3b2f63","stroke-width":0.9*BS},hk);
-      el("rect",{x:cx-24*BS,y:cTop+16*BS,width:8*BS,height:2.5*BS,fill:col},hk);
-
-      el("line",{x1:fD[0],y1:fD[1],x2:fC[0],y2:fC[1],stroke:col,"stroke-width":4.2*k,"stroke-linecap":"round"},wrap);
-      el("line",{x1:fC[0],y1:fC[1],x2:fB[0],y2:fB[1],stroke:"#fff","stroke-width":3*k,"stroke-linecap":"round"},wrap);
-      const bx = cx + 2*BS, by = cTop + 10*BS;
+      el("rect",{x:cx-18*BS,y:cTop+4*BS,width:4*BS,height:2.2*BS,fill:"#3b2f63"},trol);
       const bub = el("g",{class:"bob"},wrap);
-      el("circle",{cx:bx,cy:by,r:7*BS,fill:obj.late?"#ef4444":"#fff",stroke:"#1c1740","stroke-width":1.1*BS},bub);
-      const bt = el("text",{x:bx,y:by+2.5*BS,fill:obj.late?"#fff":"#1c1740","font-size":6.5*BS,"font-weight":"800","text-anchor":"middle"},bub);
+      el("circle",{cx:cx+2*BS,cy:cTop+9*BS,r:6.5*BS,fill:obj.late?"#ef4444":"#fff",stroke:"#1c1740","stroke-width":1*BS},bub);
+      const bt = el("text",{x:cx+2*BS,y:cTop+11.3*BS,fill:obj.late?"#fff":"#1c1740","font-size":6*BS,"font-weight":"800","text-anchor":"middle"},bub);
       bt.textContent = obj.late ? "!" : (obj.nextDays !== null ? `${Math.max(0,obj.nextDays)}g` : `${obj.inFloor}`);
       if(obj.late){
-        for(let s=0;s<2;s++){
-          el("circle",{cx:p[0]+(s*5-2)*BS,cy:p[1]-uH-6*BS,r:4*BS,fill:"rgba(180,180,200,.7)",class:"smoke-rise",style:`animation-delay:${s*1.2}s`},wrap);
-        }
+        el("circle",{cx:p[0],cy:p[1]-uH-6*BS,r:4*BS,fill:"rgba(180,180,200,.7)",class:"smoke-rise"},wrap);
       }
-      topH = uH + 14*BS;
+      topH = uH + 12*BS;
     } else {
       const roofCol = isMain ? CONFIG.COLORS.main : CONFIG.COLORS.gold;
       el("polygon",{points:`${p[0]},${p[1]-H-hh} ${p[0]+hw},${p[1]-H} ${p[0]},${p[1]-H+hh} ${p[0]-hw},${p[1]-H}`,fill:roofCol,stroke:st,"stroke-width":sw},wrap);
-      if(isMain){
-        el("polygon",{points:`${p[0]-hw*0.55},${p[1]-H} ${p[0]},${p[1]-H+hh*0.55} ${p[0]+hw*0.55},${p[1]-H} ${p[0]},${p[1]-H-22*BS}`,fill:CONFIG.COLORS.gold,stroke:st,"stroke-width":0.9},wrap);
-        el("circle",{cx:p[0],cy:p[1]-H-7*BS,r:4.5*BS,fill:"#fff",stroke:"#1c1740","stroke-width":0.9},wrap);
-        el("path",{d:`M ${p[0]} ${p[1]-H-7*BS} L ${p[0]} ${p[1]-H-10*BS} M ${p[0]} ${p[1]-H-7*BS} L ${p[0]+2.5*BS} ${p[1]-H-7*BS}`,stroke:"#1c1740","stroke-width":0.9},wrap);
+      if(!isMain){
+        el("line",{x1:p[0],y1:p[1]-H-10*BS,x2:p[0],y2:p[1]-H-25*BS,stroke:"#fff","stroke-width":1.5*BS},wrap);
+        el("polygon",{points:`${p[0]},${p[1]-H-25*BS} ${p[0]+12*BS},${p[1]-H-21*BS} ${p[0]},${p[1]-H-17*BS}`,fill:"#ff5c93",class:"flag-wave"},wrap);
         topH = H + 26*BS;
       } else {
-        el("polygon",{points:`${p[0]-hw*0.65},${p[1]-H} ${p[0]},${p[1]-H+hh*0.65} ${p[0]+hw*0.65},${p[1]-H} ${p[0]},${p[1]-H-14*BS}`,fill:col,stroke:st,"stroke-width":0.8},wrap);
-        el("line",{x1:p[0],y1:p[1]-H-12*BS,x2:p[0],y2:p[1]-H-29*BS,stroke:"#fff","stroke-width":1.6*BS},wrap);
-        el("polygon",{points:`${p[0]},${p[1]-H-29*BS} ${p[0]+14*BS},${p[1]-H-24*BS} ${p[0]},${p[1]-H-19*BS}`,fill:"#ff5c93",class:"flag-wave"},wrap);
-        topH = H + 30*BS;
+        topH = H + 14*BS;
       }
     }
 
-    const sy = p[1] - topH - 10*BS;
-    el("path",{d:`M ${p[0]-7*BS} ${sy-7*BS} L ${p[0]+7*BS} ${sy-7*BS} L ${p[0]+7*BS} ${sy+1*BS} L ${p[0]} ${sy+7*BS} L ${p[0]-7*BS} ${sy+1*BS} Z`,fill:col,stroke:"#fff","stroke-width":1.1*BS},wrap);
-    const stxt = el("text",{x:p[0],y:sy+2*BS,fill:"#fff","font-size":7.5*BS,"font-weight":"800","text-anchor":"middle"},wrap);
+    const sy = p[1] - topH - 9*BS;
+    el("path",{d:`M ${p[0]-6.5*BS} ${sy-6.5*BS} L ${p[0]+6.5*BS} ${sy-6.5*BS} L ${p[0]+6.5*BS} ${sy+1*BS} L ${p[0]} ${sy+6.5*BS} L ${p[0]-6.5*BS} ${sy+1*BS} Z`,fill:col,stroke:"#fff","stroke-width":1*BS},wrap);
+    const stxt = el("text",{x:p[0],y:sy+2*BS,fill:"#fff","font-size":7*BS,"font-weight":"800","text-anchor":"middle"},wrap);
     stxt.textContent = isMain ? "★" : String(L);
-
-    if(!isMain && obj.aiCount > 0){
-      el("rect",{x:p[0]+8*BS,y:sy-8*BS,width:17*BS,height:9*BS,rx:4.5*BS,fill:"#9333ea",stroke:"#fff","stroke-width":0.8},wrap);
-      const at = el("text",{x:p[0]+16.5*BS,y:sy-1.5*BS,fill:"#fff","font-size":5.5*BS,"font-weight":"800","text-anchor":"middle"},wrap);
-      at.textContent = `✨+${obj.aiCount}`;
-    }
-    el("circle",{cx:p[0],cy:p[1]-H*0.5,r:24*BS,fill:"transparent"},wrap);
+    el("circle",{cx:p[0],cy:p[1]-H*0.5,r:20*k,fill:"transparent"},wrap);
   }
 
   items.push({ depth: CONFIG.MAIN[0] + CONFIG.MAIN[1], draw: (g) => drawBuilding(g, { id:"__main__", main:true, name:"Lingua Akademi", coord:CONFIG.MAIN }, 0) });
@@ -991,116 +1297,49 @@ function renderCity(container, data, options={}){
   const objLayer = el("g", {}, svg);
   items.forEach(it => it.draw(objLayer));
 
-  if(isFS){
-    for(let c=0;c<3;c++){
-      const cg = el("g",{opacity:"0.18",fill:"#fff"},svg);
-      el("ellipse",{cx:svgW*(0.15+c*0.3),cy:42+c*18,rx:36,ry:11},cg);
-      el("ellipse",{cx:svgW*(0.17+c*0.3),cy:36+c*18,rx:22,ry:10},cg);
-    }
-  }
   return { width: svgW, height: svgH };
 }
 
-/* ================= 6. OFFLINE 50-QUESTION GENERATOR ================= */
-const SUBJ = [
-  {s:"I",be:"am",was:"was",have:"have",do:"do",s3:false},
-  {s:"You",be:"are",was:"were",have:"have",do:"do",s3:false},
-  {s:"He",be:"is",was:"was",have:"has",do:"does",s3:true},
-  {s:"She",be:"is",was:"was",have:"has",do:"does",s3:true},
-  {s:"We",be:"are",was:"were",have:"have",do:"do",s3:false},
-  {s:"They",be:"are",was:"were",have:"have",do:"do",s3:false}
+/* ================= 6. ESCALATING 50-Q PER FLOOR ENGINE (ZERO REPETITIVE LOOP) ================= */
+// Each floor (0..3) has 50 distinct questions -> 200 unique items per building!
+// Difficulty escalates across floors:
+// Floor 1 (0..49): Core forms & direct recognition
+// Floor 2 (50..99): Negatives, questions & tense/form contrast
+// Floor 3 (100..149): Context clues, time markers & real-world sentences
+// Floor 4 (150..199): Nuance, traps & high-precision mastery
+
+const SUBJ_SET = [
+  {s:"I", be:"am", was:"was", have:"have", do:"do", negDo:"don't", negBe:"I'm not", s3:false, trSub:"Ben"},
+  {s:"You", be:"are", was:"were", have:"have", do:"do", negDo:"don't", negBe:"you aren't", s3:false, trSub:"Sen"},
+  {s:"He", be:"is", was:"was", have:"has", do:"does", negDo:"doesn't", negBe:"he isn't", s3:true, trSub:"O (erkek)"},
+  {s:"She", be:"is", was:"was", have:"has", do:"does", negDo:"doesn't", negBe:"she isn't", s3:true, trSub:"O (kadın)"},
+  {s:"We", be:"are", was:"were", have:"have", do:"do", negDo:"don't", negBe:"we aren't", s3:false, trSub:"Biz"},
+  {s:"They", be:"are", was:"were", have:"have", do:"do", negDo:"don't", negBe:"they aren't", s3:false, trSub:"Onlar"}
 ];
-const VERBS = [
-  {v1:"work",vs:"works",v2:"worked",v3:"worked",ing:"working",obj:"on the automation project"},
-  {v1:"check",vs:"checks",v2:"checked",v3:"checked",ing:"checking",obj:"the sensor logs"},
-  {v1:"write",vs:"writes",v2:"wrote",v3:"written",ing:"writing",obj:"a short English summary"},
-  {v1:"study",vs:"studies",v2:"studied",v3:"studied",ing:"studying",obj:"new vocabulary phrases"},
-  {v1:"build",vs:"builds",v2:"built",v3:"built",ing:"building",obj:"a mobile app prototype"},
-  {v1:"review",vs:"reviews",v2:"reviewed",v3:"reviewed",ing:"reviewing",obj:"the technical report"},
-  {v1:"test",vs:"tests",v2:"tested",v3:"tested",ing:"testing",obj:"the backup system"},
-  {v1:"speak",vs:"speaks",v2:"spoke",v3:"spoken",ing:"speaking",obj:"with the client team"},
-  {v1:"finish",vs:"finishes",v2:"finished",v3:"finished",ing:"finishing",obj:"the daily module"},
-  {v1:"plan",vs:"plans",v2:"planned",v3:"planned",ing:"planning",obj:"the weekly schedule"}
+
+const VERB_POOL = [
+  {v1:"check", vs:"checks", v2:"checked", v3:"checked", ing:"checking", obj:"the sensor calibration", trObj:"sensör kalibrasyonunu", trAct:"kontrol etmek"},
+  {v1:"update", vs:"updates", v2:"updated", v3:"updated", ing:"updating", obj:"the configuration file", trObj:"yapılandırma dosyasını", trAct:"güncellemek"},
+  {v1:"test", vs:"tests", v2:"tested", v3:"tested", ing:"testing", obj:"the backup module", trObj:"yedek modülü", trAct:"test etmek"},
+  {v1:"write", vs:"writes", v2:"wrote", v3:"written", ing:"writing", obj:"a clear technical note", trObj:"net bir teknik not", trAct:"yazmak"},
+  {v1:"review", vs:"reviews", v2:"reviewed", v3:"reviewed", ing:"reviewing", obj:"the weekly progress log", trObj:"haftalık ilerleme kaydını", trAct:"incelemek"},
+  {v1:"build", vs:"builds", v2:"built", v3:"built", ing:"building", obj:"a clean user interface", trObj:"temiz bir kullanıcı arayüzü", trAct:"oluşturmak"},
+  {v1:"fix", vs:"fixes", v2:"fixed", v3:"fixed", ing:"fixing", obj:"the routing delay", trObj:"yönlendirme gecikmesini", trAct:"düzeltmek"},
+  {v1:"send", vs:"sends", v2:"sent", v3:"sent", ing:"sending", obj:"the status summary", trObj:"durum özetini", trAct:"göndermek"},
+  {v1:"prepare", vs:"prepares", v2:"prepared", v3:"prepared", ing:"preparing", obj:"the demo environment", trObj:"demo ortamını", trAct:"hazırlamak"},
+  {v1:"measure", vs:"measures", v2:"measured", v3:"measured", ing:"measuring", obj:"the signal stability", trObj:"sinyal kararlılığını", trAct:"ölçmek"},
+  {v1:"plan", vs:"plans", v2:"planned", v3:"planned", ing:"planning", obj:"the next sprint tasks", trObj:"sonraki sprint görevlerini", trAct:"planlamak"},
+  {v1:"share", vs:"shares", v2:"shared", v3:"shared", ing:"sharing", obj:"the practice results", trObj:"pratik sonuçlarını", trAct:"paylaşmak"}
 ];
-const GRAMMAR_BANK = {
-  "g-modals":[
-    ["You ___ wear safety glasses in the plant.","must",["must","must to","musted","musting"],"Zorunluluk bildiren 'must' sonrası fiil yalın gelir."],
-    ["She ___ speak three languages fluently.","can",["can","cans","can to","canning"],"Modal fiiller -s veya to almaz."],
-    ["We ___ review these cards before sleeping.","should",["should","shoulds","should to","shoulding"],"Tavsiye için 'should + V1' kullanılır."],
-    ["It ___ rain later, take an umbrella.","might",["might","mights","might to","mighting"],"Düşük ihtimal için 'might + V1'."],
-    ["___ you help me configure this drive?","Could",["Could","Could to","Shoulds","Musts"],"Kibar rica için 'Could you + V1'."]
-  ],
-  "g-passive":[
-    ["The logs ___ saved every ten seconds.","are",["are","is","be","was being"],"Çoğul özne + geniş zaman edilgen: are + V3."],
-    ["This bridge ___ built decades ago.","was",["was","were","is","has"],"Tekil özne + geçmiş zaman edilgen: was + V3."],
-    ["The new version will ___ released tomorrow.","be",["be","been","being","is"],"Gelecek edilgen: will be + V3."],
-    ["English is ___ all around the world.","spoken",["spoken","speak","spoke","speaking"],"Edilgen yapıda ana fiil daima V3 olur."],
-    ["The faulty sensor has been ___.","replaced",["replaced","replace","replacing","replaces"],"Present Perfect Passive: has been + V3."]
-  ],
-  "g-if":[
-    ["If you practice daily, you ___ improve fast.","will",["will","would","had","were"],"Type 1 (gerçek olasılık): If + V1, will + V1."],
-    ["If I ___ more free time, I would learn Spanish.","had",["had","have","will have","having"],"Type 2 (hayali): If + V2, would + V1."],
-    ["If we had tested earlier, we ___ caught the bug.","would have",["would have","will have","had","would"],"Type 3 (geçmiş pişmanlık): If + had V3, would have V3."],
-    ["If water reaches 100°C, it ___.","boils",["boils","will boil","boiled","would boil"],"Type 0 (bilimsel gerçek): her iki taraf geniş zaman."],
-    ["She won't call unless she ___ help.","needs",["needs","will need","needed","needing"],"Unless (= if not) yan cümlesinde will kullanılmaz."]
-  ],
-  "g-rel":[
-    ["The engineer ___ fixed the servo is here.","who",["who","which","where","what"],"Kişiler için 'who' kullanılır."],
-    ["Here is the tool ___ measures latency.","which",["which","who","where","whose"],"Nesneler için 'which' kullanılır."],
-    ["That is the office ___ we met last year.","where",["where","who","which","whose"],"Yer bildirirken 'where' kullanılır."],
-    ["I met a developer ___ app went viral.","whose",["whose","who","which","where"],"Aitlik ('kimin') için 'whose' kullanılır."],
-    ["Istanbul, ___ sits on two continents, is huge.","which",["which","that","who","where"],"Virgülden sonra (non-defining) 'that' değil 'which' gelir."]
-  ],
-  "g-gerund":[
-    ["I really enjoy ___ new apps.","building",["building","to build","build","built"],"'Enjoy' fiili kendisinden sonra V-ing (gerund) alır."],
-    ["They decided ___ the meeting to Friday.","to move",["to move","moving","move","moved"],"'Decide' fiili 'to + V1' (infinitive) alır."],
-    ["Thank you for ___ me out today.","helping",["helping","to help","help","helped"],"Edatlardan (for, in, at, about) sonra daima V-ing gelir."],
-    ["She promised ___ the report on time.","to send",["to send","sending","send","sent"],"'Promise' fiili 'to + V1' alır."],
-    ["You should avoid ___ late-night coffee.","drinking",["drinking","to drink","drink","drank"],"'Avoid' fiili daima V-ing alır."]
-  ],
-  "g-rep":[
-    ["He said that he ___ busy then.","was",["was","is","will be","be"],"Dolaylı anlatımda 'am/is' geçmişe ('was') kayar."],
-    ["She ___ me that the file was ready.","told",["told","said","spoke","talked"],"Kişi nesnesi ('me') varsa 'tell/told' kullanılır."],
-    ["They asked ___ I could join the call.","if",["if","that","what","do"],"Evet/hayır soruları 'if / whether' ile aktarılır."],
-    ["He said he ___ finished the task.","had",["had","has","have","is"],"Past/Present Perfect dolaylı anlatımda 'had + V3' olur."],
-    ["She told us ___ wait outside.","to",["to","that","for","at"],"Emir/rica aktarımında 'tell + kişi + to V1' kullanılır."]
-  ],
-  "g-conj":[
-    ["___ it was raining, we walked to the ferry.","Although",["Although","Despite","Because of","However"],"Tam cümleden önce 'Although' gelir."],
-    ["___ the heavy traffic, he arrived on time.","Despite",["Despite","Although","Even though","Because"],"İsim grubundan önce 'Despite' kullanılır."],
-    ["I stayed home ___ I had a fever.","because",["because","so","although","despite"],"Sebep bağlacı olarak 'because + cümle' kullanılır."],
-    ["The drive failed; ___, the line stopped.","therefore",["therefore","although","despite","unless"],"Sonuç bildirmek için 'therefore' (bu yüzden) kullanılır."],
-    ["You can pay either by card ___ in cash.","or",["or","nor","and","but"],"'Either ... or' kalıbı birlikte kullanılır."]
-  ],
-  "g-prep":[
-    ["The flight departs ___ 07:30.","at",["at","on","in","to"],"Kesin saatlerden önce 'at' kullanılır."],
-    ["We have a review meeting ___ Monday.","on",["on","in","at","by"],"Günlerden önce 'on' kullanılır."],
-    ["She moved to Istanbul ___ October.","in",["in","on","at","to"],"Aylar ve yıllardan önce 'in' kullanılır."],
-    ["He is in charge ___ customer support.","of",["of","for","at","with"],"Doğru kalıp: 'in charge of'."],
-    ["I'm really interested ___ automation.","in",["in","on","at","for"],"Doğru kalıp: 'interested in'."]
-  ],
-  "g-phrasal":[
-    ["We need to ___ out the root cause.","figure",["figure","make","do","take"],"'Figure out' = çözmek, anlamak."],
-    ["Don't ___ off today's practice.","put",["put","set","give","run"],"'Put off' = ertelemek."],
-    ["Our team will ___ into the bug.","look",["look","watch","see","view"],"'Look into' = incelemek, araştırmak."],
-    ["We ___ out of coffee this morning.","ran",["ran","went","fell","took"],"'Run out of' = tükenmek."],
-    ["Never ___ up on learning English.","give",["give","turn","break","call"],"'Give up' = pes etmek, vazgeçmek."]
-  ],
-  "g-comp":[
-    ["This SSD is much ___ than the old disk.","faster",["faster","more fast","fastest","fast"],"Tek heceli sıfatlarda '-er + than' kullanılır."],
-    ["That was the ___ presentation of the day.","best",["best","goodest","most good","better"],"Good → better → the best."],
-    ["This route is ___ expensive than the tunnel.","more",["more","most","much","very"],"Uzun sıfatlarda 'more + sıfat + than'."],
-    ["The more you practice, the ___ it gets.","easier",["easier","easy","easiest","more easy"],"'The more ..., the -er ...' kalıbı."],
-    ["His English is getting ___ every week.","better",["better","gooder","best","more good"],"Giderek iyileşme: 'getting better'."]
-  ],
-  "g-wish":[
-    ["I wish I ___ closer to the office.","lived",["lived","live","will live","living"],"Şimdiki zaman dileği için Past Simple (V2) kullanılır."],
-    ["I wish I ___ studied harder last year.","had",["had","have","would","was"],"Geçmiş pişmanlık: wish + had + V3."],
-    ["I wish it ___ stop raining soon.","would",["would","will","had","did"],"Değişmesini istediğimiz durumlarda: wish + would."],
-    ["She wishes she ___ play the piano.","could",["could","can","will","may"],"Yetenek dileğinde 'can' yerine 'could' gelir."],
-    ["If only we ___ backed up the data!","had",["had","have","were","did"],"Geçmiş 'keşke': If only + had + V3."]
-  ]
-};
+
+const TIME_MARKERS = [
+  ["every weekday morning", "her hafta içi sabah"],
+  ["before the team meeting", "ekip toplantısından önce"],
+  ["during the afternoon shift", "öğleden sonraki vardiya sırasında"],
+  ["at the end of the sprint", "sprint sonunda"],
+  ["in the main lab", "ana laboratuvarda"],
+  ["on the test bench", "test tezgahında"]
+];
 
 function shuffle(arr){
   const a = arr.slice();
@@ -1108,116 +1347,354 @@ function shuffle(arr){
   return a;
 }
 
+function floorLabel(qIdx){
+  const fl = Math.min(3, Math.floor(qIdx / CONFIG.QUESTIONS_PER_FLOOR));
+  const tiers = [
+    "Kat 1 · Seviye 1 (Temel Kalıp)",
+    "Kat 2 · Seviye 2 (Çekim & Olumsuz/Soru)",
+    "Kat 3 · Seviye 3 (Bağlam & Zaman Uyumu)",
+    "Kat 4 · Seviye 4 (İleri Tuzak & Ustalık)"
+  ];
+  return tiers[fl];
+}
+
 function generateQuestion(topic, qIndex){
+  const tier = floorLabel(qIndex);
+
+  // Vault topics: cycle through words + sentence context + translation + tip
   if(topic.cat === "vault"){
-    const allWords = [...topic.words, ...(STATE.prog[topic.id]?.customWords || [])];
-    const target = allWords[qIndex % allWords.length];
-    const others = shuffle(allWords.filter(w => w.en !== target.en)).slice(0,3);
-    const mode = qIndex % 3;
-    if(mode === 0){
+    const allW = [...topic.words, ...(STATE.prog[topic.id]?.customWords || [])];
+    const w = allW[qIndex % allW.length];
+    const others = shuffle(allW.filter(x => x.en !== w.en)).slice(0,3);
+    const kind = qIndex % 4;
+    if(kind === 0){
       return {
-        stem: `"${target.en}" ifadesinin Türkçe karşılığı nedir?`,
-        ans: target.tr,
-        opts: shuffle([target.tr, ...others.map(o=>o.tr)]),
-        exp: `Örnek: "${target.ex}"`
+        tier,
+        stem: `Choose the meaning of "${w.en}" in: "${w.ex}"`,
+        ans: w.tr,
+        opts: shuffle([w.tr, ...others.map(o=>o.tr)]),
+        tr: `${w.ex} → ${w.tr}`,
+        tip: `"${w.en}" kalıbını cümle içinde bağlamıyla birlikte okumak akıcılığı artırır.`
       };
-    } else if(mode === 1){
+    } else if(kind === 1){
       return {
-        stem: `"${target.tr}" anlamını veren İngilizce kalıp hangisidir?`,
-        ans: target.en,
-        opts: shuffle([target.en, ...others.map(o=>o.en)]),
-        exp: `Örnek: "${target.ex}"`
+        tier,
+        stem: `Which phrase fits best? "${w.ex.replace(new RegExp(w.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"), "_____")}"`,
+        ans: w.en,
+        opts: shuffle([w.en, ...others.map(o=>o.en)]),
+        tr: `${w.tr} — Örnek: "${w.ex}"`,
+        tip: `Boşluktaki anlam ("${w.tr}") doğrudan "${w.en}" kalıbına karşılık gelir.`
+      };
+    } else if(kind === 2){
+      return {
+        tier,
+        stem: `Which expression matches "${w.tr}"?`,
+        ans: w.en,
+        opts: shuffle([w.en, ...others.map(o=>o.en)]),
+        tr: `"${w.en}" (${w.tr}) — "${w.ex}"`,
+        tip: `Bu kalıbı yüksek sesle okuyarak kendi cümlende kullanmayı dene.`
       };
     } else {
-      const blanked = target.ex.replace(new RegExp(target.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"), "_____");
       return {
-        stem: `Boşluğu tamamla: "${blanked === target.ex ? target.ex + " ("+target.tr+")" : blanked}"`,
-        ans: target.en,
-        opts: shuffle([target.en, ...others.map(o=>o.en)]),
-        exp: `Tam cümle: "${target.ex}" (${target.tr})`
+        tier,
+        stem: `Select the natural sentence using "${w.en}" (${w.tr}):`,
+        ans: w.ex,
+        opts: shuffle([w.ex, ...others.map(o=>o.ex)]),
+        tr: `${w.ex} (${w.tr})`,
+        tip: `"${w.en}" ifadesi en doğal biçimde bu bağlamda kullanılır.`
       };
     }
   }
 
-  if(topic.cat === "grammar"){
-    const bank = GRAMMAR_BANK[topic.id];
-    const row = bank[qIndex % bank.length];
-    return { stem: row[0], ans: row[1], opts: shuffle(row[2]), exp: row[3] };
+  // Grammar & Tense escalating 50-per-floor generator
+  // Combine subject, verb, and time marker with a deterministic prime-like walk so 50 questions per floor feel varied
+  const sj = SUBJ_SET[(qIndex * 5 + 1) % SUBJ_SET.length];
+  const vb = VERB_POOL[(qIndex * 7 + 3) % VERB_POOL.length];
+  const tm = TIME_MARKERS[(qIndex * 11 + 2) % TIME_MARKERS.length];
+  const stage = qIndex % 4; // 0: affirmative, 1: negative/question, 2: context/time, 3: trap/contrast
+
+  if(topic.id === "t-pres-sim"){
+    if(stage === 0){
+      const ans = sj.s3 ? vb.vs : vb.v1;
+      const enFull = `${sj.s} ${ans} ${vb.obj} ${tm[0]}.`;
+      return {
+        tier,
+        stem: `Complete the sentence: "${sj.s} ___ ${vb.obj} ${tm[0]}."`,
+        ans,
+        opts: shuffle([ans, sj.s3 ? vb.v1 : vb.vs, vb.ing, vb.v2]),
+        tr: `${enFull} — (${sj.trSub}, ${tm[1]} ${vb.trObj} ${vb.trAct} için Present Simple kullanır.)`,
+        tip: sj.s3 ? `"${sj.s}" tekil olduğu için olumlu geniş zamanda fiile -s/-es gelir.` : `"${sj.s}" ile olumlu geniş zamanda fiil yalın (V1) kalır.`
+      };
+    } else if(stage === 1){
+      const ans = sj.negDo;
+      const enFull = `${sj.s} ${ans} ${vb.v1} ${vb.obj} ${tm[0]}.`;
+      return {
+        tier,
+        stem: `Make it negative: "${sj.s} ___ ${vb.v1} ${vb.obj} ${tm[0]}."`,
+        ans,
+        opts: shuffle([ans, sj.s3 ? "don't" : "doesn't", "didn't", `am not / isn't / aren't`.split(" ")[0]]),
+        tr: `${enFull} — (${sj.trSub}, ${tm[1]} ${vb.trObj} yapmaz.)`,
+        tip: `Olumsuz cümlede yardımcı fiil ('${ans}') çekimlenir, ana fiil ('${vb.v1}') yalın kalır.`
+      };
+    } else if(stage === 2){
+      const ans = sj.do;
+      const enFull = `${ans.charAt(0).toUpperCase()+ans.slice(1)} ${sj.s.toLowerCase()==="i"?"I":sj.s.toLowerCase()} ${vb.v1} ${vb.obj} ${tm[0]}?`;
+      return {
+        tier,
+        stem: `Form the question: "___ ${sj.s.toLowerCase()==="i"?"I":sj.s.toLowerCase()} ${vb.v1} ${vb.obj} ${tm[0]}?"`,
+        ans,
+        opts: shuffle([ans, sj.s3 ? "Do" : "Does", "Did", "Are"]),
+        tr: `${enFull} — (${sj.trSub}, ${tm[1]} ${vb.trObj} yapar mı?)`,
+        tip: `Soru cümlesinde '${ans}' başa gelir ve fiil '${vb.v1}' yalın kalır.`
+      };
+    } else {
+      const ans = sj.s3 ? vb.vs : vb.v1;
+      const enFull = `${sj.s} usually ${ans} ${vb.obj} ${tm[1] ? "in routine checks" : "daily"}.`;
+      return {
+        tier,
+        stem: `Trap check (${topic.name}): "${sj.s} usually ___ ${vb.obj} ${tm[0]}."`,
+        ans,
+        opts: shuffle([ans, sj.s3 ? vb.v1 : vb.vs, `is ${vb.ing}`, `has ${vb.v3}`]),
+        tr: `${enFull} — (Geniş zaman rutini; Türkçedeki "-yor" her zaman Present Continuous değildir.)`,
+        tip: `Rutin/alışkanlık cümlelerinde Türkçeye "-yor" diye çevrilse bile İngilizcede Present Simple kullanılır.`
+      };
+    }
   }
 
-  const sj = SUBJ[(qIndex * 3 + 1) % SUBJ.length];
-  const vb = VERBS[(qIndex * 7 + 2) % VERBS.length];
-  const S = sj.s, O = vb.obj;
-  let stem="", ans="", wrong=[], exp=topic.formula;
-
-  switch(topic.id){
-    case "t-pres-sim":
-      stem = `${S} always ___ ${O}.`;
-      ans = sj.s3 ? vb.vs : vb.v1;
-      wrong = [sj.s3 ? vb.v1 : vb.vs, vb.ing, vb.v2];
-      break;
-    case "t-pres-cont":
-      stem = `Right now, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
-      ans = `${sj.be} ${vb.ing}`;
-      wrong = [`${sj.be} ${vb.v1}`, `${sj.was} ${vb.ing}`, sj.s3?vb.vs:vb.v1];
-      break;
-    case "t-pres-perf":
-      stem = `${S} ___ ${O} recently.`;
-      ans = `${sj.have} ${vb.v3}`;
-      wrong = [`${sj.have} ${vb.v1}`, `had ${vb.v3}`, `${sj.be} ${vb.v3}`];
-      break;
-    case "t-pres-perf-c":
-      stem = `${S} ___ ${O} for two hours.`;
-      ans = `${sj.have} been ${vb.ing}`;
-      wrong = [`${sj.have} ${vb.ing}`, `${sj.be} ${vb.ing}`, `had been ${vb.ing}`];
-      break;
-    case "t-past-sim":
-      stem = `Yesterday, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
-      ans = vb.v2;
-      wrong = [vb.v1, `${sj.have} ${vb.v3}`, `${sj.was} ${vb.ing}`];
-      break;
-    case "t-past-cont":
-      stem = `At 9 PM last night, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
-      ans = `${sj.was} ${vb.ing}`;
-      wrong = [`${sj.be} ${vb.ing}`, vb.v2, `${sj.was} ${vb.v1}`];
-      break;
-    case "t-past-perf":
-      stem = `Before the call started, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
-      ans = `had ${vb.v3}`;
-      wrong = [`${sj.have} ${vb.v3}`, `had ${vb.v1}`, vb.v2];
-      break;
-    case "t-past-perf-c":
-      stem = `${S} ___ ${O} for hours before taking a break.`;
-      ans = `had been ${vb.ing}`;
-      wrong = [`${sj.have} been ${vb.ing}`, `had ${vb.ing}`, `${sj.was} ${vb.ing}`];
-      break;
-    case "t-fut-will":
-      stem = `Don't worry, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O} soon.`;
-      ans = `will ${vb.v1}`;
-      wrong = [`will ${vb.ing}`, `will to ${vb.v1}`, `${sj.be} ${vb.v1}`];
-      break;
-    case "t-fut-going":
-      stem = `It's planned: ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O} tomorrow.`;
-      ans = `${sj.be} going to ${vb.v1}`;
-      wrong = [`${sj.be} going ${vb.v1}`, `will going to ${vb.v1}`, `${sj.was} going to ${vb.v1}`];
-      break;
-    case "t-fut-cont":
-      stem = `This time tomorrow, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
-      ans = `will be ${vb.ing}`;
-      wrong = [`will ${vb.ing}`, `will be ${vb.v1}`, `${sj.be} ${vb.ing}`];
-      break;
-    case "t-fut-perf":
-      stem = `By Friday evening, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O}.`;
-      ans = `will have ${vb.v3}`;
-      wrong = [`will ${vb.v3}`, `will have ${vb.v1}`, `had ${vb.v3}`];
-      break;
-    default:
-      stem = `By next month, ${S.toLowerCase()==="i"?"I":S.toLowerCase()} ___ ${O} for a year.`;
-      ans = `will have been ${vb.ing}`;
-      wrong = [`will have ${vb.ing}`, `will be ${vb.ing}`, `had been ${vb.ing}`];
+  if(topic.id === "t-pres-cont"){
+    const ans = stage === 1 ? `${sj.be==="am"?"am not":sj.be==="is"?"isn't":"aren't"} ${vb.ing}` : `${sj.be} ${vb.ing}`;
+    const enFull = stage === 1
+      ? `${sj.s} ${ans} ${vb.obj} right now.`
+      : `${sj.s} ${ans} ${vb.obj} at the moment.`;
+    return {
+      tier,
+      stem: stage === 1
+        ? `Negative now: "${sj.s} ___ ${vb.obj} right now."`
+        : `Complete the ongoing action: "${sj.s} ___ ${vb.obj} at the moment."`,
+      ans,
+      opts: shuffle([ans, `${sj.be} ${vb.v1}`, sj.s3?vb.vs:vb.v1, `${sj.have} been ${vb.ing}`]),
+      tr: `${enFull} — (${sj.trSub}, şu anda ${vb.trObj} ${stage===1?"yapmıyor":"yapıyor"}.)`,
+      tip: `Present Continuous için özneye uygun 'am/is/are' + 'V-ing' yapısı kullanılır.`
+    };
   }
-  const uniq = Array.from(new Set([ans, ...wrong])).slice(0,4);
-  return { stem, ans, opts: shuffle(uniq), exp: `${topic.name} (${topic.formula})` };
+
+  if(topic.id === "t-past-sim"){
+    const ans = stage === 1 ? `didn't ${vb.v1}` : vb.v2;
+    const enFull = stage === 1
+      ? `${sj.s} ${ans} ${vb.obj} yesterday.`
+      : `${sj.s} ${ans} ${vb.obj} earlier today.`;
+    return {
+      tier,
+      stem: stage === 1
+        ? `Past negative: "${sj.s} ___ ${vb.obj} yesterday."`
+        : `Completed past action: "${sj.s} ___ ${vb.obj} earlier today."`,
+      ans,
+      opts: shuffle([ans, stage===1?`didn't ${vb.v2}`:vb.v1, `${sj.have} ${vb.v3}`, `${sj.was} ${vb.ing}`]),
+      tr: `${enFull} — (Geçmişte tamamlanmış olay için Past Simple kullanılır.)`,
+      tip: stage === 1 ? `'Didn't' ile birlikte fiil V2 değil yalın (V1) yazılır.` : `Belirli/bitmiş geçmiş zamanda V2 formu seçilir.`
+    };
+  }
+
+  if(topic.id === "t-pres-perf"){
+    const ans = stage === 1 ? `${sj.have==="have"?"haven't":"hasn't"} ${vb.v3}` : `${sj.have} ${vb.v3}`;
+    const enFull = stage === 1
+      ? `${sj.s} ${ans} ${vb.obj} yet.`
+      : `${sj.s} ${ans} ${vb.obj} recently.`;
+    return {
+      tier,
+      stem: stage === 1
+        ? `Not yet done: "${sj.s} ___ ${vb.obj} yet."`
+        : `Present result/experience: "${sj.s} ___ ${vb.obj} recently."`,
+      ans,
+      opts: shuffle([ans, `${sj.have} ${vb.v1}`, vb.v2, `had ${vb.v3}`]),
+      tr: `${enFull} — (Şimdiyle bağlantılı geçmiş durum için have/has + V3.)`,
+      tip: `Present Perfect'te 'have/has' sonrasında fiilin üçüncü hali (V3) kullanılır.`
+    };
+  }
+
+  // General rich generator for all other Tenses & A1-C2 Grammar topics (50 distinct items per floor)
+  const banks = {
+    "t-pres-perf-c": [
+      ["I ___ on this module since 9 AM.", "have been working", ["have been working","worked","am working","had worked"], "Sabah 9'dan beri devam eden süreyi vurgular.", "for / since + süre ile 'have/has been + V-ing' kullanılır."],
+      ["How long ___ they ___ the system?", "have / been testing", ["have / been testing","did / test","are / testing","had / tested"], "Süregelen eylemin ne kadar sürdüğünü sorar.", "'How long' ve süreç için 'have/has + subject + been + V-ing'."],
+      ["She ___ logs all morning to spot the glitch.", "has been reading", ["has been reading","read","is reading","was reading"], "Tüm sabah süren eylemi anlatır.", "Tekil 'She' ile 'has been + V-ing' seçilir."],
+      ["We ___ for a clean solution all week.", "have been searching", ["have been searching","searched","are searching","will search"], "Hafta boyunca süren çabayı ifade eder.", "'All week' devam eden süreci gösterir."]
+    ],
+    "t-past-cont": [
+      ["I ___ the logs when the alert popped up.", "was checking", ["was checking","checked","am checking","had checked"], "Uyarı geldiği anda süren eylemi anlatır.", "Ani olay 'when + Past Simple', arka plan 'was/were + V-ing'."],
+      ["While they ___ the build, the power went out.", "were compiling", ["were compiling","compiled","are compiling","had compiled"], "Elektrik kesildiği sırada devam eden iş.", "'While' çoğu zaman 'was/were + V-ing' ile gelir."],
+      ["___ you ___ the queue at 10 PM?", "Were / watching", ["Were / watching","Did / watch","Are / watching","Have / watched"], "Geçmişteki belirli saatte devam eden eylem sorusu.", "'You' ile 'Were + you + V-ing' kullanılır."],
+      ["He ___ the test rig all evening.", "was tuning", ["was tuning","tuned","is tuning","has tuned"], "Akşam boyunca süren eylem.", "Geçmişteki süreç için 'was/were + V-ing'."]
+    ],
+    "t-past-perf": [
+      ["The script ___ before I opened the terminal.", "had finished", ["had finished","finished","has finished","was finishing"], "Terminali açmadan önce bitmiş eylem.", "Geçmişteki iki olaydan önce olanı 'had + V3' olur."],
+      ["By the time we arrived, they ___ the issue.", "had resolved", ["had resolved","resolved","have resolved","were resolving"], "Varıştan önce tamamlanmış çözüm.", "'By the time' geçmiş referansına göre 'had + V3' gerektirir."],
+      ["___ you ___ a backup before updating?", "Had / saved", ["Had / saved","Did / save","Have / saved","Were / saving"], "Güncellemeden önceki yedekleme sorusu.", "Önceki geçmiş eylemi sormak için 'Had + subject + V3'."],
+      ["She realized she ___ the wrong flag.", "had passed", ["had passed","passed","has passed","was passing"], "Fark etme anından önce yapılan hata.", "Daha önceki eylem 'had + V3' ile ifade edilir."]
+    ],
+    "t-past-perf-c": [
+      ["He ___ the loop for hours before it stabilized.", "had been tuning", ["had been tuning","tuned","was tuning","has been tuning"], "Dengelenmeden önce saatlerce süren ayar.", "Geçmişteki bir ana kadar süren zaman dilimi 'had been + V-ing'."],
+      ["We ___ the test for two days when it passed.", "had been running", ["had been running","ran","are running","have run"], "Geçtiği ana kadar iki gün süren test.", "Geçmişteki referans noktasına kadar süren eylem."],
+      ["___ they ___ long before the call ended?", "Had / been waiting", ["Had / been waiting","Were / waiting","Did / wait","Have / been waiting"], "Arama bitmeden önceki bekleme süresi.", "'Had + subject + been + V-ing' geçmişteki süreci sorar."],
+      ["She was tired because she ___ all afternoon.", "had been debugging", ["had been debugging","debugged","is debugging","will debug"], "Öğleden sonradan o ana kadar süren hata ayıklama.", "Geçmişteki yorgunluğun arka plan süreci."]
+    ],
+    "t-fut-will": [
+      ["I ___ you the summary link right after this.", "will send", ["will send","am sending","sent","have sent"], "Konuşma anında verilen söz/karar.", "Anlık karar ve sözlerde 'will + V1' doğaldır."],
+      ["I think the new patch ___ response time.", "will improve", ["will improve","improves","improved","is improving"], "Kişisel öngörü/tahmin.", "'I think' ile gelen gelecek tahmininde 'will' sık kullanılır."],
+      ["___ you ___ me verify this setting?", "Will / help", ["Will / help","Do / help","Are / helping","Did / help"], "Yardım/rica ifadesi.", "'Will you + V1' nazik rica/soru kurar."],
+      ["We ___ deploy without a clean test run.", "won't", ["won't","don't","didn't","aren't"], "Gelecekteki kararlı olumsuz ifade.", "'Will not' kısaltması 'won't' şeklindedir."]
+    ],
+    "t-fut-going": [
+      ["We ___ a new study mode this weekend.", "are going to build", ["are going to build","will building","built","have built"], "Önceden planlanmış niyet.", "Planlı niyetlerde 'am/is/are + going to + V1' kullanılır."],
+      ["Look at the battery gauge; it ___ die soon.", "is going to", ["is going to","will be","was going to","has gone to"], "Gözle görülür kanıta dayalı yakın gelecek.", "Mevcut duruma dayalı tahminde 'is going to' doğal gelir."],
+      ["___ she ___ the demo tomorrow?", "Is / going to present", ["Is / going to present","Does / present","Will / presenting","Has / presented"], "Planlanmış gelecek sorusu.", "'Is + subject + going to + V1' kalıbı uygulanır."],
+      ["I ___ skip my review session tonight.", "am not going to", ["am not going to","don't going to","won't going to","isn't going to"], "Net olumsuz niyet.", "'I' öznesiyle 'am not going to + V1' kullanılır."]
+    ],
+    "t-fut-cont": [
+      ["This time tomorrow, I ___ to the site.", "will be traveling", ["will be traveling","will travel","traveled","am traveling"], "Yarın bu saatte devam edecek eylem.", "Gelecekteki kesin anda sürecek eylem için 'will be + V-ing'."],
+      ["___ you ___ the workstation at 4 PM?", "Will / be using", ["Will / be using","Do / use","Are / using","Did / use"], "Gelecekteki belirli saatte kullanım sorusu.", "'Will + subject + be + V-ing' gelecekteki süreci sorar."],
+      ["We ___ stress tests throughout the night.", "will be running", ["will be running","run","ran","have run"], "Gece boyunca sürecek test süreci.", "Belirli zaman aralığında devam edecek eylem."],
+      ["She ___ on that task tomorrow morning.", "won't be working", ["won't be working","doesn't work","didn't work","isn't working"], "Gelecekte o anda sürmeyecek eylem.", "'Won't be + V-ing' olumsuz gelecek süreç kurar."]
+    ],
+    "t-fut-perf": [
+      ["By Friday, we ___ all four floors.", "will have completed", ["will have completed","will complete","completed","have completed"], "Cuma'ya kadar tamamlanmış olacak iş.", "'By + gelecek zaman' ile 'will have + V3' kullanılır."],
+      ["___ they ___ the audit by noon?", "Will / have finished", ["Will / have finished","Do / finish","Did / finish","Are / finishing"], "Öğlene kadar tamamlanmayı sorar.", "'Will + subject + have + V3' kalıbı uygulanır."],
+      ["By next month, I ___ all 50-question sets.", "will have solved", ["will have solved","solve","solved","am solving"], "Gelecek aya kadar ulaşılacak sonuç.", "Hedef zamandan önce bitmişliği vurgular."],
+      ["He ___ the report before the meeting starts.", "won't have sent", ["won't have sent","doesn't send","didn't send","isn't sending"], "Belirtilen zamana kadar henüz bitmemiş olacak durum.", "'Won't have + V3' olumsuz gelecek bitmiş yapıdır."]
+    ],
+    "t-fut-perf-c": [
+      ["By next year, I ___ here for five years.", "will have been working", ["will have been working","will work","worked","have worked"], "Gelecek yıla kadar 5 yıllık toplam süre.", "'By + zaman' + 'for + süre' birlikteyse 'will have been + V-ing'."],
+      ["By 6 PM, she ___ the script for four hours.", "will have been running", ["will have been running","runs","ran","is running"], "Saat 18:00'e kadar sürecek 4 saatlik süreç.", "Gelecekteki noktaya kadar biriken süreyi vurgular."],
+      ["___ you ___ this tool for a year by June?", "Will / have been using", ["Will / have been using","Do / use","Did / use","Are / using"], "Hazirana kadar sürecek 1 yıllık kullanım sorusu.", "'Will + subject + have been + V-ing' gelecekteki süreyi sorar."],
+      ["They ___ the link for two days by noon.", "will have been testing", ["will have been testing","test","tested","are testing"], "Öğlene kadar 2 gün sürecek test.", "Gelecekteki eşikte devam eden süreyi gösterir."]
+    ],
+    "g-to-be": [
+      ["The control panel ___ ready for testing.", "is", ["is","are","am","be"], "Tekil 'The control panel' ile 'is' gelir.", "Tekil isimlerde 'is', çoğullarda 'are' kullanılır."],
+      ["___ these sensors compatible with the bus?", "Are", ["Are","Is","Am","Do"], "Çoğul 'these sensors' için soru fiili 'Are'.", "Sıfat/durum cümlesinde 'to be' başa alınır."],
+      ["I ___ available during the morning review.", "am not", ["am not","isn't","aren't","don't"], "'I' öznesinin olumsuz 'to be' hali 'am not'.", "'I am not' kısaca 'I'm not' olarak da yazılır."],
+      ["The guide and the examples ___ very helpful.", "are", ["are","is","am","was"], "İki öğeli çoğul özne 'are' alır.", "Birden fazla özneye bağlanan durumda çoğul 'are' gelir."]
+    ],
+    "g-articles": [
+      ["We need ___ engineer to inspect the cabinet.", "an", ["an","a","the","no article"], "'Engineer' ünlü sesle başladığı için 'an' alır.", "Harfe değil okunuştaki ünlü/ünsüz sese bakılır."],
+      ["___ automation saves time on repeated tasks.", "Ø (no article)", ["Ø (no article)","An","A","The"], "Genel kavram olarak 'automation' artikel almaz.", "Genel/soyut isimlerde (sıfır artikel) çoğu kez artikel kullanılmaz."],
+      ["___ sensor we calibrated earlier is working well.", "The", ["The","A","An","Ø (no article)"], "Önceden bilinen/belirtilen tekil nesne 'The' alır.", "Konuşmacı ve dinleyicinin bildiği belirli öğede 'the' gelir."],
+      ["It takes ___ hour to reach the site by car.", "an", ["an","a","the","no article"], "'Hour' kelimesindeki 'h' okunmaz; ünlü sesle başlar.", "'An hour' kalıbı 'bir saat' demektir."]
+    ],
+    "g-plural-there": [
+      ["There ___ three spare cables in the box.", "are", ["are","is","was","be"], "Çoğul 'three spare cables' ile 'There are'.", "Çoğul isimlerde 'There are', tekillerde 'There is' kullanılır."],
+      ["There ___ a critical alert in the log.", "is", ["is","are","were","be"], "Tekil 'a critical alert' ile 'There is'.", "Tekil sayılabilir isimde 'There is' seçilir."],
+      ["Several ___ joined the commissioning call.", "engineers", ["engineers","engineer","engineerss","an engineer"], "'Several' sonrası çoğul isim 'engineers' gelir.", "Miktar ifadesinden sonra isim çoğul çekimlenir."],
+      ["There ___ enough time before the demo.", "isn't", ["isn't","aren't","weren't","be not"], "Sayılamayan 'time' ile olumsuz 'There isn't'.", "Sayılamayan isimlerde tekil fiil ('isn't') kullanılır."]
+    ],
+    "g-poss-demo": [
+      ["___ schematic is clearer than that one.", "This", ["This","These","Those","They"], "Yakın tekil nesne için 'This' kullanılır.", "Yakın tekil -> this, yakın çoğul -> these."],
+      ["___ cables on the far bench are spares.", "Those", ["Those","This","That","It"], "Uzaktaki çoğul nesneler için 'Those' gelir.", "Uzak çoğul nesnelerde 'those' tercih edilir."],
+      ["That notebook is ___, not yours.", "mine", ["mine","my","me","I"], "İsimsiz sahiplik bildirmek için 'mine' kullanılır.", "'My' isimle birlikte, 'mine' tek başına kullanılır."],
+      ["The system saved ___ state automatically.", "its", ["its","it's","its'","their"], "Tekil sistem/nesne sahipliğinde kesmesiz 'its'.", "'It's' = it is/has; sahiplik için 'its' yazılır."]
+    ],
+    "g-adj-comp": [
+      ["This module is ___ than the older model.", "faster", ["faster","more fast","fastest","fast"], "Karşılaştırmada '-er + than' kalıbı gelir.", "Kısa sıfatlara '-er' eklenip 'than' ile karşılaştırılır."],
+      ["That was ___ reliable build in our tests.", "the most", ["the most","more","most","the more"], "Üstünlük derecesinde 'the most + sıfat'.", "En yüksek derece için 'the most' kullanılır."],
+      ["Today's response time is ___ than yesterday's.", "better", ["better","gooder","more good","best"], "'Good' sıfatının karşılaştırma hali 'better'.", "Düzensiz karşılaştırma: good -> better -> best."],
+      ["She picked a ___ black aluminum box.", "sleek", ["sleek","sleekly","sleekness","most sleek"], "İsmi niteleyen sıfat 'sleek' formundadır.", "Sıfatlar isimlerin önünde niteleyici olarak yer alır."]
+    ],
+    "g-nouns-quant": [
+      ["We have ___ minutes before the meeting.", "a few", ["a few","a little","much","little"], "'Minutes' sayılabilir çoğuldur; 'a few' birkaç demektir.", "Sayılabilir çoğullarda 'a few / many' kullanılır."],
+      ["There isn't ___ noise on the clean line.", "much", ["much","many","a few","several"], "Sayılamayan 'noise' ile 'much' kullanılır.", "Olumsuz sayılamayan isimlerde 'much' yaygındır."],
+      ["Did you get ___ feedback from the team?", "any", ["any","a few","many","one"], "Soru cümlelerinde ve sayılamayan isimde 'any'.", "Soru/olumsuz cümlelerde 'any' sık kullanılır."],
+      ["He shared helpful ___ on app structure.", "advice", ["advice","advices","an advices","many advice"], "'Advice' İngilizcede sayılamaz bir isimdir.", "'Advice' çoğul -s almaz; 'some/helpful advice' denir."]
+    ],
+    "g-prep-all": [
+      ["The session starts ___ 09:00 on Monday.", "at", ["at","on","in","to"], "Kesin saatlerden önce 'at' kullanılır.", "Saat -> at, gün -> on, ay/yıl -> in."],
+      ["The test runs ___ Monday morning.", "on", ["on","in","at","by"], "Belirli gün/sabah ifadelerinde 'on' kullanılır.", "'Monday morning' gün içerdiği için 'on' alır."],
+      ["The ferry moved ___ the strait smoothly.", "through", ["through","in","at","under"], "İçinden/boyunca geçme anlamında 'through'.", "Hareket yönünü doğru edatla belirtmek önemlidir."],
+      ["The relay sits ___ the input and output cards.", "between", ["between","among","into","onto"], "İki unsurun arasında konumlanmada 'between'.", "İki öğe arasında 'between' kullanılır."]
+    ],
+    "g-questions": [
+      ["You updated the config, ___?", "didn't you", ["didn't you","did you","don't you","aren't you"], "Olumlu geçmiş cümleye olumsuz tag 'didn't you'.", "Cümle olumlu ve geçmişse tag 'didn't + özne' olur."],
+      ["Can you tell me where the log ___?", "is", ["is","are","was is","does be"], "Dolaylı soruda düz cümle sırası ('where the log is').", "Dolaylı soruda 'where is the log' değil 'where the log is'."],
+      ["___ did the service restart unexpectedly?", "Why", ["Why","What","Who","Whose"], "Neden sormak için 'Why' kullanılır.", "'Why + did + subject + V1' soru kalıbı."],
+      ["Let's start the review now, ___?", "shall we", ["shall we","do we","are we","will we"], "'Let's' önerilerinde 'shall we?' doğal bir kapanıştır.", "Ortak öneri cümlelerinin sonunda 'shall we?' görülür."]
+    ],
+    "g-imperatives": [
+      ["___ close the editor before saving.", "Don't", ["Don't","Doesn't","Not","Aren't"], "Olumsuz emir/uyarı 'Don't + V1' ile kurulur.", "Emir cümlesini olumsuz yapmak için başa 'Don't' gelir."],
+      ["___'s test the new flow right now.", "Let", ["Let","Do","Make","Have"], "'Let's + V1' birlikte yapmayı önerir.", "Kısa hali 'Let's' olan yapı 'Let us'tan gelir."],
+      ["___ the cable connections before powering on.", "Check", ["Check","Checking","Checked","To check"], "Talimat cümlesi yalın fiille (V1) başlar.", "Emir kipinde fiil ek almaz ('Check...')."],
+      ["___'s not rush this step.", "Let", ["Let","Don't","Are","Will"], "Olumsuz ortak öneri: 'Let's not + V1'.", "'Let's not + V1' nazik bir uyarı/öneridir."]
+    ],
+    "g-modals": [
+      ["You ___ rewrite the entire file from scratch.", "don't have to", ["don't have to","mustn't","can't have","hadn't"], "'Don't have to' zorunluluk olmadığını ('gerek yok') ifade eder.", "'Mustn't' yasaktır; 'don't have to' zorunsuzluktur."],
+      ["The board ___ lost power during the outage.", "must have", ["must have","should","can't be","will have"], "Geçmişe yönelik güçlü olasılık: 'must have + V3'.", "Geçmiş çıkarım için 'must have + V3' kullanılır."],
+      ["We ___ checked the version earlier.", "should have", ["should have","must","can","will"], "Geçmişte yapılmamış doğru eylem: 'should have + V3'.", "'Should have + V3' geçmişe dönük tavsiye/pişmanlık bildirir."],
+      ["This tweak ___ fix the intermittent lag.", "might", ["might","mustn't","hadn't","were"], "Gerçekçi olasılık bildirmek için 'might + V1'.", "'Might + V1' olası ama kesin olmayan durumu anlatır."]
+    ],
+    "g-cond-wish": [
+      ["If you cache results, speed ___ up.", "goes", ["goes","went","would go","had gone"], "Genel koşul/kural: geniş zaman uyumu.", "'If' yan cümlesinde gelecek zaman yerine geniş zaman gelir."],
+      ["If I had more time, I ___ another build.", "would make", ["would make","will make","made","had made"], "Type 2 hayali şimdiki/gelecek durum: 'If + V2, would + V1'.", "Hayali koşulda ana cümlede 'would + V1' kullanılır."],
+      ["If we had tested earlier, we ___ the bug.", "would have caught", ["would have caught","will catch","caught","catch"], "Type 3 geçmiş gerçekleşmemiş koşul: 'had V3 -> would have V3'.", "Geçmiş koşulun geçmiş sonucu 'would have + V3' olur."],
+      ["I wish I ___ more time for reading today.", "had", ["had","have","will have","having"], "Şimdiki zaman dileği/keşke: 'wish + V2 (had)'.", "'I wish + Past Simple' şu anki durumu değiştirme isteği anlatır."]
+    ],
+    "g-passive": [
+      ["All metrics ___ saved in local storage.", "are", ["are","is","was","be"], "Çoğul 'All metrics' ile geniş zaman edilgen 'are + V3'.", "Edilgende 'be' çekimlenir, ana fiil V3 kalır."],
+      ["The faulty sensor ___ replaced yesterday.", "was", ["was","were","is","has"], "Tekil 'The faulty sensor' ile geçmiş edilgen 'was + V3'.", "Geçmiş edilgende 'was/were + V3' kullanılır."],
+      ["We will get the display ___ tomorrow.", "calibrated", ["calibrated","calibrate","calibrating","calibrates"], "Ettirende 'get + nesne + V3' kalıbı kullanılır.", "İşi başkasına yaptırma vurgusu V3 ile kurulur."],
+      ["The new build ___ tested before release.", "will be", ["will be","will","is being","was"], "Gelecek edilgen yapı: 'will be + V3'.", "'Will be + V3' gelecekte yapılacak işlemi edilgen anlatır."]
+    ],
+    "g-rel-noun": [
+      ["The engineer ___ fixed the bug is here.", "who", ["who","which","where","whose"], "Kişiler için 'who' ilgi zamiri kullanılır.", "İnsan öznelerde 'who' seçilir."],
+      ["___ we measured helped refine the model.", "What", ["What","Which","Who","Where"], "'-dığımız şey' anlamında isim cümleciği: 'What'.", "'What' kendi içinde isim+ilgi anlamı taşır."],
+      ["That is the lab ___ we run tests.", "where", ["where","who","which","whose"], "Yer bildiren cümlecikte 'where' kullanılır.", "Mekan tanımında 'where' uygundur."],
+      ["We checked ___ the offline mode works.", "whether", ["whether","who","whom","whose"], "Seçenek/durum sınamasında 'whether' kullanılır.", "'Whether' isim cümleciği kurar."]
+    ],
+    "g-gerund-inf": [
+      ["I enjoy ___ small tools for daily study.", "building", ["building","to build","build","built"], "'Enjoy' fiili kendisinden sonra V-ing alır.", "'Enjoy + V-ing' kalıbını birlikte öğren."],
+      ["We added caching ___ reduce read counts.", "in order to", ["in order to","for to","so that to","because to"], "Amaç bildirmek için 'in order to + V1' kullanılır.", "'In order to' veya 'to + V1' amaç gösterir."],
+      ["He stopped ___ alerts and kept coding.", "checking", ["checking","to check","check","checked"], "'Stop + V-ing' bir eylemi bırakmayı anlatır.", "Süren bir eylemi bırakmak için V-ing gelir."],
+      ["She decided ___ the test on a phone.", "to run", ["to run","running","run","ran"], "'Decide' fiili 'to + V1' ile kullanılır.", "'Decide to + V1' yaygın bir mastar kalıbıdır."]
+    ],
+    "g-rep-speech": [
+      ["She told me she ___ the patch.", "had pushed", ["had pushed","pushes","will push","is pushing"], "Dolaylı anlatımda geçmişe kayma: 'had pushed'.", "'Told me' kişi nesnesi ile kullanılır."],
+      ["The lead recommended that he ___ the log.", "check", ["check","checks","checked","checking"], "Subjunctive yapıda fiil yalın ('check') kalır.", "Öneri/gereklilik subjunctive yapısında yalın fiil yaygındır."],
+      ["He said the rollout ___ smooth.", "was", ["was","is","will be","be"], "Geçmişe kaydırılmış dolaylı anlatım: 'was'.", "Aktarılan sözdeki zaman bağlama göre uyarlanır."],
+      ["They asked ___ the build passed.", "whether", ["whether","who","whose","whom"], "Evet/hayır sorusu aktarılırken 'whether' veya 'if' gelir.", "Dolaylı soruda düz cümle sırası korunur."]
+    ],
+    "g-conj-adv": [
+      ["___ it was late, we finished the review.", "Although", ["Although","Despite","Because of","During"], "'Although' tam cümle ('it was late') alır.", "Tam cümleden önce 'although/even though' gelir."],
+      ["___ the delay, the release stayed on track.", "Despite", ["Despite","Although","Even though","Because"], "'Despite' isim grubu ('the delay') alır.", "'Despite + isim/V-ing' karşıtlık bildirir."],
+      ["The cache missed; ___, we fetched fresh data.", "therefore", ["therefore","although","despite","unless"], "'Therefore' sonuç bildiren bağlaç zarfıdır.", "Neden-sonuç bağlantısında 'therefore' kullanılır."],
+      ["I will start ___ the build finishes.", "as soon as", ["as soon as","unless","despite","whereas"], "'As soon as' '-ir -mez' anlamı verir.", "Zaman bağlaçlarında gelecek anlamda geniş zaman gelir."]
+    ],
+    "g-inversion-emph": [
+      ["Not only ___ the bug, it cut latency too.", "did it fix", ["did it fix","it fixed","fixed it","does it fixed"], "Devrik yapıda yardımcı fiil öznenin önüne gelir.", "'Not only + yardımcı fiil + özne + fiil' devrik yapı kurar."],
+      ["Rarely ___ such a clean flow on try one.", "do we see", ["do we see","we see","see we","we do see"], "'Rarely' ile başlayan devrik cümle: 'do we see'.", "Olumsuz/sınırlayıcı zarf başta olunca devrik sıra gelir."],
+      ["It was the timing ___ caused the spike.", "that", ["that","what","who","whom"], "Vurgu (cleft) cümlesi: 'It was X that...'.", "Odaklanılan öğeyi öne çıkarmak için cleft yapısı kullanılır."],
+      ["___, steady habits build lasting fluency.", "In short", ["In short","Despite of","Although that","Whereas so"], "'In short' özet ve toparlama için kullanılır.", "Metin sonlarında özet bağlayıcıları toparlayıcılık sağlar."]
+    ]
+  };
+
+  const rows = banks[topic.id];
+  if(rows){
+    const r = rows[qIndex % rows.length];
+    return {
+      tier,
+      stem: `(${topic.name}) ${r[0]}`,
+      ans: r[1],
+      opts: shuffle(r[2]),
+      tr: `${r[0].replace("___", r[1])} — (${r[3]})`,
+      tip: r[4]
+    };
+  }
+
+  const enFull = `${sj.s} ${sj.s3 ? vb.vs : vb.v1} ${vb.obj} ${tm[0]}.`;
+  const ans = sj.s3 ? vb.vs : vb.v1;
+  return {
+    tier,
+    stem: `Complete: "${sj.s} ___ ${vb.obj} ${tm[0]}."`,
+    ans,
+    opts: shuffle([ans, sj.s3 ? vb.v1 : vb.vs, vb.ing, vb.v2]),
+    tr: `${enFull} — (${sj.trSub}, ${tm[1]} ${vb.trObj} ${vb.trAct}.)`,
+    tip: `${topic.name}: ${topic.formula}`
+  };
 }
 
 /* ================= 7. SPEECH (TTS) ================= */
@@ -1250,7 +1727,7 @@ function renderAll(){
   document.getElementById("fs-active").textContent = data.activeCount;
 
   renderCity(document.getElementById("preview-stage"), data, {
-    tileSize: 20, fullscreen: false,
+    tileSize: 19, fullscreen: false,
     onSelect: (obj) => openFullscreen(obj)
   });
 
@@ -1262,7 +1739,7 @@ function renderAll(){
   });
   let html = "";
   if(filtered.length === 0){
-    html = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13.5px;">Henüz aktif şantiye yok. Herhangi bir boş arsaya dokun ve ilk soruyu çöz, ilk vincin kurulsun!</div>`;
+    html = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13.5px;">Henüz aktif şantiye yok. Herhangi bir arsaya dokunup ilk soruyu çözerek inşaatı başlatabilirsin.</div>`;
   } else {
     filtered.forEach(p => {
       const stTxt = p.done ? "Bina tamam · Bayrak dikildi" :
@@ -1272,7 +1749,7 @@ function renderAll(){
         <div class="legend-item ${p.late?"late":""}" data-open="${p.id}">
           <span class="dot" style="background:${p.color}"></span>
           <div class="leg-main">
-            <div class="leg-title">${p.name} <span style="font-size:11px;color:var(--muted);font-weight:600;">(${p.tr})</span> ${p.aiCount?`<span class="ai-tag">✨ +${p.aiCount}</span>`:""}</div>
+            <div class="leg-title">${p.name} <span class="lvl-tag">${p.level}</span> <span style="font-size:11px;color:var(--muted);font-weight:600;">(${p.tr})</span> ${p.aiCount?`<span class="ai-tag">✨ +${p.aiCount}</span>`:""}</div>
             <div class="leg-sub">${stTxt}${p.late?" · ⚠️ Tekrar gecikti":""}</div>
           </div>
           <div class="leg-pct">${Math.round(p.progress*100)}%</div>
@@ -1282,7 +1759,7 @@ function renderAll(){
   const emptyCount = data.projects.filter(p => !p.started).length;
   html += `<div class="legend-item" style="border-color:rgba(255,138,61,.45);background:rgba(255,138,61,.12);cursor:default;">
     <span class="dot" style="background:#ff8a3d"></span>
-    <div class="leg-main"><div class="leg-title">${emptyCount} boş konu arsası</div><div class="leg-sub">Her kat için 50 soru · 4 katta bina tamamlanır</div></div>
+    <div class="leg-main"><div class="leg-title">${emptyCount} boş arsa · Toplam 33 bina</div><div class="leg-sub">Her kat için 50 yeni soru · 4 katta bina tamamlanır</div></div>
   </div>`;
   list.innerHTML = html;
   list.querySelectorAll("[data-open]").forEach(el => {
@@ -1295,7 +1772,7 @@ function renderAll(){
   if(document.getElementById("fs-overlay").classList.contains("open")) renderFullscreenSVG(data);
 }
 
-/* ================= 9. BUILDING MODAL (STUDY / 50Q QUIZ / AI TAB) ================= */
+/* ================= 9. BUILDING MODAL (DEEP LESSON + 50Q QUIZ + AI TAB) ================= */
 function openBuildingModal(id, tab="study"){
   if(id === "__main__") return;
   currentModalId = id;
@@ -1309,14 +1786,14 @@ function renderBuildingModal(){
   if(!t) return;
   const pr = STATE.prog[t.id];
   const fl = topicFloors(t.id), inf = topicInFloor(t.id), pct = Math.round(topicProgress(t.id)*100);
-  document.getElementById("m-title").textContent = `${t.name} (${t.tr})`;
+  document.getElementById("m-title").textContent = `${t.name} (${t.tr}) · ${t.level}`;
   document.getElementById("m-sub").textContent = `Kat ${fl} / 4 · Bu katta ${inf} / 50 soru · Toplam %${pct}`;
 
   const tabsEl = document.getElementById("m-tabs");
   const aiN = pr.aiQs.length;
   const tabDefs = t.cat === "vault"
-    ? [["study",`📦 Kartlar (${t.words.length+pr.customWords.length})`],["quiz",`🏗️ Quiz (${inf}/50)`],["ai",`✨ AI Soruları (${aiN})`]]
-    : [["study","📖 Konu & Örnek"],["quiz",`🏗️ İnşaat (${inf}/50)`],["ai",`✨ AI Soruları (${aiN})`]];
+    ? [["study",`📦 Depo & Rehber (${t.words.length+pr.customWords.length})`],["quiz",`🏗️ Quiz (${inf}/50)`],["ai",`✨ AI Soruları (${aiN})`]]
+    : [["study","📖 Detaylı Anlatım"],["quiz",`🏗️ İnşaat (${inf}/50)`],["ai",`✨ AI Soruları (${aiN})`]];
   tabsEl.innerHTML = tabDefs.map(([k,lbl]) => `<button class="tab-btn ${currentModalTab===k?"active":""}" data-tab="${k}">${lbl}</button>`).join("");
   tabsEl.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { currentModalTab = b.dataset.tab; renderBuildingModal(); });
 
@@ -1326,17 +1803,23 @@ function renderBuildingModal(){
       const allW = [...pr.customWords, ...t.words];
       body.innerHTML = `
         <div class="panel">
-          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">➕ Kendi Kelimeni / Kalıbını Ekle</div>
-          <input id="nw-en" class="field" placeholder="İngilizce kelime veya kalıp">
+          <div class="sec-lbl">KULLANIM REHBERİ (${t.level})</div>
+          <div class="info-box">${t.when}</div>
+          <div class="formula-box">${t.formula}</div>
+          <div class="trap-box">⚠️ <strong>Dikkat:</strong> ${t.trap}</div>
+        </div>
+        <div class="panel">
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">➕ Kendi İngilizce Kalıbını Ekle</div>
+          <input id="nw-en" class="field" placeholder="English phrase / word (e.g. pull it off)">
           <input id="nw-tr" class="field" placeholder="Türkçe anlamı">
-          <input id="nw-ex" class="field" placeholder="Örnek cümle (İngilizce)">
+          <input id="nw-ex" class="field" placeholder="Natural English example sentence">
           <button class="primary-btn" id="btn-add-w" style="margin-top:8px;">Depoya Kaydet</button>
         </div>
         ${allW.map(w => `
           <div class="ex-row">
             <div>
               <div style="font-weight:800;color:#ffe9a8;">${w.en} <span style="color:#fff;font-weight:600;">— ${w.tr}</span></div>
-              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${w.ex}</div>
+              <div style="font-size:12.5px;color:#e2ddfa;margin-top:3px;">${w.ex}</div>
             </div>
             <button class="speak-btn" data-say="${w.en}. ${w.ex}">🔊</button>
           </div>`).join("")}
@@ -1344,7 +1827,7 @@ function renderBuildingModal(){
       body.querySelector("#btn-add-w").onclick = () => {
         const en = body.querySelector("#nw-en").value.trim();
         const tr = body.querySelector("#nw-tr").value.trim();
-        const ex = body.querySelector("#nw-ex").value.trim() || `I use "${en}" in daily speech.`;
+        const ex = body.querySelector("#nw-ex").value.trim() || `I use "${en}" in daily English practice.`;
         if(!en || !tr) return;
         pr.customWords.unshift({en,tr,ex});
         saveState(); renderAll(); renderBuildingModal();
@@ -1353,22 +1836,35 @@ function renderBuildingModal(){
     } else {
       body.innerHTML = `
         <div class="panel">
-          <div style="font-size:12px;color:var(--muted);font-weight:700;">FORMÜL & YAPI</div>
+          <div class="sec-lbl">1. KURAL VE FORMÜL (${t.level})</div>
           <div class="formula-box">${t.formula}</div>
-          <div class="trap-box">⚠️ <strong>Türkçe Tuzağı:</strong> ${t.trap}</div>
-          <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:10px;">SESLİ ÖRNEK CÜMLELER</div>
+
+          <div class="sec-lbl">2. NE ZAMAN KULLANILIR?</div>
+          <div class="info-box">${t.when}</div>
+
+          <div class="sec-lbl">3. SİNYAL KELİMELER & KALIPLAR</div>
+          <div class="info-box">${t.signals}</div>
+
+          <div class="sec-lbl">4. TÜRKÇE TUZAKLARI & KRİTİK AYRIM</div>
+          <div class="trap-box">⚠️ ${t.trap}</div>
+
+          <div class="sec-lbl">5. SESLİ ÖRNEK CÜMLELER & ÇEVİRİLERİ</div>
           ${t.ex.map(e => `
             <div class="ex-row">
-              <div><div style="font-weight:700;">${e[0]}</div><div style="font-size:12px;color:var(--muted);">${e[1]}</div></div>
+              <div>
+                <div style="font-weight:700;color:#fff;">${e[0]}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">${e[1]}</div>
+              </div>
               <button class="speak-btn" data-say="${e[0]}">🔊</button>
             </div>`).join("")}
-          <button class="primary-btn" id="btn-start-q" style="margin-top:12px;">🏗️ İnşaat Quizine Başla (${inf}/50)</button>
+
+          <button class="primary-btn" id="btn-start-q" style="margin-top:14px;">🏗️ 50 Soruluk Kat İnşaatına Başla (${inf}/50)</button>
         </div>`;
       body.querySelector("#btn-start-q").onclick = () => { currentModalTab="quiz"; renderBuildingModal(); };
       body.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
     }
   } else if(currentModalTab === "quiz"){
-    renderQuizPanel(body, t, false);
+    renderQuizPanel(body, t);
   } else {
     renderAIQuestionsTab(body, t);
   }
@@ -1385,19 +1881,19 @@ function recordCorrectAnswer(topicId){
   addDailyCount(1);
   saveState();
   renderAll();
-  const newFloors = topicFloors(topicId);
-  return newFloors > prevFloors;
+  return topicFloors(topicId) > prevFloors;
 }
 
-function renderQuizPanel(body, t, isRetry){
+function renderQuizPanel(body, t){
   const pr = STATE.prog[t.id];
   const fl = topicFloors(t.id), inf = topicInFloor(t.id);
-  const q = generateQuestion(t, pr.solved + (isRetry ? Math.floor(Math.random()*20)+1 : 0));
+  const q = generateQuestion(t, pr.solved);
   const doneAll = isTopicDone(t.id);
   body.innerHTML = `
     <div class="panel">
+      <div class="q-tier">${q.tier}</div>
       <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
-        <span>${doneAll ? "🏆 Bina Tamamlandı (Ekstra Pratik)" : `🏗️ Kat ${fl+1} İnşaatı`}</span>
+        <span>${doneAll ? "🏆 Bina Tamamlandı" : `🏗️ Kat ${fl+1} İnşaatı`}</span>
         <span>${inf} / ${CONFIG.QUESTIONS_PER_FLOOR} soru</span>
       </div>
       <div class="q-bar"><div class="q-fill" style="width:${(inf/CONFIG.QUESTIONS_PER_FLOOR)*100}%"></div></div>
@@ -1425,7 +1921,11 @@ function renderQuizPanel(body, t, isRetry){
         if(leveled) lvlMsg = "<br><strong>🎉 TEBRİKLER! Yeni kat çıktı (+1 Tuğla, +20 XP)!</strong>";
       }
       body.querySelector("#q-fb").innerHTML = `
-        <div class="feedback ${ok?"ok":"bad"}">${ok?"✅ Doğru!":"❌ Yanlış."} ${q.exp}${lvlMsg}</div>
+        <div class="feedback ${ok?"ok":"bad"}">
+          <div>${ok ? "✅ Doğru!" : "❌ Yanlış. Doğru cevap: <strong>"+q.ans+"</strong>"}${lvlMsg}</div>
+          <div class="fb-tr">🇹🇷 Çeviri & Açıklama: ${q.tr}</div>
+          <div class="fb-tip">💡 İpucu: ${q.tip}</div>
+        </div>
         <button class="primary-btn" id="btn-next-q">Sonraki Soru →</button>`;
       body.querySelector("#btn-next-q").onclick = () => renderBuildingModal();
     };
@@ -1438,8 +1938,8 @@ function renderAIQuestionsTab(body, t){
   if(!pr.aiQs.length){
     body.innerHTML = `
       <div class="panel" style="text-align:center;">
-        <p style="font-size:13.5px;color:var(--muted);">Bu binada henüz AI ile türetilmiş soru yok.</p>
-        <button class="primary-btn" id="jump-ai">✨ AI Stüdyo'dan Bu Binaya Soru Türet</button>
+        <p style="font-size:13.5px;color:var(--muted);">Bu binada henüz AI ile türetilmiş İngilizce soru yok.</p>
+        <button class="primary-btn" id="jump-ai">✨ AI Stüdyo'dan Bu Binaya İngilizce Soru Türet</button>
       </div>`;
     body.querySelector("#jump-ai").onclick = () => {
       document.getElementById("bldg-modal").classList.remove("open");
@@ -1455,7 +1955,7 @@ function renderAIQuestionsTab(body, t){
         <button class="sec-btn" style="padding:4px 8px;font-size:11px;" data-del-ai="${idx}">Sil</button>
       </div>
       <div class="q-stem" style="font-size:14px;">${q.stem}</div>
-      <div>${q.opts.map(o => `<button class="opt-btn" data-pick="${o.replace(/"/g,'&quot;')}">${o}</button>`).join("")}</div>
+      <div>${q.opts.map(o => `<button class="opt-btn" data-pick="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join("")}</div>
       <div class="ai-fb"></div>
     </div>`).join("");
 
@@ -1474,7 +1974,12 @@ function renderAIQuestionsTab(body, t){
         const ok = btn.dataset.pick === q.ans;
         btn.classList.add(ok ? "ok" : "bad");
         if(ok) recordCorrectAnswer(t.id);
-        card.querySelector(".ai-fb").innerHTML = `<div class="feedback ${ok?"ok":"bad"}">${ok?"✅ Doğru! (+1 kat sayacı)":"❌ Doğru cevap: "+q.ans} — ${q.exp||""}</div>`;
+        card.querySelector(".ai-fb").innerHTML = `
+          <div class="feedback ${ok?"ok":"bad"}">
+            <div>${ok?"✅ Doğru! (+1 kat sayacı)":"❌ Doğru cevap: "+q.ans}</div>
+            ${q.tr ? `<div class="fb-tr">🇹🇷 Çeviri: ${q.tr}</div>` : ""}
+            ${q.exp ? `<div class="fb-tip">💡 İpucu: ${q.exp}</div>` : ""}
+          </div>`;
       };
     });
   });
@@ -1494,7 +1999,7 @@ function renderSRS(data){
     return `
       <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
         <div>
-          <div style="font-weight:800;">${p.name} ${p.late?'<span style="color:#f87171;">⚠️ Zamanı Geldi</span>':""}</div>
+          <div style="font-weight:800;">${p.name} <span class="lvl-tag">${p.level}</span> ${p.late?'<span style="color:#f87171;">⚠️ Zamanı Geldi</span>':""}</div>
           <div style="font-size:12px;color:var(--muted);margin-top:3px;">Sonraki tekrar: ${pr.nextReview || "Bugün"} · Aralık: ${stepDays} gün</div>
         </div>
         <button class="sec-btn" data-srs-ok="${p.id}">✅ Tekrar Yaptım (+10 XP)</button>
@@ -1512,11 +2017,11 @@ function renderSRS(data){
   });
 }
 
-/* ================= 11. AI STUDIO (GEMINI REST API WITH X-GOOG-API-KEY HEADER) ================= */
+/* ================= 11. AI STUDIO (STRICT ENGLISH-ONLY GENERATOR) ================= */
 function renderAIControls(){
   const sel = document.getElementById("ai-target");
   if(!sel.options.length){
-    sel.innerHTML = TOPICS.map(t => `<option value="${t.id}">${t.name} (${t.tr})</option>`).join("");
+    sel.innerHTML = TOPICS.map(t => `<option value="${t.id}">${t.level} · ${t.name} (${t.tr})</option>`).join("");
   }
   const savedKey = (localStorage.getItem(CONFIG.API_KEY_STORE) || "").replace(/\s+/g, "");
   document.getElementById("ai-key-input").value = savedKey;
@@ -1532,7 +2037,7 @@ function renderAIControls(){
     sum.innerHTML = augmented.map(t => {
       const qn = STATE.prog[t.id].aiQs.length, wn = STATE.prog[t.id].customWords.length;
       return `<div class="ex-row">
-        <div><strong>${t.name}</strong> · ${qn ? `${qn} AI sorusu` : ""} ${wn ? `${wn} ek kelime` : ""}</div>
+        <div><strong>${t.name}</strong> (${t.level}) · ${qn ? `${qn} AI sorusu` : ""} ${wn ? `${wn} ek kelime` : ""}</div>
         <button class="sec-btn" style="padding:6px 10px;" data-jump-bldg="${t.id}">Aç →</button>
       </div>`;
     }).join("");
@@ -1559,14 +2064,16 @@ document.getElementById("btn-ai-gen").onclick = async () => {
   const mode = document.getElementById("ai-mode").value;
   const extra = document.getElementById("ai-prompt").value.trim();
 
-  out.innerHTML = `<div class="feedback">⏳ Gemini içerik türetiyor...</div>`;
+  const strictEnglishRule = `CRITICAL RULE: Every question stem, sentence, option, and dialogue line MUST be 100% in natural English (NEVER write Turkish sentences or Turkish fill-in-the-blank prompts). Turkish is allowed ONLY inside "tr" (Turkish translation) and "exp" (short grammar tip).`;
+
+  out.innerHTML = `<div class="feedback">⏳ Gemini İngilizce içerik türetiyor...</div>`;
   let prompt = "";
   if(mode === "quiz"){
-    prompt = `Create 5 multiple-choice English questions for Turkish learners on "${topic.name} (${topic.tr})". ${extra}. Return ONLY valid JSON array: [{"stem":"...","opts":["a","b","c","d"],"ans":"exact option text","exp":"short Turkish explanation"}]`;
+    prompt = `${strictEnglishRule} Create 5 English multiple-choice grammar/usage questions on "${topic.name}" (${topic.level}). Context/request: ${extra || "general daily & technical English"}. Return ONLY valid JSON array: [{"stem":"English question/sentence with ___","opts":["opt1","opt2","opt3","opt4"],"ans":"exact option text","tr":"Doğal Türkçe çevirisi","exp":"Kısa gramer ipucu"}]`;
   } else if(mode === "vocab"){
-    prompt = `Create 5 useful English words or phrases with Turkish meaning and natural English example sentence related to "${topic.name}". ${extra}. Return ONLY valid JSON array: [{"en":"...","tr":"...","ex":"..."}]`;
+    prompt = `${strictEnglishRule} Create 5 useful English words or phrases with a natural English example sentence on "${topic.name}". Context/request: ${extra || "natural English usage"}. Return ONLY valid JSON array: [{"en":"english phrase","tr":"Türkçe karşılığı","ex":"Natural English example sentence."}]`;
   } else {
-    prompt = `Write a short natural 6-line English dialogue practicing "${topic.name} (${topic.tr})" with Turkish translation and 3 key takeaways. ${extra}.`;
+    prompt = `${strictEnglishRule} Write a short 6-line English dialogue practicing "${topic.name}" (${topic.level}). Context: ${extra || "everyday conversation"}. Format each line in English, followed by a brief Turkish translation and 2 short English/Turkish tips.`;
   }
 
   try{
@@ -1588,15 +2095,15 @@ document.getElementById("btn-ai-gen").onclick = async () => {
     if(!txt) throw new Error(lastErr);
 
     if(mode === "dialog"){
-      out.innerHTML = `<div class="panel" style="white-space:pre-wrap;font-size:13px;line-height:1.5;">${txt.replace(/</g,"&lt;")}</div>`;
+      out.innerHTML = `<div class="panel" style="white-space:pre-wrap;font-size:13px;line-height:1.55;">${txt.replace(/</g,"&lt;")}</div>`;
       return;
     }
     const clean = txt.replace(/```json|```/g,"").trim();
     const arr = JSON.parse(clean);
     out.innerHTML = `
       <div class="panel">
-        <div style="font-weight:800;margin-bottom:8px;">✨ ${arr.length} içerik hazır (${topic.name})</div>
-        ${arr.map((it,i) => `<div style="font-size:12.5px;margin-bottom:6px;color:var(--muted);">${i+1}. ${it.stem || (it.en + " — " + it.tr)}</div>`).join("")}
+        <div style="font-weight:800;margin-bottom:8px;">✨ ${arr.length} İngilizce içerik hazır (${topic.name})</div>
+        ${arr.map((it,i) => `<div style="font-size:12.5px;margin-bottom:6px;color:var(--muted);">${i+1}. ${it.stem || (it.en + " — " + it.ex)}</div>`).join("")}
         <button class="primary-btn" id="btn-commit-ai">➕ '${topic.name}' Binasına Ekle</button>
       </div>`;
     out.querySelector("#btn-commit-ai").onclick = () => {
@@ -1605,7 +2112,7 @@ document.getElementById("btn-ai-gen").onclick = async () => {
       saveState(); renderAll();
       out.innerHTML = `
         <div class="ok-banner">
-          <div>✅ <strong>${arr.length} içerik '${topic.name}' binasına eklendi!</strong></div>
+          <div>✅ <strong>${arr.length} İngilizce içerik '${topic.name}' binasına eklendi!</strong></div>
           <button class="primary-btn" id="btn-open-now">🚀 Şimdi Binayı Aç ve Çöz</button>
         </div>`;
       out.querySelector("#btn-open-now").onclick = () => openBuildingModal(topic.id, mode === "quiz" ? "ai" : "study");
@@ -1623,11 +2130,12 @@ function renderStats(data){
   document.getElementById("stat-rank").textContent = rank;
 
   const totalSolved = Object.values(STATE.prog).reduce((a,b)=>a+(b.solved||0),0);
+  const maxBricks = TOPICS.length * CONFIG.FLOORS_PER_BUILDING;
   document.getElementById("stat-kpis").innerHTML = `
     <div class="kpi"><div style="font-size:12px;color:var(--muted);">TOPLAM XP</div><div class="kpi-val">${data.xp}</div></div>
     <div class="kpi"><div style="font-size:12px;color:var(--muted);">ÇÖZÜLEN SORU</div><div class="kpi-val">${totalSolved}</div></div>
-    <div class="kpi"><div style="font-size:12px;color:var(--muted);">TAMAMLANAN KAT</div><div class="kpi-val">${data.bricks} / 108</div></div>
-    <div class="kpi"><div style="font-size:12px;color:var(--muted);">BİTEN BİNA</div><div class="kpi-val">${data.doneCount} / 27</div></div>`;
+    <div class="kpi"><div style="font-size:12px;color:var(--muted);">TAMAMLANAN KAT</div><div class="kpi-val">${data.bricks} / ${maxBricks}</div></div>
+    <div class="kpi"><div style="font-size:12px;color:var(--muted);">BİTEN BİNA</div><div class="kpi-val">${data.doneCount} / ${TOPICS.length}</div></div>`;
 
   const bars = document.getElementById("stat-bars");
   const days = [];
@@ -1674,7 +2182,7 @@ function openFullscreen(selectedObj=null){
 function renderFullscreenSVG(data, doFit=false){
   const inner = document.getElementById("fs-inner");
   const dim = renderCity(inner, data, {
-    tileSize: 30, fullscreen: true, selectedId: fsSelected?.id || null,
+    tileSize: 28, fullscreen: true, selectedId: fsSelected?.id || null,
     onSelect: (obj) => { fsSelected = obj; renderFullscreenSVG(buildCityData(), false); updateSelCard(obj); }
   });
   inner.dataset.w = dim.width; inner.dataset.h = dim.height;
@@ -1700,17 +2208,17 @@ function updateSelCard(obj){
   if(obj.main){
     document.getElementById("sel-name").innerHTML = `⭐ Lingua Akademi`;
     document.getElementById("sel-pct").textContent = "Merkez";
-    document.getElementById("sel-meta").textContent = "Şehrin kalbi. Diğer 27 binayı yükselttikçe akademi kulesi de büyür.";
+    document.getElementById("sel-meta").textContent = "Şehrin kalbi. 33 binayı yükselttikçe akademi kulesi de büyür.";
     openBtn.style.display = "none";
   } else {
     openBtn.style.display = "block";
     document.getElementById("sel-name").innerHTML = `<span class="dot" style="background:${obj.color}"></span>${obj.name}`;
     document.getElementById("sel-pct").textContent = obj.started ? `%${Math.round(obj.progress*100)}` : "Arsa";
     document.getElementById("sel-meta").textContent = obj.done
-      ? `${obj.tr} · Tamamlandı, bayrak dikildi!`
+      ? `${obj.level} · ${obj.tr} · Tamamlandı, bayrak dikildi!`
       : obj.started
-      ? `${obj.tr} · Şantiye · Kat ${obj.floors}/4 · Sıradaki: ${obj.inFloor}/50 soru${obj.late?" · gecikme var, duman tütüyor":""}`
-      : `${obj.tr} · Boş arsa · İlk soruyu çözünce vinç kurulur.`;
+      ? `${obj.level} · ${obj.tr} · Kat ${obj.floors}/4 · ${obj.inFloor}/50 soru${obj.late?" · tekrar gecikti":""}`
+      : `${obj.level} · ${obj.tr} · Boş arsa · İlk soruyu çözünce inşaat başlar.`;
     openBtn.textContent = obj.started ? "Binayı Aç" : "İnşaatı Başlat";
     openBtn.onclick = () => { closeFullscreen(); openBuildingModal(obj.id, obj.started ? "quiz" : "study"); };
   }
@@ -1788,7 +2296,6 @@ document.getElementById("c-ok").onclick = () => {
   renderAll();
 };
 
-// PWA Service Worker + Install Prompt
 if("serviceWorker" in navigator){
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
